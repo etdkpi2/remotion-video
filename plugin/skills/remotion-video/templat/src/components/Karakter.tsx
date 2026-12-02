@@ -1,8 +1,9 @@
 // Karakter dari satu PNG utuh. Gerak LAMBAT dan kecil, tiga mode: diam, goyang, hadap.
 // Lihat references/panduan-gerak.md. Lengan tidak bisa bergerak sendiri; "menunjukkan" dibuat dengan
 // balik arah, geser mendekat, condong, sedikit membesar, ditambah komponen Penunjuk.
-import React from 'react';
-import {Img} from 'remotion';
+import React, {forwardRef} from 'react';
+import {KotakEdit, angka} from './KotakEdit';
+import {Img, Interactive} from 'remotion';
 import {useT} from '../sceneTime';
 import {clamp01, lerp, ramp} from '../anim';
 import {Hadap, MAX_UPSCALE, Titik, infoGambar, srcGambar} from '../gambar';
@@ -37,7 +38,7 @@ export type KarakterProps = {
   /** Urutan mode. Default: goyang sepanjang scene. */
   mode?: ModeCue[];
   masuk?: number;
-  keluar?: number;
+  keluar?: number | null;
   /** Arah hadap saat tidak dalam mode hadap. Default: arah bawaan gambar. */
   hadap?: 'kiri' | 'kanan';
   garis?: boolean;
@@ -68,7 +69,7 @@ const campur = (a: Keadaan, b: Keadaan, k: number): Keadaan => ({
   sway: lerp(a.sway, b.sway, k),
 });
 
-export const Karakter: React.FC<KarakterProps> = ({
+const KarakterGambar: React.FC<KarakterProps> = ({
   file,
   poses = [],
   x,
@@ -111,7 +112,7 @@ export const Karakter: React.FC<KarakterProps> = ({
 
   // muncul dan hilang halus
   const inK = ramp(t, masuk, masuk + FADE);
-  const outK = keluar !== undefined ? ramp(t, keluar, keluar + FADE) : 0;
+  const outK = keluar != null ? ramp(t, keluar, keluar + FADE) : 0;
   const vis = inK * (1 - outK) * (1 - 0.85 * redup);
   if (inK * (1 - outK) <= 0.001) return null;
   const naikMasuk = (1 - inK) * RISE + outK * RISE * 0.6;
@@ -170,3 +171,28 @@ export const Karakter: React.FC<KarakterProps> = ({
     </>
   );
 };
+
+// --- Versi yang bisa diedit di Studio: pilih di timeline, geser, atau ubah angka di panel kanan ---
+const KarakterInner = forwardRef<HTMLDivElement, KarakterProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  const g = infoGambar(p.file);
+  const k = Math.min(p.tinggi, g.isi.h * MAX_UPSCALE) / g.isi.h;
+  const kotak = {left: p.x - g.kakiX * k, top: p.y - (g.isi.y + g.isi.h) * k, width: g.w * k, height: (g.isi.y + g.isi.h) * k};
+  return (
+    <KotakEdit ref={ref} kotak={kotak} style={style}>
+      <KarakterGambar {...p} />
+    </KotakEdit>
+  );
+});
+KarakterInner.displayName = 'Karakter';
+
+export const Karakter = Interactive.create({
+  Component: KarakterInner,
+  componentName: 'Karakter',
+  schema: {
+    x: angka(960, 'Tengah kaki (x)'),
+    y: angka(930, 'Ujung sepatu (y, maks 930)'),
+    tinggi: angka(760, 'Tinggi tampil (px)', 1, 200, 1000),
+    masuk: angka(0, 'Detik muncul', 0.05),
+    keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
+  },
+});

@@ -47,7 +47,7 @@ export const splitLong = (text: string): string[] => {
   return [...splitLong(a), ...splitLong(b)];
 };
 
-export const CUES: Cue[] = VO.cues.flatMap((c) => {
+const MENTAH: Cue[] = VO.cues.flatMap((c) => {
   const from = Math.round(c.from * FPS);
   const to = Math.round(c.to * FPS);
   const parts = splitLong(c.text);
@@ -59,4 +59,15 @@ export const CUES: Cue[] = VO.cues.flatMap((c) => {
     const t = from + Math.round((acc / total) * (to - from));
     return {from: f, to: t, text};
   });
+});
+
+/** Waktu tampil minimal subtitle (detik). Potongan pendek diperpanjang selama tidak menabrak potongan berikutnya. */
+export const MIN_TAMPIL = 1.8;
+const JARAK = Math.round(0.07 * FPS);
+
+export const CUES: Cue[] = MENTAH.map((c, i) => {
+  const next = MENTAH[i + 1];
+  const batas = next ? next.from - JARAK : Infinity;
+  const minTo = c.from + Math.round(MIN_TAMPIL * FPS);
+  return c.to >= minTo ? c : {...c, to: Math.max(c.to, Math.min(minTo, batas))};
 });

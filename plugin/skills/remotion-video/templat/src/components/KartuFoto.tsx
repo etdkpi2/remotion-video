@@ -1,6 +1,7 @@
 // Kartu foto untuk JPG (atau PNG berlatar): bingkai putih, sudut membulat, bayangan lembut, keterangan di bawah.
-import React from 'react';
-import {Img} from 'remotion';
+import React, {forwardRef} from 'react';
+import {KotakEdit, angka, tulisan} from './KotakEdit';
+import {Img, Interactive} from 'remotion';
 import {useT} from '../sceneTime';
 import {ramp, rampOut} from '../anim';
 import {infoGambar, srcGambar} from '../gambar';
@@ -22,17 +23,17 @@ export type KartuFotoProps = {
   /** Maksimal 8 kata, diambil dari narasi atau teks di layar. */
   keterangan?: string;
   masuk?: number;
-  keluar?: number;
+  keluar?: number | null;
   miring?: number;
   warnaTeks?: string;
 };
 
-export const KartuFoto: React.FC<KartuFotoProps> = ({file, x, y, ukuran = 'sedang', keterangan, masuk = 0, keluar, miring = 0, warnaTeks = '#1C2433'}) => {
+const KartuFotoGambar: React.FC<KartuFotoProps> = ({file, x, y, ukuran = 'sedang', keterangan, masuk = 0, keluar, miring = 0, warnaTeks = '#1C2433'}) => {
   const {t} = useT();
   const g = infoGambar(file);
   const u = UKURAN[ukuran];
   const inK = rampOut(t, masuk, masuk + 0.7);
-  const outK = keluar !== undefined ? ramp(t, keluar, keluar + 0.5) : 0;
+  const outK = keluar != null ? ramp(t, keluar, keluar + 0.5) : 0;
   const vis = inK * (1 - outK);
   if (vis <= 0.001) return null;
 
@@ -88,3 +89,35 @@ export const KartuFoto: React.FC<KartuFotoProps> = ({file, x, y, ukuran = 'sedan
     </div>
   );
 };
+
+const KartuFotoInner = forwardRef<HTMLDivElement, KartuFotoProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  const g = infoGambar(p.file);
+  const u = UKURAN[p.ukuran ?? 'sedang'];
+  let iw = u.lebar - u.pad * 2;
+  let ih = (iw * g.h) / g.w;
+  if (ih > u.maxTinggi) {
+    ih = u.maxTinggi;
+    iw = (ih * g.w) / g.h;
+  }
+  const cw = iw + u.pad * 2;
+  const ch = ih + u.pad * 2 + (p.keterangan ? u.font * 1.4 + u.pad : 0);
+  return (
+    <KotakEdit ref={ref} kotak={{left: p.x - cw / 2, top: p.y - ch / 2, width: cw, height: ch}} style={style}>
+      <KartuFotoGambar {...p} />
+    </KotakEdit>
+  );
+});
+KartuFotoInner.displayName = 'KartuFoto';
+
+export const KartuFoto = Interactive.create({
+  Component: KartuFotoInner,
+  componentName: 'KartuFoto',
+  schema: {
+    keterangan: tulisan('', 'Keterangan di bawah foto'),
+    x: angka(960, 'Titik tengah (x)'),
+    y: angka(420, 'Titik tengah (y)'),
+    miring: angka(0, 'Miring (derajat)', 0.5, -15, 15),
+    masuk: angka(0, 'Detik muncul', 0.05),
+    keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
+  },
+});

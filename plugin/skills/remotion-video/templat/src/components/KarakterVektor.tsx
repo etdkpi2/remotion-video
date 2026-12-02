@@ -1,8 +1,9 @@
 // Karakter vektor buatan Claude (SVG flat), dipakai bila pengguna TIDAK mengirim gambar karakter.
 // Bagian tubuh terpisah sehingga lengan bisa berganti pose dengan halus, mata berkedip, dan mulut bergerak
 // saat narasi berbicara (mengikuti waktu subtitle). Semua gerak tubuh tetap LAMBAT (panduan-gerak.md).
-import React from 'react';
-import {random} from 'remotion';
+import React, {forwardRef} from 'react';
+import {KotakEdit, angka} from './KotakEdit';
+import {Interactive, random} from 'remotion';
 import {useT} from '../sceneTime';
 import {clamp01, lerp, ramp} from '../anim';
 import {FPS} from '../timing';
@@ -81,7 +82,7 @@ export type KarakterVektorProps = {
   /** Mulut bergerak saat narasi berbicara (dari waktu subtitle). Matikan bila karakter ini bukan pembicara. */
   bicara?: boolean;
   masuk?: number;
-  keluar?: number;
+  keluar?: number | null;
   garis?: boolean;
   bayangan?: boolean;
   /** Benih acak untuk waktu kedip (beda per karakter). */
@@ -125,7 +126,7 @@ const LenganSvg: React.FC<{sisi: 1 | -1; l: Lengan; warna: WarnaVektor; ayun: nu
   );
 };
 
-export const KarakterVektor: React.FC<KarakterVektorProps> = ({
+const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   x,
   y,
   tinggi,
@@ -188,7 +189,7 @@ export const KarakterVektor: React.FC<KarakterVektorProps> = ({
 
   // --- muncul dan hilang ---
   const inK = ramp(t, masuk, masuk + FADE);
-  const outK = keluar !== undefined ? ramp(t, keluar, keluar + FADE) : 0;
+  const outK = keluar != null ? ramp(t, keluar, keluar + FADE) : 0;
   if (inK * (1 - outK) <= 0.001) return null;
   const vis = inK * (1 - outK) * (1 - 0.85 * redup);
   const naikMasuk = (1 - inK) * RISE + outK * RISE * 0.6;
@@ -336,3 +337,25 @@ export const KarakterVektor: React.FC<KarakterVektorProps> = ({
     </>
   );
 };
+
+const KarakterVektorInner = forwardRef<HTMLDivElement, KarakterVektorProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  const kotak = {left: p.x - p.tinggi * 0.45, top: p.y - p.tinggi, width: p.tinggi * 0.9, height: p.tinggi};
+  return (
+    <KotakEdit ref={ref} kotak={kotak} style={style}>
+      <KarakterVektorGambar {...p} />
+    </KotakEdit>
+  );
+});
+KarakterVektorInner.displayName = 'KarakterVektor';
+
+export const KarakterVektor = Interactive.create({
+  Component: KarakterVektorInner,
+  componentName: 'KarakterVektor',
+  schema: {
+    x: angka(960, 'Tengah kaki (x)'),
+    y: angka(930, 'Ujung sepatu (y, maks 930)'),
+    tinggi: angka(760, 'Tinggi tampil (px)', 1, 200, 1000),
+    masuk: angka(0, 'Detik muncul', 0.05),
+    keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
+  },
+});

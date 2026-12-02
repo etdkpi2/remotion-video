@@ -1,6 +1,8 @@
 // Penunjuk dari karakter ke objek yang sedang dijelaskan: panah melengkung, lingkaran sorot, atau garis putus.
 // Muncul 0-0,3 detik sebelum nama objek diucapkan; hilang setelah kalimat selesai.
-import React from 'react';
+import React, {forwardRef} from 'react';
+import {KotakEdit, angka} from './KotakEdit';
+import {Interactive} from 'remotion';
 import {useT} from '../sceneTime';
 import {ramp, rampOut} from '../anim';
 import {Titik} from '../gambar';
@@ -17,17 +19,17 @@ export type PenunjukProps = {
   /** Jari-jari lingkaran sorot (px). */
   r?: number;
   muncul: number;
-  hilang?: number;
+  hilang?: number | null;
   warna?: string;
   tebal?: number;
   /** Lengkung panah: positif ke atas. Default 0,25. */
   lengkung?: number;
 };
 
-export const Penunjuk: React.FC<PenunjukProps> = ({jenis, ke, dari, r = 90, muncul, hilang, warna = C.accent, tebal = 7, lengkung = 0.25}) => {
+const PenunjukGambar: React.FC<PenunjukProps> = ({jenis, ke, dari, r = 90, muncul, hilang, warna = C.accent, tebal = 7, lengkung = 0.25}) => {
   const {t} = useT();
   const gambar = rampOut(t, muncul, muncul + 0.8); // garis "tergambar" pelan
-  const outK = hilang !== undefined ? ramp(t, hilang, hilang + 0.4) : 0;
+  const outK = hilang != null ? ramp(t, hilang, hilang + 0.4) : 0;
   const vis = Math.min(1, gambar * 3) * (1 - outK);
   if (vis <= 0.001) return null;
 
@@ -97,3 +99,33 @@ export const Penunjuk: React.FC<PenunjukProps> = ({jenis, ke, dari, r = 90, munc
     </svg>
   );
 };
+
+const PenunjukInner = forwardRef<HTMLDivElement, PenunjukProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  const r = p.r ?? 90;
+  const xs = p.jenis === 'lingkaran' || !p.dari ? [p.ke.x - r, p.ke.x + r] : [p.dari.x, p.ke.x];
+  const ys = p.jenis === 'lingkaran' || !p.dari ? [p.ke.y - r, p.ke.y + r] : [p.dari.y, p.ke.y];
+  const pad = 30;
+  const kotak = {
+    left: Math.min(...xs) - pad,
+    top: Math.min(...ys) - pad,
+    width: Math.max(...xs) - Math.min(...xs) + pad * 2,
+    height: Math.max(...ys) - Math.min(...ys) + pad * 2,
+  };
+  return (
+    <KotakEdit ref={ref} kotak={kotak} style={style}>
+      <PenunjukGambar {...p} />
+    </KotakEdit>
+  );
+});
+PenunjukInner.displayName = 'Penunjuk';
+
+export const Penunjuk = Interactive.create({
+  Component: PenunjukInner,
+  componentName: 'Penunjuk',
+  schema: {
+    r: angka(90, 'Jari-jari lingkaran (px)', 1, 10, 600),
+    tebal: angka(7, 'Tebal garis (px)', 1, 1, 30),
+    muncul: angka(0, 'Detik muncul', 0.05),
+    hilang: angka(null, 'Detik hilang (kosong = tetap)', 0.05),
+  },
+});

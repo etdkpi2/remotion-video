@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Membuat timing subtitle (SRT) dari SCRIPT + MP3, tanpa model pengenal suara.
+
+Teks sudah ada di script, jadi yang dicari hanya waktunya:
+1. Jeda hening di mp3 dideteksi dengan ffmpeg silencedetect.
+2. Kalimat dibagikan ke jeda-jeda itu secara proporsional menurut jumlah huruf
+   (pemrograman dinamis, jeda panjang lebih disukai sebagai batas kalimat).
+3. Kalimat panjang (> 70 karakter atau > 6 detik) dipecah di batas frasa.
+4. Aturan tampil: muncul 0,05 s sebelum frasa, hilang 0,2 s sesudahnya, minimal 1,8 s.
+
+Pemakaian:
+    python3 buat_srt.py <narasi.txt> <vo.mp3> <keluaran_prefix> [--noise -35] [--jeda 0.25]
+
+narasi.txt: narasi yang DIUCAPKAN, satu kalimat per baris, urut. Baris `#scene N` menandai awal scene.
+Istilah asing ditandai `*kata*` (dicetak miring di SRT; dikumpulkan ke istilahAsing).
+Baris kosong dan baris yang diawali `//` diabaikan.
+
+Keluaran:
+    <prefix>.srt          subtitle siap pakai
+    <prefix>.json         {voDuration, istilahAsing, cues:[{scene, from, to, text}]} untuk src/data/video.json
+    <prefix>_tabel.txt    tabel waktu per kalimat + tanda CEK untuk diperiksa pengguna
+"""
+import json
+import re
+import subprocess
+import sys
+
+MAX_CHARS = 70
+MAX_DUR = 6.0
+MIN_TAMPIL = 1.8
+LEAD = 0.05
+TAIL = 0.2
+GAP_MIN = 0.07
+SAMBUNG = ['yang', 'dan', 'karena', 'padahal', 'tetapi', 'tapi', 'untuk', 'dengan', 'atau', 'saat', 'jika', 'ketika',
+           'agar', 'sehingga', 'bahwa', 'sampai', 'supaya', 'lalu', 'kemudian']
+
+
+def durasi(mp3):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def deteksi_hening(mp3, noise, jeda):
+    err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', mp3, '-af', f'silencedetect=noise={noise}dB:d={jeda}',
+                          '-f', 'null', '-'], capture_output=True, text=True).stderr
+    hening, mulai = [], None
+    for line in err.splitlines():
+        m = re.search(r'silence_start: ([\d.]+)', line)
+        if m:
+            mulai = float(m.group(1))
+        m = re.search(r'silence_end: ([\d.]+)', line)
+        if m and mulai is not None:
+            hening.append((mulai, float(m.group(1))))
+            mulai = None
+    if mulai is not None:
+        hening.append((mulai, durasi(mp3)))
+    return hening
+
+
+def baca_narasi(path):
+    kalimat, scene, istilah = [], 1, []
+    for raw in open(path, encoding='utf-8'):
+        s = raw.strip()
+        if not s or s.startswith('//'):
+            continue
+        m = re.match(r'#\s*scene\s+(\d+)', s, re.I)
+        if m:
+            scene = int(m.group(1))
+            continue
+        for t in re.findall(r'\*([^*]+)\*', s):
+            if t.lower() not in istilah:
+                istilah.append(t.lower())
+        kalimat.append({'scene': scene, 'mark': s, 'text': s.replace('*', '')})
+    return kalimat, istilah
+
+
+def bobot(teks):
+    # huruf + jeda kecil untuk koma (pembaca berhenti sejenak)
+    return max(1, len(re.sub(r'[^0-9A-Za-zÀ-ÿ]', '', teks)) + 3 * teks.count(','))
+
+
+def pilih_batas(n_kalimat, bobot_kal, hening, t0, t1):
+    """Pilih n-1 jeda (urut) sebagai batas kalimat. Kembalikan daftar (awal, akhir) waktu bicara per kalimat."""
+    # waktu bicara kumulatif
+    total_bicara = (t1 - t0) - sum(max(0, min(e, t1) - max(s, t0)) for s, e in hening)
+
+    def bicara_sampai(t):
+        hen = sum(max(0, min(e, t) - max(s, t0)) for s, e in hening if s < t)
+        return max(0.0, (t - t0) - hen)
+
+    W = sum(bobot_kal)
+    target = []
+    acc = 0
+    for w in bobot_kal[:-1]:
+        acc += w
+        target.append(acc / W)
+    # kandidat: jeda nyata di antara bicara (+ titik buatan bila jeda kurang)
+    kand = [(s, e, (e - s)) for s, e in hening if s > t0 + 0.05 and e < t1 - 0.05]
+    q = [bicara_sampai(s) / max(total_bicara, 1e-6) for s, _, _ in kand]
+    K, N = len(kand), n_kalimat - 1
+    if N == 0:
+        return [(t0, t1)], []
+    INF = float('inf')
+    # biaya: selisih proporsi (dalam detik bicara) kuadrat, dikurangi bonus jeda panjang
+    def biaya(i, k):
+        dev = (q[k] - target[i]) * total_bicara
+        return dev * dev - 0.8 * min(kand[k][2], 1.2)
+    if K >= N:
+        dp = [[INF] * K for _ in range(N)]
+        bk = [[-1] * K for _ in range(N)]
+        for k in range(K):
+            dp[0][k] = biaya(0, k)
+        for i in range(1, N):
+            best, arg = INF, -1
+            for k in range(K):
+                if k - 1 >= 0 and dp[i - 1][k - 1] < best:
+                    best, arg = dp[i - 1][k - 1], k - 1
+                if best < INF:
+                    dp[i][k] = best + biaya(i, k)
+                    bk[i][k] = arg
+        k = min(range(K), key=lambda kk: dp[N - 1][kk])
+        pilih = [0] * N
+        for i in range(N - 1, -1, -1):
+            pilih[i] = k
+            k = bk[i][k]
+        batas = [(kand[k][0], kand[k][1]) for k in pilih]
+    else:
+        # jeda terlalu sedikit: potong proporsional waktu bicara
+        batas = []
+        for tg in target:
+            lo, hi = t0, t1
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                if bicara_sampai(mid) / total_bicara < tg:
+                    lo = mid
+                else:
+                    hi = mid
+            batas.append((lo, lo))
+    waktu = []
+    awal = t0
+    for s, e in batas:
+        waktu.append((awal, s))
+        awal = e
+    waktu.append((awal, t1))
+    # deviasi untuk laporan (detik)
+    dev = []
+    for i, (s, _) in enumerate(batas):
+        dev.append(abs(bicara_sampai(s) - target[i] * total_bicara))
+    return waktu, dev
+
+
+def pecah_frasa(teks):
+    """Pecah kalimat panjang di koma atau sebelum kata sambung, paling dekat ke tengah."""
+    if len(teks) <= MAX_CHARS:
+        return [teks]
+    kata = teks.split(' ')
+    tengah = len(teks) / 2
+    best, bd, pos = -1, 1e9, 0
+    for i, w in enumerate(kata):
+        if i > 0:
+            prev = kata[i - 1]
+            ok = prev.endswith(',') or re.sub(r'[^a-z]', '', w.lower()) in SAMBUNG
+            if ok and abs(pos - tengah) < bd:
+                best, bd = i, abs(pos - tengah)
+        pos += len(w) + 1
+    if best < 0:
+        pos = 0
+        for i, w in enumerate(kata):
+            if i > 0 and abs(pos - tengah) < bd:
+                best, bd = i, abs(pos - tengah)
+            pos += len(w) + 1
+    a, b = ' '.join(kata[:best]), ' '.join(kata[best:])
+    return pecah_frasa(a) + pecah_frasa(b)
+
+
+def potong_waktu(frasa, awal, akhir, hening):
+    """Bagi rentang kalimat ke frasa: proporsional huruf, ditarik ke jeda hening terdekat (<= 0,6 s)."""
+    if len(frasa) == 1:
+        return [(awal, akhir)]
+    W = sum(bobot(f) for f in frasa)
+    hasil, mulai, acc = [], awal, 0
+    for f in frasa[:-1]:
+        acc += bobot(f)
+        t = awal + (akhir - awal) * acc / W
+        dekat = [(s, e) for s, e in hening if awal < s < akhir and abs((s + e) / 2 - t) <= 0.6]
+        if dekat:
+            s, e = min(dekat, key=lambda se: abs((se[0] + se[1]) / 2 - t))
+            hasil.append((mulai, s))
+            mulai = e
+        else:
+            hasil.append((mulai, t))
+            mulai = t
+    hasil.append((mulai, akhir))
+    return hasil
+
+
+def rapikan_teks(frasa_list):
+    """Potongan lanjutan kalimat diawali huruf kecil (kecuali nama), titik hanya di akhir kalimat."""
+    out = []
+    for i, f in enumerate(frasa_list):
+        t = f.strip()
+        if i < len(frasa_list) - 1:
+            t = t.rstrip(',')
+        out.append(t)
+    return out
+
+
+def ke_srt_waktu(t):
+    ms = int(round(t * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) < 3:
+        sys.exit(__doc__)
+    narasi, mp3, prefix = args[:3]
+    noise = float(args[args.index('--noise') + 1]) if '--noise' in args else -35
+    jeda = float(args[args.index('--jeda') + 1]) if '--jeda' in args else 0.25
+
+    D = durasi(mp3)
+    hening = deteksi_hening(mp3, noise, jeda)
+    t0 = hening[0][1] if hening and hening[0][0] <= 0.3 else 0.0
+    t1 = hening[-1][0] if hening and hening[-1][1] >= D - 0.3 else D
+    kalimat, istilah = baca_narasi(narasi)
+    if not kalimat:
+        sys.exit('narasi.txt kosong')
+    waktu, dev = pilih_batas(len(kalimat), [bobot(k['text']) for k in kalimat], hening, t0, t1)
+
+    potongan = []  # (scene, mulai, selesai, teks, teks_bertanda)
+    tabel = []
+    for i, k in enumerate(kalimat):
+        a, b = waktu[i]
+        cek = []
+        if b - a < 1.5:
+            cek.append('kalimat < 1,5 s')
+        if i < len(dev) and dev[i] > 2:
+            cek.append(f'batas bergeser {dev[i]:.1f} s dari perkiraan')
+        laju = len(k['text']) / max(b - a, 0.01)
+        if laju > 22 or laju < 7:
+            cek.append(f'kecepatan bicara tidak wajar ({laju:.0f} huruf/s)')
+        tabel.append(f"{i + 1:3d} | scene {k['scene']:2d} | {a:7.2f} - {b:7.2f} | {k['text']}" + (f"   [CEK: {'; '.join(cek)}]" if cek else ''))
+        frasa_m = pecah_frasa(k['mark'])
+        if b - a > MAX_DUR and len(frasa_m) == 1 and ',' in k['mark']:
+            frasa_m = [p.strip() + (',' if j < k['mark'].count(',') else '') for j, p in enumerate(k['mark'].split(','))]
+        frasa_m = rapikan_teks(frasa_m)
+        for (fa, fb), fm in zip(potong_waktu([f.replace('*', '') for f in frasa_m], a, b, hening), frasa_m):
+            potongan.append([k['scene'], fa, fb, fm.replace('*', ''), fm])
+
+    # aturan tampil subtitle
+    for j, p in enumerate(potongan):
+        nxt = potongan[j + 1][1] - LEAD if j + 1 < len(potongan) else D
+        p[1] = max(0.0, p[1] - LEAD)
+        p[2] = min(p[2] + TAIL, nxt - GAP_MIN)
+        if p[2] - p[1] < MIN_TAMPIL:
+            p[2] = max(p[2], min(p[1] + MIN_TAMPIL, nxt - GAP_MIN))
+    # sambung jeda < 0,4 s antar potongan
+    for j in range(len(potongan) - 1):
+        nxt = potongan[j + 1][1]
+        if 0 < nxt - potongan[j][2] < 0.4:
+            potongan[j][2] = nxt - 0.01
+
+    with open(prefix + '.srt', 'w', encoding='utf-8') as f:
+        for j, (_, a, b, _, m) in enumerate(potongan, 1):
+            teks = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', m)
+            f.write(f'{j}\n{ke_srt_waktu(a)} --> {ke_srt_waktu(b)}\n{teks}\n\n')
+    with open(prefix + '.json', 'w', encoding='utf-8') as f:
+        json.dump({'voDuration': round(D, 3), 'istilahAsing': istilah,
+                   'cues': [{'scene': s, 'from': round(a, 3), 'to': round(b, 3), 'text': t} for s, a, b, t, _ in potongan]},
+                  f, ensure_ascii=False, indent=1)
+    with open(prefix + '_tabel.txt', 'w', encoding='utf-8') as f:
+        f.write(f'Durasi mp3 {D:.2f} s, bicara {t0:.2f} - {t1:.2f} s, {len(hening)} jeda terdeteksi (noise {noise} dB, min {jeda} s)\n')
+        f.write('\n'.join(tabel) + '\n')
+    print(open(prefix + '_tabel.txt', encoding='utf-8').read())
+    print(f'{len(potongan)} potongan subtitle -> {prefix}.srt, {prefix}.json')
+
+
+if __name__ == '__main__':
+    main()

@@ -25,7 +25,6 @@ Semua file WAV stereo 48 kHz, sudah dinormalkan ke puncak -1 dB, jadi jauh lebih
 | 17_beep | 0,35 | 0,09 | peringatan, notifikasi (SANGAT keras, jaga kecil) |
 | 18_clean_fast | 0,49 | 0,32 | membersihkan, merapikan, menghapus |
 | 19_data_transfer | 1,50 | 0,35 | data berpindah, unggah/unduh |
-| 20_glitch | 0,95 | 0,09 | gangguan, sistem error (SANGAT keras, jaga kecil) |
 | 21_keyboard_press | 0,25 | 0,37 | satu ketukan tombol |
 | 22_mouse_click | 0,21 | 0,40 | klik mouse |
 | 23_paper_slide | 0,56 | 0,29 | kertas/kartu/catatan masuk |
@@ -37,9 +36,10 @@ Semua file WAV stereo 48 kHz, sudah dinormalkan ke puncak -1 dB, jadi jauh lebih
 | 29_build_up | 1,68 | 0,31 | ketegangan naik menjelang poin penting |
 
 ## Aturan memakai SFX
+- Efek glitch DILARANG (tidak ada di pustaka; jangan pula memakai SFX glitch dari pengguna). Untuk gangguan atau error, pakai `28_glass_shatter` kecil atau tanpa efek.
 - Satu efek per kejadian visual; jangan lebih dari satu efek per detik; jangan menumpuk dua efek pada detik yang sama.
 - Letakkan efek 0 sampai 0,05 detik sebelum kejadian visualnya (`at` dalam detik absolut video = awal scene + `t` momen animasi; hitung dari tabel waktu).
-- Jangan menaruh efek saat kata penting sedang diucapkan bila efeknya panjang atau berfrekuensi tinggi (whoosh panjang, beep, glitch). Geser ke jeda antar kalimat.
+- Jangan menaruh efek saat kata penting sedang diucapkan bila efeknya panjang atau berfrekuensi tinggi (whoosh panjang, beep). Geser ke jeda antar kalimat.
 - Transisi antar scene: `fade` tanpa efek atau `07_fade_in`; `push`: `05_slide`; `iris`: `27_transition` (potong `durasi` 1,2) atau `26_rm_whoosh`; zoom-through: `09_whoosh_fast`.
 - Efek panjang (`10_loading`, `24_rewind`, `27_transition`, `07_fade_in`) dipotong dengan `durasi` agar tidak melewati scene.
 - Format di `src/data/sfx.json`: `{"at": 12.4, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3}`; file ada di `public/sfx/`. Salin hanya file yang dipakai.

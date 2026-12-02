@@ -1,87 +1,42 @@
-import React from 'react';
-import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {TransitionSeries, linearTiming} from '@remotion/transitions';
-import {fade} from '@remotion/transitions/fade';
-import {slide} from '@remotion/transitions/slide';
-import {SCENES, VO} from './script';
-import {ENABLE_MUSIC, ENABLE_OUTRO, ENABLE_SFX, ENABLE_VO, MUSIC_FILE, MUSIC_VOLUME, OUTRO_FILE} from './flags';
-import {FPS, OUTRO_FRAMES, SLOTS, TOTAL_FRAMES, TRANS} from './timing';
-import {C} from './theme';
-import {irisWipe} from './transitions';
-import {Overlay} from './components/Overlay';
-import {SCENE_COMPONENTS} from './scenes';
-import sfx from './data/sfx.json';
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {renderFrame, setup} from './engine/film';
+import {loadFonts} from './fonts';
+import subs from './engine/subs.json';
 
-const presentationFor = (kind: string) => {
-  if (kind === 'iris') return irisWipe(C.accent);
-  if (kind === 'push') return slide({direction: 'from-right'});
-  return fade();
-};
-
-/**
- * Efek suara dari src/data/sfx.json: [{at: detik, file: '12_pop.wav', volume: 0.3, durasi: 0.5}].
- * File ada di public/sfx/. durasi (detik) opsional untuk memotong efek yang panjang.
- */
-const Sfx: React.FC = () => (
-  <>
-    {(sfx as {at: number; file: string; volume?: number; durasi?: number}[]).map((s, i) => (
-      <Sequence
-        key={i}
-        from={Math.max(0, Math.round(s.at * FPS))}
-        durationInFrames={s.durasi ? Math.max(1, Math.round(s.durasi * FPS)) : undefined}
-      >
-        <Audio src={staticFile(`sfx/${s.file}`)} volume={s.volume ?? 0.3} />
-      </Sequence>
-    ))}
-  </>
-);
-
-const Outro: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
-  return (
-    <AbsoluteFill style={{opacity: o, backgroundColor: '#000'}}>
-      <OffthreadVideo src={staticFile(OUTRO_FILE)} />
-    </AbsoluteFill>
-  );
-};
-
+// Seluruh gambar (ilustrasi, logo, subtitle) digambar oleh mesin canvas di src/engine/film.js.
+// Audio: VO + efek suara yang sudah dicampur dan dinormalisasi ke -16 LUFS.
 export const Video: React.FC = () => {
-  const kids: React.ReactElement[] = [];
-  SLOTS.forEach((slot, i) => {
-    const kind = SCENES[i].kind;
-    if (i > 0 && kind !== 'cut') {
-      kids.push(
-        <TransitionSeries.Transition
-          key={`t${slot.id}`}
-          presentation={presentationFor(kind) as never}
-          timing={linearTiming({durationInFrames: TRANS, easing: Easing.inOut(Easing.cubic)})}
-        />,
-      );
-    }
-    const SceneComp = SCENE_COMPONENTS[i];
-    kids.push(
-      <TransitionSeries.Sequence key={`s${slot.id}`} durationInFrames={slot.length}>
-        <SceneComp />
-      </TransitionSeries.Sequence>,
-    );
-  });
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  const [handle] = useState(() => delayRender('Memuat font, logo, dan tekstur'));
+
+  useEffect(() => {
+    loadFonts()
+      .then(() => setup(staticFile('logo_223.png'), subs as [number, number, string][]))
+      .then(() => setReady(true))
+      .catch((e) => {
+        console.error(e);
+        continueRender(handle);
+      });
+  }, [handle]);
+
+  useLayoutEffect(() => {
+    if (!ready || !ref.current) return;
+    const ctx = ref.current.getContext('2d');
+    if (ctx) renderFrame(ctx, frame / fps);
+  }, [frame, fps, ready]);
+
+  useEffect(() => {
+    if (ready) continueRender(handle);
+  }, [ready, handle]);
+
   return (
-    <AbsoluteFill style={{backgroundColor: C.bg}}>
-      <Sequence durationInFrames={TOTAL_FRAMES}>
-        <AbsoluteFill>
-          <TransitionSeries>{kids}</TransitionSeries>
-          <Overlay />
-        </AbsoluteFill>
-      </Sequence>
-      {ENABLE_VO && <Audio src={staticFile(VO.file)} />}
-      {ENABLE_MUSIC && <Audio src={staticFile(MUSIC_FILE)} volume={MUSIC_VOLUME} loop />}
-      {ENABLE_SFX && <Sfx />}
-      {ENABLE_OUTRO && OUTRO_FRAMES > 0 && (
-        <Sequence from={TOTAL_FRAMES} durationInFrames={OUTRO_FRAMES}>
-          <Outro />
-        </Sequence>
-      )}
+    <AbsoluteFill style={{backgroundColor: '#000'}}>
+      <canvas ref={ref} width={1920} height={1080} style={{width: '100%', height: '100%'}} />
+      <Audio src={staticFile('audio_final.m4a')} />
     </AbsoluteFill>
   );
 };

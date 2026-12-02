@@ -24,6 +24,18 @@ Jelaskan singkat di bawah blok kode:
 
 **3. Periksa video.** Klik di area video, tekan spasi. Perhatikan: gambar pas dengan kata, karakter bergerak pelan dan menghadap objek yang dibahas, subtitle benar, tidak ada teks bertumpuk, logo di kanan atas, suara terdengar. Suara bisa putus di pratinjau karena berat; itu normal dan tidak terbawa ke hasil render. Bila ada masalah, kirim nomor scene dan detiknya.
 
+**3b. Mengedit sendiri di Studio (bila perlu).** Tulis singkat:
+- Di timeline bawah, setiap elemen punya baris sendiri dengan nama yang jelas (mis. "Judul scene 2"). Klik barisnya, atau klik elemennya di pratinjau.
+- Panel kanan menampilkan kolom yang bisa diubah: isi teks, posisi x/y, ukuran, warna, detik muncul/keluar, serta Offset (geser), Scale, dan Rotation. Ubah nilainya; elemen lain tidak ikut bergerak.
+- Perubahan langsung tersimpan ke file scene di folder `src/scenes/`. Batalkan dengan Ctrl+Z.
+- Subtitle tidak diedit di Studio, tetapi di `src/data/video.json`.
+
+**3c. Waktu subtitle lebih presisi (opsional, hanya bila ada subtitle yang meleset).** Hentikan Studio dengan Ctrl+C, lalu satu baris:
+
+    npm run srt && npx remotion studio src/index.ts --force-new
+
+Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit). Teks subtitle tetap dari script; hanya waktunya yang diperbarui di `src/data/video.json` dan `subtitle.srt`. Animasi scene ikut bergeser karena dihitung dari waktu kata. Cue yang dilaporkan "cocok rendah" perlu dicek di Studio.
+
 **4. Render (satu baris, setelah video dicek).** Hentikan Studio dulu dengan Ctrl+C di terminal, lalu:
 
     npx remotion render src/index.ts Main out/video.mp4
@@ -36,6 +48,8 @@ Alternatif di Studio: Render, pilih Main, codec H.264. Video 2-3 menit bisa pulu
 
 Penutup: minta pengguna mengirim hasil atau pesan error dari baris yang gagal, dan tanyakan apakah ada revisi.
 
+PENTING tentang revisi: baris pemasangan diawali `rm -rf src public`, jadi edit pengguna di Studio akan hilang bila zip revisi dipasang. Ingatkan: bila sudah mengedit di Studio lalu ingin revisi dari Claude, push dulu (baris langkah 5), lalu kirim folder `src` terbaru (zip dari Codespace: `zip -r src_terbaru.zip src`) atau tautan repo, supaya Claude merevisi dari versi pengguna.
+
 ## Bila ada error (sebutkan hanya bila terjadi)
 - `unzip: cannot find or open ...`: zip belum terunggah atau namanya beda. Jalankan `ls`, pastikan nama zip sama persis, lalu jalankan ulang baris pemasangan.
 - `Cannot find module '@remotion/transitions'`: jalankan `npm install` lagi, lalu `npx remotion studio src/index.ts --force-new`.
@@ -44,3 +58,4 @@ Penutup: minta pengguna mengirim hasil atau pesan error dari baris yang gagal, d
 - "Already running ... --force-new": jalankan satu baris `pkill -f remotion; npx remotion studio src/index.ts --force-new`.
 - Studio mati sendiri: Codespace tertidur. Muat ulang halaman, lalu `npx remotion studio src/index.ts --force-new`.
 - Peringatan `npm warn install-scripts` tentang esbuild boleh diabaikan.
+- `npm run srt` gagal saat mengunduh atau memasang whisper.cpp: ulangi sekali; bila tetap gagal, lewati langkah ini (subtitle dari Claude sudah bisa dipakai) dan kirim pesan errornya.

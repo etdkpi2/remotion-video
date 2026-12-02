@@ -55,12 +55,12 @@ Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih
 - **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
 - **Mulut bergerak** saat narasi berbicara (otomatis dari waktu subtitle), tersenyum saat jeda. Kepala mengangguk sangat pelan saat bicara. Matikan dengan `bicara={false}` untuk tokoh yang bukan pembicara.
 - **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
-- Rambut: `pendek`, `panjang`, `kerudung`. Warna lewat `warna={{baju, celana, aksen, kulit, rambut, sepatu}}`.
+- Rambut: `pendek` (bawaan), `panjang`, `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, kulit, rambut, sepatu}}`.
 
 ```tsx
 const BOTOL = {x: 1250, y: 440};
 <KarakterVektor
-  x={520} y={920} tinggi={760} rambut="kerudung" warna={{baju: C.blue, rambut: '#5B3F8C'}}
+  x={520} y={920} tinggi={760} rambut="pendek" warna={{baju: C.blue, rambut: '#3A2A20'}}
   pose={[{at: -10, pose: 'turun'}, {at: 0.8, pose: 'menunjuk'}]}   // pose jatuh pada kata kuncinya
   mode={[{at: -1, mode: 'goyang'}, {at: 0.8, mode: 'hadap', target: BOTOL}]}
 />

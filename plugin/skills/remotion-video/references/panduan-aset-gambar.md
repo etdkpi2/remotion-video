@@ -35,9 +35,9 @@ Karakter, vektor, ilustrasi, dan foto dari pengguna adalah SATU jenis: aset gamb
 - Tiga ukuran: `kecil` (lebar ±480 px), `sedang` (±760 px), `besar` (±1100 px). Pilih sesuai peran gambar di scene: besar untuk contoh kasus utama, kecil untuk pendamping.
 - Bingkai putih dengan sudut membulat dan bayangan lembut. Keterangan di bawah gambar, singkat (maksimal 8 kata), diambil dari narasi atau teks di layar, tidak dikarang.
 - Masuk dengan memudar dan naik sedikit, lalu melayang pelan (siklus ≥ 4 detik). Boleh diberi lingkaran sorot atau panah bila narasi menunjuk bagian tertentu.
-- Kartu foto tidak boleh masuk zona logo atau subtitle; keterangan berada di atas y 760.
+- Kartu foto tidak boleh masuk zona logo atau jalur subtitle (y 960-1010); keterangan di atas y 940.
 
 ## 6. Ukuran dan zona aman
-- Karakter: tinggi tampil 560 sampai 820 px (satu karakter dominan hingga 900 px), ujung kaki y ≤ 930, wajah dan tangan di atas y 760.
+- Karakter: tinggi tampil 560 sampai 820 px (satu karakter dominan hingga 900 px), ujung kaki y ≤ 930, wajah tidak tertutup elemen lain dan tidak berada di jalur subtitle (y 960-1010).
 - Objek: proporsional dengan karakter; jangan lebih tinggi dari karakter kecuali objek itu pokok bahasan scene.
 - Karakter di satu sisi (kiri atau kanan), isi informasi (kartu, objek, label) di sisi lain.

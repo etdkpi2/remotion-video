@@ -1,36 +1,17 @@
 // CONTOH pola scene. Ganti seluruh isi file scene dengan visual gaya yang dipilih.
-// Aturan: semua momen animasi dalam detik sejak kata pertama scene (t), tanpa Math.random dan tanpa animasi CSS.
+// Aturan: semua teks di layar lewat <Teks>, setiap elemen terpisah dan diberi `name` yang jelas
+// supaya bisa dipilih, digeser, dan diedit sendiri di Remotion Studio.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {useT, defineScene} from '../sceneTime';
-import {pop, ramp} from '../anim';
-import {C, FONT_JUDUL} from '../theme';
+import {defineScene} from '../sceneTime';
+import {C} from '../theme';
+import {Teks} from '../components/Teks';
 
-const Content: React.FC = () => {
-  const {t} = useT();
-  const k = pop(t, 0.3);
-  const o = ramp(t, 0.2, 0.6);
-  return (
-    <AbsoluteFill style={{background: `linear-gradient(${C.bg}, ${C.bg2})`}}>
-      <div
-        style={{
-          position: 'absolute',
-          left: 160,
-          top: 380,
-          padding: '24px 56px',
-          background: C.accent,
-          color: C.white,
-          fontFamily: FONT_JUDUL,
-          fontWeight: 900,
-          fontSize: 96,
-          transform: `scale(${0.6 + 0.4 * k}) rotate(-3deg)`,
-          opacity: o,
-        }}
-      >
-        CONTOH SCENE 1
-      </div>
-    </AbsoluteFill>
-  );
-};
+const Content: React.FC = () => (
+  <AbsoluteFill style={{background: `linear-gradient(${C.bg}, ${C.bg2})`}}>
+    <Teks name="Judul scene 1" teks="CONTOH SCENE 1" x={160} y={380} lebar={1400} ukuran={96} tebal={900} latar={C.accent} putar={-3} masuk={0.3} animasi="pop" />
+    <Teks name="Subjudul scene 1" teks="Teks ini bisa diedit di Studio" x={170} y={600} lebar={1400} ukuran={44} tebal={700} masuk={0.8} />
+  </AbsoluteFill>
+);
 
 export const Scene1 = defineScene(0, Content);

@@ -3,12 +3,14 @@
 Baca seluruhnya sebelum membangun scene.
 
 ## 1. Waktu dan teks
-- SRT adalah sumber kebenaran untuk suara. Bila narasi di script berbeda dari yang diucapkan, pakai SRT.
-- Tiap scene dimulai pada kata pertamanya di SRT dan selesai pada kata terakhirnya. Total video = akhir suara + ekor 0,5 detik. Semua dihitung dari data (`src/data/video.json`), tanpa angka mati.
+- Pengguna hanya mengirim script dan mp3; SRT dibuat Claude dengan `scripts/buat_srt.py` (script diselaraskan ke jeda di mp3). Teks subtitle = narasi script yang diucapkan. Bila pengguna mengatakan VO menyimpang dari script, ikuti koreksi pengguna. Bila pengguna kebetulan mengirim SRT sendiri, pakai waktunya, dan gabungkan potongan yang terpotong-potong menjadi per frasa.
+- Tabel waktu hasil `buat_srt.py` (dengan tanda CEK) ditunjukkan ke pengguna sebelum membangun scene. Untuk waktu per kata yang lebih presisi, pengguna boleh menjalankan `npm run srt` (Whisper) di Codespace.
+- Tiap scene dimulai pada kata pertamanya di SRT hasil penyelarasan dan selesai pada kata terakhirnya. Total video = akhir suara + ekor 0,5 detik. Semua dihitung dari data (`src/data/video.json`), tanpa angka mati.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.
 - Teks di layar: kata sebelum ":" di script (Pita, Pill, Kartu, Sumber, Lencana, dan sejenisnya) adalah JENIS komponen, bukan teks. Tampilkan hanya teks setelah ":".
 - Transisi fade, push, dan iris memakai TransitionSeries lewat `kind` di video.json. Transisi lain (zoom-through, match cut, pan, mundur kamera) dibuat sebagai animasi di dalam scene dengan `kind: "cut"`.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
+- Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
 
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
@@ -19,19 +21,32 @@ Baca seluruhnya sebelum membangun scene.
 - Minimal 3 jenis transisi per video; jenis yang sama tidak dipakai dua kali berturut-turut.
 - Fokus lewat pop-up ±8% atau penunjuk (panah, lingkaran sorot) pada elemen yang sedang dibahas. Jangan meredupkan elemen lain. Maksimal 3 warna aksen per scene.
 - Kontras: objek berwarna di depan latar ramai diberi garis tepi putih 5 px; grafik diletakkan di atas kartu putih.
+- Panah dan diagram SELALU berlabel (label singkat di pangkal atau di samping panah, lewat `Teks`). Panah tidak boleh melewati atau menimpa label lain; belokkan dengan `lengkung` atau pindahkan labelnya.
+- Balon ucapan atau pikiran lewat komponen `Balon`, menempel ke tokoh (ujung ekor tepat di atas kepala), isi maks 8 kata.
 - Istilah asing (training, update, briefing, KPI) dicetak miring, termasuk di subtitle (lewat `istilahAsing` di video.json). Nama merek dan singkatan unit kerja tetap tegak.
 - Jangan pakai glyph di luar subset latin (misalnya panah): gambar sebagai SVG.
 - Jangan pakai Math.random (pakai `random("seed")` dari remotion) dan jangan pakai animasi CSS. Animasi hanya lewat useCurrentFrame, spring, interpolate.
 
+## 2b. Elemen yang bisa diedit di Studio (WAJIB)
+- Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
+- Semua teks di layar (judul, pita, pill, kartu, label, angka) lewat komponen `Teks`. Jangan menulis teks langsung di `<div>` atau `<text>` SVG, kecuali teks dekoratif latar (mis. nomor bab samar).
+- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; panah dan sorot lewat `Penunjuk`; balon ucapan atau pikiran lewat `Balon`.
+- Setiap elemen ditulis sebagai elemen JSX TERPISAH langsung di scene, dengan `name` yang jelas dalam bahasa Indonesia (mis. `name="Judul scene 2"`, `name="Botol"`). Jangan membungkus beberapa elemen dalam satu komponen kelompok; jangan membuat elemen lewat `.map()` bila pengguna mungkin ingin menggesernya satu per satu.
+- Nilai yang bisa diedit (teks, x, y, ukuran, lebar, tinggi, masuk, keluar, warna) ditulis sebagai angka atau teks langsung (literal), bukan konstanta atau hasil hitungan, supaya Studio bisa menyimpannya. Konstanta boleh untuk `target` mode hadap dan titik Penunjuk.
+- Dekorasi latar (pola, gradasi, bentuk samar) boleh digabung dalam satu komponen latar.
+- `Teks` membungkus otomatis bila lebih panjang dari `lebar` (default 800 px). Beri `lebar` yang cukup untuk judul besar dan cek di gambar diam bahwa teks yang membungkus tidak menimpa elemen di bawahnya.
+
 ## 3. Zona aman
 - Zona logo: tidak ada teks atau objek penting di x > 1580 dan y < 165.
-- Zona subtitle: tidak ada teks atau objek penting di y > 760. Pengecualian: ujung kaki karakter boleh sampai y 930.
+- Seluruh bingkai boleh dipakai (elemen boleh sampai ke bawah), DENGAN syarat: tidak ada teks, objek penting, atau wajah karakter di jalur subtitle y 960 sampai 1010, dan tidak ada elemen yang menutupi wajah karakter.
+- Ujung kaki karakter boleh sampai y 930. Latar, lantai, dan dekorasi samar boleh melewati jalur subtitle.
 
 ## 4. Gambar pengguna dan gambar kode
 - Semua gambar dari pengguna (karakter, objek, ilustrasi, foto) diatur oleh `panduan-aset-gambar.md`. Karakter digerakkan menurut `panduan-gerak.md`.
 - Bagian yang tidak punya gambar pengguna digambar dengan kode (SVG, ikon, diagram, kartu) sesuai gaya terpilih. JANGAN membuat gambar raster.
 - Tanpa gambar karakter dari pengguna: tawarkan karakter vektor buatan Claude (komponen `KarakterVektor`). Bila pengguna menjawab ya, orang di video HANYA lewat komponen itu (jangan menggambar orang dengan cara lain). Bila tidak, video tanpa orang: ilustrasi SVG, ikon, dan kartu.
-- Warna `KarakterVektor` (baju, celana, aksen, kerudung) mengikuti palet gaya terpilih; kulit dan rambut boleh bervariasi antar tokoh. Satu tokoh, satu kombinasi warna sepanjang video.
+- Karakter vektor NETRAL secara bawaan: tanpa atribut agama atau identitas (kerudung, peci, simbol). `rambut="kerudung"` HANYA bila pengguna memintanya.
+- Warna `KarakterVektor` (baju, celana, aksen, kerudung bila diminta) mengikuti palet gaya terpilih; kulit dan rambut boleh bervariasi antar tokoh. Satu tokoh, satu kombinasi warna sepanjang video.
 - Jangan mengubah file gambar pengguna (ukuran, warna, potongan). Salin apa adanya ke `public/gambar/`. Pengecualian: WebP berekstensi .png disimpan ulang sebagai PNG asli.
 
 ## 5. Logo
@@ -41,7 +56,11 @@ Baca seluruhnya sebelum membangun scene.
 
 ## 6. Subtitle
 - Diatur oleh Overlay di templat: Poppins SemiBold 600, 34 px, putih, garis tepi hitam 3 px, tanpa kotak atau pita, satu baris, baseline y=1000, rata tengah.
-- Tugasmu: isi `cues[].text` di video.json dengan kata yang SAMA persis dengan SRT, penulisan dirapikan: potongan yang memulai kalimat baru diawali huruf kapital, titik hanya di akhir kalimat, "Bapak/Ibu" selalu kapital, ejaan baku. Potongan yang terlalu panjang dibagi otomatis oleh kode.
+- Tugasmu: isi `cues[].text` di video.json dengan narasi yang diucapkan, penulisan dirapikan: potongan yang memulai kalimat baru diawali huruf kapital, titik hanya di akhir kalimat, ejaan baku. Potongan yang terlalu panjang dibagi otomatis oleh kode.
+- Waktu tampil minimal 1,8 detik per potongan (dijaga oleh `buat_srt.py` dan `subtitles.ts`). Potongan per frasa, bukan per beberapa kata.
+- "Bapak/Ibu" selalu kapital dan diikuti koma bila menjadi sapaan ("Bapak/Ibu, coba perhatikan").
+- Angka: tahun, persen, dan data ditulis angka (2025, 30%, 12 toko). Bilangan satu sampai sembilan yang berdiri sendiri ditulis huruf ("tiga langkah").
+- Istilah asing yang tidak ada di KBBI dicetak miring (masuk `istilahAsing`). Nama merek, nama orang, dan singkatan unit kerja tetap tegak.
 
 ## 7. Outro
 Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/flags.ts`. Pengguna yang menghapus sendiri bila tidak perlu.
@@ -53,6 +72,6 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 ## 9. Pemeriksaan sebelum mengirim
 - `tsc` sampai bersih.
 - Tabel awal tiap scene (detik) dan durasi total.
-- Gambar diam hanya untuk 3-4 frame paling berisiko (scene paling ramai, scene dengan karakter menghadap objek, kartu foto, teks terpanjang). Periksa: zona logo dan subtitle, zona aman karakter, karakter menghadap ke objek yang benar, penunjuk mengenai objeknya, teks bertumpuk, teks muat di kotaknya, keterangan kartu foto terbaca, kontras cukup, latar penuh. Perbaiki semua temuan dalam satu putaran.
+- Gambar diam hanya untuk 3-4 frame paling berisiko (scene paling ramai, scene dengan karakter menghadap objek, kartu foto, teks terpanjang). Periksa: zona logo, jalur subtitle y 960-1010 bersih, wajah karakter tidak tertutup, panah berlabel dan tidak menimpa label, zona aman karakter, karakter menghadap ke objek yang benar, penunjuk mengenai objeknya, teks bertumpuk, teks muat di kotaknya, keterangan kartu foto terbaca, kontras cukup, latar penuh. Perbaiki semua temuan dalam satu putaran.
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.

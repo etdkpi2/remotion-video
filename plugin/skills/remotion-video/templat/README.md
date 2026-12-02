@@ -1,9 +1,9 @@
 # Templat proyek Remotion (kode dasar)
 
-Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 3 rambut, bicara, hadap), Objek, Penunjuk, dan KartuFoto dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 3 rambut, bicara, hadap), Objek, Penunjuk, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
 
 ## Boleh / harus diganti per video
-- `src/data/video.json`: data video. WAJIB diisi dari SRT (skema di bawah).
+- `src/data/video.json`: data video. WAJIB diisi dari hasil `scripts/buat_srt.py` (skema di bawah). SRT tidak diminta dari pengguna.
 - `src/data/sfx.json`: daftar efek suara, hanya bila pengguna memilih SFX. Bila tidak, biarkan `[]`.
 - `src/theme.ts`: isi `C` dengan palet gaya terpilih (kunci `bg`, `bg2`, `accent`, `white` harus tetap ada; `accent` dipakai iris wipe).
 - `src/fonts.ts`: ganti `FONT_JUDUL` sesuai font judul gaya. `FONT_SUB` (Poppins, tegak dan miring) JANGAN diganti.
@@ -14,19 +14,25 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
 - `voFile`: `"vo.mp3"`; `voDuration`: durasi mp3 dalam detik (ukur dengan ffprobe).
 - `istilahAsing`: istilah asing yang dicetak miring di subtitle (huruf kecil, tanpa duplikat).
 - `scenes`: `[{ "id": 1, "kind": "cut" }, ...]` urut. `kind` = transisi MASUK ke scene itu: `fade`, `push`, `iris`, atau `cut` (`cut` = transisi dibuat sebagai animasi di dalam scene). Scene 1 selalu `cut`.
-- `cues`: salinan SRT: `{ "scene": 1, "from": detik, "to": detik, "text": "..." }`. Waktu persis dari SRT. `text` memuat kata yang SAMA dengan SRT; hanya penulisan yang dirapikan. Setiap scene wajib punya minimal satu cue. Pemetaan cue ke scene berdasarkan ISI teks.
+- `cues`: hasil `buat_srt.py` (`<prefix>.json`): `{ "scene": 1, "from": detik, "to": detik, "text": "..." }`. Waktu dari penyelarasan script ke mp3; `text` = narasi script yang diucapkan, sudah dirapikan. Waktu tampil minimal 1,8 detik dijaga di `subtitles.ts`. Setiap scene wajib punya minimal satu cue. Pemetaan cue ke scene berdasarkan ISI teks.
 
 ## Cara kerja waktu
 - Awal scene = cue pertama scene (scene 1 mulai di frame 0). Akhir scene terakhir = `voDuration` + 0,5 detik. Semua dihitung dari data.
 - Di dalam scene, `useT()` memberi `t` = detik sejak kata pertama scene. Semua momen animasi ditulis dalam `t`.
 - Transisi `fade`, `push`, `iris` memakai TransitionSeries (30 frame, overlap). Scene `cut` mendapat pemanasan secukupnya.
+
+## Bisa diedit di Studio
+Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): setiap elemen muncul sebagai baris sendiri di timeline Studio, bisa dipilih dan diubah (teks, x, y, ukuran, waktu, warna, serta Offset/Scale/Rotation) tanpa elemen lain ikut bergerak, dan Studio menyimpan perubahannya ke file scene. Syarat: elemen ditulis terpisah di scene, diberi `name`, dan nilainya literal. Pembungkus kotak seleksi ada di `components/KotakEdit.tsx`.
+
+- `<Teks name teks x y lebar ukuran warna tebal font rata miring latar radius padding bayangan garisKiri garisBawah putar masuk keluar animasi melayang />`: SEMUA teks di layar. `x, y` = pojok kiri atas. `animasi`: `pudar`, `geser`, `pop`, `ketik`. Pita: `latar` + `putar={-3}`; kartu: `latar="#fff"` + `garisKiri` + `bayangan`; judul: `garisBawah`. Istilah asing ditulis `*kata*` agar miring.
+- `<Balon name teks x y jenis sisi lebar ukuran warna latar garis masuk keluar />`: balon ucapan (`jenis="ucapan"`) atau balon pikiran (`"pikiran"`) yang menempel ke tokoh. `x, y` = ujung ekor, letakkan tepat di atas kepala tokoh. `sisi`: `kanan`, `kiri`, `tengah` (letak badan balon). Isi singkat (maks 8 kata).
 
 ## Komponen gambar pengguna (file di `public/gambar/`, data di `src/data/gambar.json`)
 - `<Karakter file x y tinggi mode masuk keluar hadap poses garis bayangan />`
@@ -38,12 +44,15 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `<KarakterVektor x y tinggi rambut warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Tidak butuh file gambar.
   - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
-  - `rambut`: `pendek`, `panjang`, `kerudung`. `warna`: `{kulit, rambut, baju, celana, sepatu, aksen}`.
+  - `rambut`: `pendek` (bawaan), `panjang`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen}`.
   - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan untuk `dari` pada Penunjuk.
 - `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 8%.
-- `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 760.
+- `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.
 - `<Penunjuk jenis ke dari r muncul hilang warna tebal lengkung />`: `panah` (melengkung, dari tangan ke objek), `lingkaran` (sorot di sekitar `ke`, jari-jari `r`), `garis` (putus-putus). Warna default `C.accent`.
 - Aturan lengkap: `references/panduan-aset-gambar.md` dan `references/panduan-gerak.md`.
+
+## Waktu subtitle lebih presisi (opsional, di Codespace)
+`npm run srt` memasang whisper.cpp dan model `small` (sekali, unduhan ±500 MB), mentranskripsi `public/vo.mp3`, lalu menyelaraskan kata-kata script ke waktu kata Whisper. Hasilnya menimpa `cues` di `src/data/video.json` dan menulis `subtitle.srt`. Teks tetap dari script. Model lain: `WHISPER_MODEL=medium npm run srt`. Cue dengan kecocokan rendah dilaporkan untuk dicek.
 
 ## SFX dan logo
 - SFX: `[{ "at": detik, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3 }]` (durasi opsional), file di `public/sfx/`. Lihat `references/sfx-peta.md`.
@@ -51,7 +60,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 
 ## Struktur zip hasil
 ```
-package.json, tsconfig.json, README_PASANG.md, .gitignore
+package.json, tsconfig.json, README_PASANG.md, RINGKASAN_GAYA.md, .gitignore, subtitle.srt, scripts/srt-presisi.mjs
 public/  vo.mp3, Logo_Indomaret.png (atau logo pengguna), gambar/ (gambar pengguna yang dipakai), (sfx/ yang dipakai)
 src/     (semua file di templat ini, scene sudah diganti)
 ```

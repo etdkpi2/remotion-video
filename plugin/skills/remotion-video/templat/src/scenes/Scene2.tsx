@@ -7,13 +7,15 @@ import {C} from '../theme';
 import {Karakter} from '../components/Karakter';
 import {Objek} from '../components/Objek';
 import {Penunjuk} from '../components/Penunjuk';
+import {Balon} from '../components/Balon';
 
 const OBJ = {x: 1250, y: 470};
 
 const Content: React.FC = () => (
   <AbsoluteFill style={{background: `linear-gradient(${C.bg}, ${C.bg2})`}}>
-    <Objek file="contoh_objek.png" x={OBJ.x} y={OBJ.y} lebar={420} masuk={1.0} sorot={[2.2, 4.5]} garis />
+    <Objek name="Objek contoh" file="contoh_objek.png" x={OBJ.x} y={OBJ.y} lebar={420} masuk={1.0} sorot={[2.2, 4.5]} garis />
     <Karakter
+      name="Karakter utama"
       file="contoh_karakter.png"
       x={520}
       y={930}
@@ -25,8 +27,10 @@ const Content: React.FC = () => (
       ]}
       garis
     />
-    <Penunjuk jenis="panah" dari={{x: 820, y: 390}} ke={{x: OBJ.x - 240, y: OBJ.y}} muncul={2.0} hilang={5.0} />
-    <Penunjuk jenis="lingkaran" ke={OBJ} r={250} muncul={2.3} hilang={5.0} />
+    {/* Balon menempel ke tokoh: ujung ekor di atas kepala (x tokoh, y puncak kepala). */}
+    <Balon name="Balon tokoh" teks="Ini yang dimaksud!" jenis="ucapan" sisi="kanan" x={560} y={185} lebar={380} masuk={2.0} keluar={4.6} />
+    <Penunjuk name="Panah ke objek" jenis="panah" dari={{x: 820, y: 390}} ke={{x: OBJ.x - 240, y: OBJ.y}} muncul={2.0} hilang={5.0} />
+    <Penunjuk name="Lingkaran sorot" jenis="lingkaran" ke={OBJ} r={250} muncul={2.3} hilang={5.0} />
   </AbsoluteFill>
 );
 
