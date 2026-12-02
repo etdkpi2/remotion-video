@@ -29,8 +29,9 @@ Baca seluruhnya sebelum membangun scene.
 
 ## 4. Gambar pengguna dan gambar kode
 - Semua gambar dari pengguna (karakter, objek, ilustrasi, foto) diatur oleh `panduan-aset-gambar.md`. Karakter digerakkan menurut `panduan-gerak.md`.
-- Bagian yang tidak punya gambar pengguna digambar dengan kode (SVG, ikon, diagram, kartu) sesuai gaya terpilih. JANGAN membuat gambar raster dan JANGAN menggambar orang sendiri.
-- Tanpa gambar karakter dari pengguna: video tanpa orang, hanya ilustrasi SVG, ikon, dan kartu.
+- Bagian yang tidak punya gambar pengguna digambar dengan kode (SVG, ikon, diagram, kartu) sesuai gaya terpilih. JANGAN membuat gambar raster.
+- Tanpa gambar karakter dari pengguna: tawarkan karakter vektor buatan Claude (komponen `KarakterVektor`). Bila pengguna menjawab ya, orang di video HANYA lewat komponen itu (jangan menggambar orang dengan cara lain). Bila tidak, video tanpa orang: ilustrasi SVG, ikon, dan kartu.
+- Warna `KarakterVektor` (baju, celana, aksen, kerudung) mengikuti palet gaya terpilih; kulit dan rambut boleh bervariasi antar tokoh. Satu tokoh, satu kombinasi warna sepanjang video.
 - Jangan mengubah file gambar pengguna (ukuran, warna, potongan). Salin apa adanya ke `public/gambar/`. Pengecualian: WebP berekstensi .png disimpan ulang sebagai PNG asli.
 
 ## 5. Logo

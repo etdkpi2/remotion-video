@@ -1,6 +1,6 @@
 # Templat proyek Remotion (kode dasar)
 
-Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Objek, Penunjuk, dan KartuFoto dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 3 rambut, bicara, hadap), Objek, Penunjuk, dan KartuFoto dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
 
 ## Boleh / harus diganti per video
 - `src/data/video.json`: data video. WAJIB diisi dari SRT (skema di bawah).
@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Objek, 
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -35,6 +35,11 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Objek, 
   - `hadap` dengan `target`: geser mendekat (maks 45 px), condong 2,5°, skala 1,03, dan berbalik arah otomatis (meredup 0,6 detik) bila objek di sisi lain.
   - `hadap` (prop) = arah saat tidak dalam mode hadap; default arah bawaan gambar.
   - `poses`: `[{at, file}]` untuk pose lain tokoh yang sama (potong langsung).
+- `<KarakterVektor x y tinggi rambut warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Tidak butuh file gambar.
+  - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
+  - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
+  - `rambut`: `pendek`, `panjang`, `kerudung`. `warna`: `{kulit, rambut, baju, celana, sepatu, aksen}`.
+  - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan untuk `dari` pada Penunjuk.
 - `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 8%.
 - `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 760.
 - `<Penunjuk jenis ke dari r muncul hilang warna tebal lengkung />`: `panah` (melengkung, dari tangan ke objek), `lingkaran` (sorot di sekitar `ke`, jari-jari `r`), `garis` (putus-putus). Warna default `C.accent`.

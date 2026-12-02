@@ -1,0 +1,394 @@
+{
+ "judul": "Feedforward: Evaluasi Tanpa Debat Kusir",
+ "voFile": "vo.mp3",
+ "voDuration": 189.074,
+ "istilahAsing": [
+  "self-image",
+  "error",
+  "shift",
+  "handover",
+  "impactful",
+  "feedback",
+  "feedforward"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "kind": "cut"
+  },
+  {
+   "id": 2,
+   "kind": "push"
+  },
+  {
+   "id": 3,
+   "kind": "fade"
+  },
+  {
+   "id": 4,
+   "kind": "cut"
+  },
+  {
+   "id": 5,
+   "kind": "push"
+  },
+  {
+   "id": 6,
+   "kind": "iris"
+  },
+  {
+   "id": 7,
+   "kind": "cut"
+  }
+ ],
+ "cues": [
+  {
+   "scene": 1,
+   "from": 0.0,
+   "to": 1.579,
+   "text": "Kita panggil tim ke ruangan."
+  },
+  {
+   "scene": 1,
+   "from": 1.952,
+   "to": 4.692,
+   "text": "Niatnya evaluasi kerjaan yang salah kemarin."
+  },
+  {
+   "scene": 1,
+   "from": 4.921,
+   "to": 6.572,
+   "text": "Sudah diajak ngobrol baik-baik."
+  },
+  {
+   "scene": 1,
+   "from": 6.844,
+   "to": 10.019,
+   "text": "Sudah dikasih tahu salahnya di mana. Tapi responnya?"
+  },
+  {
+   "scene": 1,
+   "from": 10.196,
+   "to": 12.047,
+   "text": "Malah panjang lebar cari alasan."
+  },
+  {
+   "scene": 2,
+   "from": 13.56,
+   "to": 17.323,
+   "text": "Niatnya memperbaiki, malah jadi debat gak ada habisnya."
+  },
+  {
+   "scene": 2,
+   "from": 18.022,
+   "to": 21.12,
+   "text": "Tentunya bikin kesal, kalau setiap kali ada error atau selisih data,"
+  },
+  {
+   "scene": 2,
+   "from": 21.16,
+   "to": 22.848,
+   "text": "kita harus adu argumen dulu."
+  },
+  {
+   "scene": 2,
+   "from": 22.989,
+   "to": 24.97,
+   "text": "Kita cuma pengen kerjaan beres,"
+  },
+  {
+   "scene": 2,
+   "from": 25.01,
+   "to": 27.47,
+   "text": "tapi yang keluar dari mulut mereka malah pembelaan diri."
+  },
+  {
+   "scene": 2,
+   "from": 27.732,
+   "to": 30.806,
+   "text": "\"Bukan salah saya, Pak.\" \"Kemarin situasinya begini, Bu.\""
+  },
+  {
+   "scene": 2,
+   "from": 30.975,
+   "to": 32.426,
+   "text": "\"Situasinya begitu, Bu.\""
+  },
+  {
+   "scene": 3,
+   "from": 33.396,
+   "to": 36.349,
+   "text": "Kenapa sih orang selalu refleks membela diri kalau ditegur?"
+  },
+  {
+   "scene": 3,
+   "from": 37.241,
+   "to": 41.298,
+   "text": "Kalau kita mau jujur, itu bukan karena mereka sengaja ngeyel atau susah diatur."
+  },
+  {
+   "scene": 3,
+   "from": 41.582,
+   "to": 46.161,
+   "text": "Secara psikologis, manusia itu punya insting alami untuk melindungi"
+  },
+  {
+   "scene": 3,
+   "from": 46.333,
+   "to": 49.053,
+   "text": "satu hal yang paling berharga bagi mereka:"
+  },
+  {
+   "scene": 3,
+   "from": 49.526,
+   "to": 51.013,
+   "text": "Citra Diri atau self-image."
+  },
+  {
+   "scene": 3,
+   "from": 51.621,
+   "to": 55.192,
+   "text": "Semua orang ingin merasa dirinya kompeten dan berharga di tempat kerja."
+  },
+  {
+   "scene": 3,
+   "from": 55.509,
+   "to": 59.795,
+   "text": "Nah, bayangkan di dalam pikiran kita itu ada satpam penjaga pintu ego."
+  },
+  {
+   "scene": 3,
+   "from": 60.091,
+   "to": 64.208,
+   "text": "Tugas satpam ini cuma satu: memastikan harga diri kita tetap utuh."
+  },
+  {
+   "scene": 4,
+   "from": 64.702,
+   "to": 67.132,
+   "text": "Begitu ada kata-kata yang dirasa menyerang, menghakimi,"
+  },
+  {
+   "scene": 4,
+   "from": 67.264,
+   "to": 70.461,
+   "text": "atau mengungkit-ungkit kesalahan yang udah lewat..."
+  },
+  {
+   "scene": 4,
+   "from": 70.772,
+   "to": 73.727,
+   "text": "satpam ini refleks langsung menutup pagar dan pasang badan."
+  },
+  {
+   "scene": 4,
+   "from": 73.956,
+   "to": 76.179,
+   "text": "Pikiran otomatis masuk ke mode defensif."
+  },
+  {
+   "scene": 5,
+   "from": 76.749,
+   "to": 78.326,
+   "text": "Kebayang kan situasinya di lapangan?"
+  },
+  {
+   "scene": 5,
+   "from": 78.591,
+   "to": 80.397,
+   "text": "Kita panggil admin atau tim gudang kita."
+  },
+  {
+   "scene": 5,
+   "from": 80.643,
+   "to": 81.966,
+   "text": "Kita tunjuk laporan di meja."
+  },
+  {
+   "scene": 5,
+   "from": 82.177,
+   "to": 84.445,
+   "text": "\"Ini kenapa selisih stoknya banyak banget minggu lalu?\""
+  },
+  {
+   "scene": 5,
+   "from": 84.818,
+   "to": 87.616,
+   "text": "Bagi kita, itu mungkin sekadar pertanyaan evaluasi."
+  },
+  {
+   "scene": 5,
+   "from": 87.846,
+   "to": 90.672,
+   "text": "Tapi bagi si \"Satpam Ego\" di pikiran tim kita,"
+  },
+  {
+   "scene": 5,
+   "from": 90.885,
+   "to": 94.506,
+   "text": "pertanyaan \"kenapa\" di masa lalu itu terdengar seperti tuduhan:"
+  },
+  {
+   "scene": 5,
+   "from": 94.748,
+   "to": 95.977,
+   "text": "\"Kamu kerja becus nggak sih?\""
+  },
+  {
+   "scene": 5,
+   "from": 96.523,
+   "to": 98.249,
+   "text": "Karena merasa citra dirinya diserang,"
+  },
+  {
+   "scene": 5,
+   "from": 98.373,
+   "to": 102.299,
+   "text": "satpam ini refleks melempar kesalahan ke luar untuk melindungi si karyawan."
+  },
+  {
+   "scene": 5,
+   "from": 102.724,
+   "to": 103.744,
+   "text": "Keluarlah jawaban:"
+  },
+  {
+   "scene": 5,
+   "from": 103.968,
+   "to": 107.67,
+   "text": "\"Oh, itu karena shift sebelum saya nggak handover dengan jelas, Pak.\""
+  },
+  {
+   "scene": 5,
+   "from": 107.974,
+   "to": 113.089,
+   "text": "Atau, \"Kemarin tokonya rame banget, Bu, saya nggak kepegang.\" Debat dimulai."
+  },
+  {
+   "scene": 5,
+   "from": 113.436,
+   "to": 116.35,
+   "text": "Saling mencari alibi. Waktu terbuang."
+  },
+  {
+   "scene": 5,
+   "from": 116.65,
+   "to": 119.989,
+   "text": "Dan masalah utamanya? Tetep aja nggak selesai."
+  },
+  {
+   "scene": 5,
+   "from": 120.536,
+   "to": 122.18,
+   "text": "Kalau ini terjadi terus-menerus,"
+  },
+  {
+   "scene": 5,
+   "from": 122.22,
+   "to": 125.742,
+   "text": "tim jadi lebih sibuk menyiapkan alasan daripada memperbaiki proses."
+  },
+  {
+   "scene": 5,
+   "from": 125.928,
+   "to": 130.322,
+   "text": "Lama-lama mereka belajar bahwa mengakui kesalahan itu berisiko."
+  },
+  {
+   "scene": 6,
+   "from": 131.285,
+   "to": 135.02,
+   "text": "Di sinilah pakar kepemimpinan kelas dunia, Marshall Goldsmith,"
+  },
+  {
+   "scene": 6,
+   "from": 135.06,
+   "to": 139.98,
+   "text": "menawarkan satu konsep yang sangat sederhana namun luar biasa impactful."
+  },
+  {
+   "scene": 6,
+   "from": 140.312,
+   "to": 145.192,
+   "text": "Namanya Feedforward. Feedforward membalik cara pandang kita 180 derajat."
+  },
+  {
+   "scene": 6,
+   "from": 145.392,
+   "to": 148.0,
+   "text": "Konsep ini berpijak pada satu realita sederhana:"
+  },
+  {
+   "scene": 6,
+   "from": 148.245,
+   "to": 153.196,
+   "text": "kita tidak bisa mengontrol kemarin, tapi kita punya kendali penuh atas hari esok."
+  },
+  {
+   "scene": 6,
+   "from": 153.492,
+   "to": 156.089,
+   "text": "Jadi, berhenti membahas kesalahan kemarin."
+  },
+  {
+   "scene": 6,
+   "from": 156.304,
+   "to": 159.857,
+   "text": "Fokus seratus persen pada bagaimana kita akan bekerja esok hari."
+  },
+  {
+   "scene": 7,
+   "from": 160.283,
+   "to": 162.214,
+   "text": "Perbedaannya halus tapi terasa."
+  },
+  {
+   "scene": 7,
+   "from": 162.487,
+   "to": 165.206,
+   "text": "Feedback bertanya, \"Kenapa kemarin bisa begini?\""
+  },
+  {
+   "scene": 7,
+   "from": 165.529,
+   "to": 169.382,
+   "text": "Jawabannya ada di masa lalu, dan masa lalu nggak bisa kita ubah."
+  },
+  {
+   "scene": 7,
+   "from": 169.72,
+   "to": 173.16,
+   "text": "Feedforward bertanya, \"Besok kita bisa ngapain biar hasilnya beda?\""
+  },
+  {
+   "scene": 7,
+   "from": 173.399,
+   "to": 177.241,
+   "text": "Jawabannya ada di depan, dan itu sepenuhnya bisa kita atur."
+  },
+  {
+   "scene": 7,
+   "from": 177.536,
+   "to": 179.89,
+   "text": "Ini bukan berarti kesalahan dibiarkan begitu saja."
+  },
+  {
+   "scene": 7,
+   "from": 180.16,
+   "to": 182.379,
+   "text": "Kesalahan kemarin tetap jadi pemicu obrolan."
+  },
+  {
+   "scene": 7,
+   "from": 182.628,
+   "to": 186.79,
+   "text": "Bedanya, kita memakainya sebagai pintu masuk untuk merancang perbaikan,"
+  },
+  {
+   "scene": 7,
+   "from": 186.942,
+   "to": 188.911,
+   "text": "bukan untuk mencari siapa yang salah."
+  }
+ ]
+}

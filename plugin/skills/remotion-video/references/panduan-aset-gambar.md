@@ -24,6 +24,7 @@ Karakter, vektor, ilustrasi, dan foto dari pengguna adalah SATU jenis: aset gamb
 - Hanya satu gambar karakter: pakai di semua scene yang butuh orang. Variasi datang dari mode gerak (diam, goyang pelan, menghadap objek), posisi kiri atau kanan, ukuran, dan penunjuk, bukan dari mengubah gambar.
 - Gambar yang tidak cocok dengan scene mana pun: jangan dipaksakan; sebutkan di ringkasan sebagai tidak terpakai.
 - Bagian tanpa gambar pengguna: digambar dengan kode sesuai gaya. Sebutkan di ringkasan.
+- Pengguna tidak mengirim gambar karakter sama sekali: tawarkan karakter vektor (`KarakterVektor`, lihat `panduan-gerak.md`). Boleh juga dipakai berdampingan dengan karakter PNG bila pengguna memintanya, tetapi satu peran tetap satu tokoh.
 
 ## 4. Data gambar
 - Salin HANYA gambar yang dipakai ke `public/gambar/` dengan nama asli (huruf kecil, spasi diganti `_`, catat bila nama diubah).

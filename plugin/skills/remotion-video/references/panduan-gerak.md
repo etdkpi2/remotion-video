@@ -48,3 +48,23 @@ Arah hadap bawaan gambar ada di `src/data/gambar.json` (`hadap`: `kiri` atau `ka
 - Jangan memutar lebih dari 3° atau menggeser lebih dari 60 px dalam satu gerakan.
 - Ganti pose (bila pengguna memberi beberapa pose tokoh yang sama) dengan potong langsung, selang minimal 2 detik, tanpa transisi agar tidak ada bayangan ganda.
 - Maksimal 3 karakter per scene; masuk bergantian (selisih 0,3 sampai 0,6 detik).
+
+## Karakter vektor (`KarakterVektor`, bila pengguna tidak mengirim gambar karakter)
+Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih dari PNG:
+- **Lengan berganti pose** dengan peralihan halus 0,8 detik: `turun`, `menunjuk`, `melambai` (melambai pelan, siklus 1,6 detik, ±12°), `menjelaskan` (kedua tangan terbuka), `berpikir` (tangan ke dagu), `setuju` (tangan di depan dada).
+- **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
+- **Mulut bergerak** saat narasi berbicara (otomatis dari waktu subtitle), tersenyum saat jeda. Kepala mengangguk sangat pelan saat bicara. Matikan dengan `bicara={false}` untuk tokoh yang bukan pembicara.
+- **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
+- Rambut: `pendek`, `panjang`, `kerudung`. Warna lewat `warna={{baju, celana, aksen, kulit, rambut, sepatu}}`.
+
+```tsx
+const BOTOL = {x: 1250, y: 440};
+<KarakterVektor
+  x={520} y={920} tinggi={760} rambut="kerudung" warna={{baju: C.blue, rambut: '#5B3F8C'}}
+  pose={[{at: -10, pose: 'turun'}, {at: 0.8, pose: 'menunjuk'}]}   // pose jatuh pada kata kuncinya
+  mode={[{at: -1, mode: 'goyang'}, {at: 0.8, mode: 'hadap', target: BOTOL}]}
+/>
+// titik tangan untuk Penunjuk: hitung dari posisi SETELAH bergeser (x + 45) dan skala 1,03
+<Penunjuk jenis="panah" dari={posisiTanganVektor(565, 920, 760 * 1.03, 'kanan')} ke={{x: 1110, y: 420}} muncul={1.2} hilang={5} />
+```
+Aturan: ganti pose lengan hanya saat makna kalimat berubah, selang minimal 2 detik. Pose `menunjuk` dan `menjelaskan` mengarah ke objek yang sedang dibahas.
