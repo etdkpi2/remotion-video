@@ -1,0 +1,14 @@
+{
+  "contoh_karakter.png": {
+    "w": 900, "h": 1400, "peran": "karakter", "transparan": true,
+    "isi": {"x": 150, "y": 40, "w": 600, "h": 1340}, "kakiX": 450, "hadap": "kanan"
+  },
+  "contoh_objek.png": {
+    "w": 800, "h": 800, "peran": "objek", "transparan": true,
+    "isi": {"x": 60, "y": 60, "w": 680, "h": 680}, "kakiX": 400, "hadap": "depan"
+  },
+  "contoh_foto.jpg": {
+    "w": 1600, "h": 1067, "peran": "foto", "transparan": false,
+    "isi": {"x": 0, "y": 0, "w": 1600, "h": 1067}, "kakiX": 800, "hadap": "depan"
+  }
+}

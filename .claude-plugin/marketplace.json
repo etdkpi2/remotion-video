@@ -1,0 +1,16 @@
+{
+  "name": "remotion-video",
+  "owner": {
+    "name": "ETD"
+  },
+  "metadata": {
+    "description": "Plugin Claude pembuat proyek video motion grafis pembelajaran dengan Remotion."
+  },
+  "plugins": [
+    {
+      "name": "remotion-video",
+      "source": "./plugin",
+      "description": "Skill pembuat proyek video motion grafis pembelajaran dengan Remotion, khusus pengguna Claude."
+    }
+  ]
+}
