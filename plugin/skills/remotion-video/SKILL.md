@@ -96,7 +96,7 @@ Bila pengguna meminta perubahan gaya, ubah dan kirim ulang hanya gambar contoh o
 - Kirim zip (package.json, tsconfig.json, README_PASANG.md, RINGKASAN_GAYA.md, subtitle.srt, .gitignore, scripts/, public/, src/; tanpa node_modules) beserta: ringkasan gaya singkat, gambar pengguna yang dipakai dan perannya, bagian yang digambar dengan kode, SFX yang dipakai beserta detiknya, keputusan yang kamu ambil sendiri, dan hal yang harus diisi manual.
 
 ### 6. Pandu (WAJIB, di pesan yang sama dengan zip)
-Tulis SEMUA langkah sekaligus, mengikuti `references/panduan-pendampingan.md`. Pemasangan sampai Studio terbuka ditulis sebagai SATU BARIS perintah yang digabung dengan `&&` (hapus video lama, unzip, hapus zip, npm install, cek public, Studio), dengan nama zip yang sebenarnya. Render dan push masing-masing satu baris terpisah. Lalu minta pengguna mengirim hasil atau pesan error dari baris yang gagal.
+Tulis SEMUA langkah sekaligus, mengikuti `references/panduan-pendampingan.md`. Pemasangan sampai Studio terbuka ditulis sebagai SATU BARIS perintah yang digabung dengan `&&` (hapus video lama, unzip, hapus zip, npm install, cek public, Studio), dengan nama zip yang sebenarnya. Tulis juga cara membuka Studio lagi bila sudah pernah dibuka dan ditutup: `npx remotion studio src/index.ts --force-new` atau `pkill -f remotion; npx remotion studio src/index.ts --force-new`. Render dan push masing-masing satu baris terpisah. Lalu minta pengguna mengirim hasil atau pesan error dari baris yang gagal.
 
 ### 7. Revisi
 Bila pengguna melaporkan masalah (nomor scene dan detik), perbaiki, kirim zip baru, dan tulis ulang langkah pemasangan.

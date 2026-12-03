@@ -26,7 +26,7 @@ Plugin lama `video-remotion-pld` boleh tetap terpasang; keduanya terpisah. Supay
 3. Claude menyusun subtitle dan tabel waktunya, merangkum scene, membedah script (suasana tiap bagian, pesan inti, usulan teknik penekanan), lalu menunggu persetujuan Anda.
 4. Claude menawarkan 3 opsi gaya (atau memakai gaya seri yang terkunci), masing-masing dengan satu gambar contoh. Jawab misalnya: "Opsi 2, SFX ya".
 5. Claude membuat proyek, memeriksa beberapa gambar diam, lalu mengirim zip beserta semua langkah pemasangan dan ringkasan gaya (`RINGKASAN_GAYA.md`, untuk mengunci gaya di video seri berikutnya).
-6. Unggah zip ke Codespace, lalu tempel satu baris perintah dari Claude (hapus video lama, unzip, `npm install`, cek `public`, buka Studio). Periksa video, lalu render dan push, masing-masing satu baris. Bila waktu subtitle ada yang meleset, `npm run srt` (Whisper) menyelaraskannya ulang secara presisi.
+6. Unggah zip ke Codespace, lalu tempel satu baris perintah dari Claude (hapus video lama, unzip, `npm install`, cek `public`, buka Studio). Periksa video, lalu render dan push, masing-masing satu baris. Bila Studio sudah pernah dibuka lalu ditutup, cukup panggil kembali `npx remotion studio src/index.ts --force-new` atau `pkill -f remotion; npx remotion studio src/index.ts --force-new`. Bila waktu subtitle ada yang meleset, `npm run srt` (Whisper) menyelaraskannya ulang secara presisi.
 
 ## Mengedit sendiri di Studio
 

@@ -22,6 +22,16 @@ Jelaskan singkat di bawah blok kode:
 - Hasil `ls public` harus memuat `vo.mp3` dan file logo (bawaan `Logo_Indomaret.png`). Voice over, logo, gambar, dan SFX sudah ada di dalam zip; tidak ada yang perlu disalin.
 - Setelah Studio jalan, buka tautan port 3000 di panel Ports, lalu pilih "Main" di panel kiri Studio.
 
+**2b. Membuka Studio lagi (WAJIB ditulis).** Jika sudah pernah dibuka dan ditutup, pengguna tinggal memanggil kembali:
+
+    npx remotion studio src/index.ts --force-new
+
+atau, bila muncul pesan Studio masih berjalan:
+
+    pkill -f remotion; npx remotion studio src/index.ts --force-new
+
+Tidak perlu unzip atau `npm install` lagi.
+
 **3. Periksa video.** Klik di area video, tekan spasi. Perhatikan: gambar pas dengan kata, karakter bergerak pelan dan menghadap objek yang dibahas, subtitle benar, tidak ada teks bertumpuk, logo di kanan atas, suara terdengar. Suara bisa putus di pratinjau karena berat; itu normal dan tidak terbawa ke hasil render. Bila ada masalah, kirim nomor scene dan detiknya.
 
 **3b. Mengedit sendiri di Studio (bila perlu).** Tulis singkat:
