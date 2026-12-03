@@ -11,7 +11,8 @@ export const TRANS = 30;
 /** Frame "pemanasan" sebelum narasi dimulai pada scene yang memakai transisi. */
 export const LEAD = TRANS;
 /** Ekor setelah kata terakhir suara (detik). */
-const TAIL_SEC = 0.5;
+// Diubah dari 0,5: pengguna meminta ekor ±3 detik agar layar sumber di akhir sempat terbaca.
+const TAIL_SEC = 3.5;
 
 export type Slot = {
   index: number;

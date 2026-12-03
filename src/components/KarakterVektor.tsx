@@ -13,6 +13,8 @@ import {Titik} from '../gambar';
 export type PoseVektor = 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju';
 export type ModeVektor = 'diam' | 'goyang' | 'hadap';
 export type RambutVektor = 'pendek' | 'panjang' | 'kerudung';
+/** Ekspresi wajah (ditambahkan untuk video ini): senyum (bawaan), kesal, bingung. */
+export type EkspresiVektor = 'senyum' | 'kesal' | 'bingung';
 
 export type WarnaVektor = {
   kulit: string;
@@ -20,7 +22,8 @@ export type WarnaVektor = {
   baju: string;
   celana: string;
   sepatu: string;
-  aksen: string; // tali kartu pengenal, kerah
+  aksen: string; // kerah
+  tali: string; // tali kartu pengenal (lanyard), bawaan biru
 };
 
 const WARNA_BAWAAN: WarnaVektor = {
@@ -30,6 +33,7 @@ const WARNA_BAWAAN: WarnaVektor = {
   celana: '#27303F',
   sepatu: '#1B1B1F',
   aksen: '#FFC20E',
+  tali: '#0D3B8C',
 };
 
 // Sudut lengan dalam derajat. a1 = lengan atas dari posisi tergantung, positif = ke luar badan.
@@ -87,6 +91,8 @@ export type KarakterVektorProps = {
   bayangan?: boolean;
   /** Benih acak untuk waktu kedip (beda per karakter). */
   seed?: string;
+  /** Urutan ekspresi wajah: [{at, ekspresi}]. Peralihan halus 0,4 detik. Bawaan senyum. */
+  ekspresi?: {at: number; ekspresi: EkspresiVektor}[];
 };
 
 /** Titik ujung tangan kanan (sisi hadap) di kanvas untuk pose tertentu, untuk `dari` pada Penunjuk. */
@@ -141,6 +147,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   garis = false,
   bayangan = true,
   seed = 'vektor',
+  ekspresi = [],
 }) => {
   const {t, slot} = useT();
   const warna: WarnaVektor = {...WARNA_BAWAAN, ...(rambut === 'kerudung' ? {rambut: '#6B4E9B'} : {}), ...warnaProp};
@@ -209,6 +216,19 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   // --- mulut bicara: buka-tutup ±3 kali per detik, mengikuti subtitle ---
   const kBicara = bicara ? sedangBicara(abs) : 0;
   const buka = kBicara * (0.35 + 0.65 * Math.abs(Math.sin(abs * Math.PI * 3.1)) * (0.7 + 0.3 * Math.sin(abs * 5.3)));
+  // ekspresi wajah (campuran halus)
+  let kKesal = 0;
+  let kBingung = 0;
+  for (const e of [...ekspresi].sort((a, b) => a.at - b.at)) {
+    const k = ramp(t, e.at, e.at + 0.4);
+    kKesal = lerp(kKesal, e.ekspresi === 'kesal' ? 1 : 0, k);
+    kBingung = lerp(kBingung, e.ekspresi === 'bingung' ? 1 : 0, k);
+  }
+  const alisKiri = `M -62 ${-950 - 10 * kKesal - 16 * kBingung} Q -42 ${-962 + 8 * kKesal - 16 * kBingung} -22 ${-952 + 14 * kKesal - 12 * kBingung}`;
+  const alisKanan = `M 22 ${-952 + 14 * kKesal} Q 42 ${-962 + 8 * kKesal} 62 ${-950 - 10 * kKesal}`;
+  const mulutUjung = -856 + 8 * kKesal + 6 * kBingung;
+  const mulutTengah = -834 - 34 * kKesal - 4 * kBingung;
+  const mulutLebar = 26 - 6 * kKesal - 8 * kBingung;
   // anggukan kepala pelan saat bicara
   const angguk = kBicara * Math.sin((2 * Math.PI * t) / 2.4) * 1.5;
 
@@ -300,7 +320,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
             <rect x={-30} y={-805} width={60} height={70} rx={20} fill={warna.kulit} />
             <path d="M -48 -752 L 0 -700 L 48 -752" fill="none" stroke={warna.aksen} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
             {/* tali dan kartu pengenal */}
-            <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.aksen} strokeWidth={7} />
+            <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.tali} strokeWidth={9} />
             <rect x={-26} y={-602} width={52} height={66} rx={6} fill="#FFFFFF" />
             <rect x={-16} y={-590} width={32} height={22} rx={3} fill={warna.baju} opacity={0.5} />
             {/* kepala */}
@@ -314,8 +334,8 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
               {rambut !== 'kerudung' && <circle cx={110} cy={kepalaY + 10} r={20} fill={warna.kulit} />}
               {rambutDepan}
               {/* alis */}
-              <path d="M -62 -950 Q -42 -962 -22 -952" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
-              <path d="M 22 -952 Q 42 -962 62 -950" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
+              <path d={alisKiri} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
+              <path d={alisKanan} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
               {/* mata (kedip = tinggi elips mengecil) */}
               <ellipse cx={-42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
               <ellipse cx={42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
@@ -326,7 +346,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
               {buka > 0.05 ? (
                 <ellipse cx={0} cy={-848} rx={24 - 4 * buka} ry={4 + 16 * buka} fill="#7A2E2E" />
               ) : (
-                <path d="M -26 -856 Q 0 -834 26 -856" fill="none" stroke="#7A2E2E" strokeWidth={8} strokeLinecap="round" />
+                <path d={`M ${-mulutLebar} ${mulutUjung} Q 0 ${mulutTengah} ${mulutLebar} ${mulutUjung + 6 * kBingung}`} fill="none" stroke="#7A2E2E" strokeWidth={8} strokeLinecap="round" />
               )}
             </g>
             {/* lengan kanan (sisi hadap, di depan badan) */}

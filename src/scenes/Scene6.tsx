@@ -1,31 +1,66 @@
-// Scene 6 (Feedforward): Marshall Goldsmith, layar terbelah FEEDBACK (abu) dan FEEDFORWARD (hijau).
+// Scene 6 - NILAI DAN KEPENTINGAN (82,3-99,2 s). Nilai: dua kompas menunjuk arah berbeda, dua rekan sama-sama
+// berniat baik. Kepentingan: dua tangan menjangkau satu benda yang sama dari sisi berbeda.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
-import {Latar, Belah} from '../components/Latar';
-import {Ikon} from '../components/Ikon';
-import {KarakterVektor} from '../components/KarakterVektor';
+import {C} from '../theme';
 import {Teks} from '../components/Teks';
-import {HOST} from './umum';
+import {KarakterVektor} from '../components/KarakterVektor';
+import {Ikon} from '../components/Ikon';
+import {Papan, RodaKonflik} from '../components/ElemenPiksel';
+import {Geser, LatarPiksel} from '../components/Latar';
 
 const Content: React.FC = () => (
   <AbsoluteFill>
-    <Latar mood="biru" sunX={960} sunY={600} />
-    <Belah masuk={7.4} />
-    <Ikon name="Bintang pakar kelas dunia" jenis="bintang" x={1480} y={420} ukuran={230} masuk={1.4} keluar={7.2} />
-    <Ikon name="Lampu konsep sederhana" jenis="lampu" x={440} y={470} ukuran={230} masuk={4.8} keluar={7.2} />
-    <KarakterVektor name="Host" x={960} y={930} tinggi={700} rambut="pendek" warna={HOST} hadap="kanan" pose={[{at: -10, pose: 'turun'}, {at: 1.2, pose: 'menjelaskan'}, {at: 9.0, pose: 'menunjuk'}, {at: 14.0, pose: 'menjelaskan'}, {at: 21.5, pose: 'setuju'}]} mode={[{at: -1, mode: 'goyang'}]} masuk={0.2} garis seed="host" />
-    <Teks name="Nama Marshall Goldsmith" teks="MARSHALL GOLDSMITH" x={698} y={120} lebar={800} ukuran={62} warna="#FFF1D6" latar="#F28A2E" putar={-2} rata="center" padding={16} bayangan masuk={3.0} keluar={7.2} animasi="pop" />
-    <Teks name="Judul FEEDBACK" teks="FEEDBACK" x={305} y={170} lebar={780} ukuran={104} warna="#C9CFDB" rata="center" masuk={7.6} />
-    <Teks name="Judul FEEDFORWARD" teks="FEEDFORWARD" x={1200} y={170} lebar={800} ukuran={104} warna="#FFFFFF" rata="center" masuk={8.0} animasi="pop" />
-    <Ikon name="Panah ke belakang" jenis="panahKiri" x={480} y={700} ukuran={210} abu masuk={8.8} />
-    <Teks name="Label kemarin" teks="KEMARIN" x={415} y={810} lebar={220} ukuran={44} warna="#C9CFDB" rata="center" masuk={8.9} />
-    <Ikon name="Panah ke depan" jenis="panahKanan" x={1440} y={700} ukuran={210} masuk={9.3} />
-    <Teks name="Label esok" teks="ESOK" x={1403} y={810} lebar={220} ukuran={44} warna="#FFFFFF" rata="center" masuk={9.4} />
-    <Ikon name="Gembok kemarin tidak bisa dikontrol" jenis="gembok" x={480} y={440} ukuran={230} abu masuk={11.6} keluar={19.2} />
-    <Ikon name="Setir kendali hari esok" jenis="setir" x={1440} y={440} ukuran={230} masuk={14.0} keluar={21.4} aksi={14.0} />
-    <Ikon name="Silang berhenti membahas kemarin" jenis="silang" x={480} y={440} ukuran={230} masuk={19.3} />
-    <Ikon name="Target fokus esok" jenis="target" x={1440} y={440} ukuran={230} masuk={21.6} />
+    <LatarPiksel jenis="senja" kamera={3800} matahariX={1810} horizon={864} />
+    <RodaKonflik name="Peta mini" cx={210} cy={170} r={120} masuk={-0.5} sapu={0.4} cincin={false} aktif={[{at: -1, bagian: [2]}, {at: 10.0, bagian: [3]}]} />
+    <Papan name="Papan judul bagian" x={396} y={60} lebar={1164} tinggi={120} masuk={-0.4} />
+    <Teks name="3. Nilai" teks="3. Nilai: prinsip atau keyakinan berbeda" x={432} y={90} lebar={1100} ukuran={44} tebal={800} warna={C.cream} masuk={-0.2} keluar={9.85} />
+    <Teks name="4. Kepentingan" teks="4. Kepentingan: kebutuhan tampak bersaing" x={432} y={90} lebar={1100} ukuran={44} tebal={800} warna={C.cream} masuk={10.0} />
+    <Ikon
+      name="Kompas kiri"
+      jenis="kompas"
+      x={760}
+      y={520}
+      ukuran={230}
+      masuk={0.9}
+      keluar={9.9}
+      sorot={[7.5, 9.6]}
+      jarum={[
+        {at: 2.6, sudut: 0},
+        {at: 3.8, sudut: -60},
+        {at: 7.6, sudut: -60},
+        {at: 8.2, sudut: -85},
+      ]}
+    />
+    <Ikon
+      name="Kompas kanan"
+      jenis="kompas"
+      x={1160}
+      y={520}
+      ukuran={230}
+      masuk={1.2}
+      keluar={9.9}
+      sorot={[7.5, 9.6]}
+      jarum={[
+        {at: 2.6, sudut: 0},
+        {at: 3.8, sudut: 120},
+        {at: 7.6, sudut: 120},
+        {at: 8.2, sudut: 145},
+      ]}
+    />
+    <KarakterVektor name="Rekan pria (niat baik)" x={420} y={930} tinggi={620} rambut="pendek" warna={{baju: '#8C5BD6', celana: '#2B1B4F', aksen: '#FFC20E', kulit: '#E8B691', rambut: '#2A1A14'}} pose={[{at: -10, pose: 'setuju'}]} hadap="kanan" bicara={false} seed="pria" garis masuk={5.1} keluar={9.9} />
+    <KarakterVektor name="Rekan wanita (niat baik)" x={1500} y={930} tinggi={620} rambut="panjang" warna={{baju: '#22A6B3', celana: '#1A1030', aksen: '#FFF6E0', kulit: '#F1C7A0', rambut: '#5A3A2A'}} pose={[{at: -10, pose: 'setuju'}]} hadap="kiri" bicara={false} seed="wanita" garis masuk={5.4} keluar={9.9} />
+    <Ikon name="Hati kiri" jenis="hati" x={420} y={250} ukuran={80} masuk={6.0} keluar={9.9} />
+    <Ikon name="Hati kanan" jenis="hati" x={1500} y={250} ukuran={80} masuk={6.3} keluar={9.9} />
+    <Ikon name="Piala (benda yang sama)" jenis="piala" x={960} y={540} ukuran={230} masuk={11.4} sorot={[14.3, 16.6]} />
+    <Geser mulai={12.0} selesai={13.4} ke={{x: 96, y: 0}}>
+      <Ikon name="Tangan kiri" jenis="tangan" x={500} y={600} ukuran={420} masuk={11.9} melayang={false} />
+    </Geser>
+    <Geser mulai={12.2} selesai={13.6} ke={{x: -96, y: 0}}>
+      <Ikon name="Tangan kanan" jenis="tangan" x={1420} y={480} ukuran={420} masuk={12.1} melayang={false} cermin />
+    </Geser>
+    <Ikon name="Tanda tanya piala" jenis="tanya" x={960} y={320} ukuran={80} masuk={14.5} />
   </AbsoluteFill>
 );
 

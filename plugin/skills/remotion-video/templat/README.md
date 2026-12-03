@@ -1,6 +1,6 @@
 # Templat proyek Remotion (kode dasar)
 
-Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 3 rambut, bicara, hadap), Objek, Penunjuk, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 4 rambut, 4 pakaian termasuk seragam toko dan kantor, bicara, hadap), LatarKantor (10 varian), Objek, Penunjuk, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
 
 ## Boleh / harus diganti per video
 - `src/data/video.json`: data video. WAJIB diisi dari hasil `scripts/buat_srt.py` (skema di bawah). SRT tidak diminta dari pengguna.
@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `scripts/srt-presisi.mjs`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -41,11 +41,13 @@ Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): s
   - `hadap` dengan `target`: geser mendekat (maks 45 px), condong 2,5°, skala 1,03, dan berbalik arah otomatis (meredup 0,6 detik) bila objek di sisi lain.
   - `hadap` (prop) = arah saat tidak dalam mode hadap; default arah bawaan gambar.
   - `poses`: `[{at, file}]` untuk pose lain tokoh yang sama (potong langsung).
-- `<KarakterVektor x y tinggi rambut warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Tidak butuh file gambar.
+- `<KarakterVektor x y tinggi rambut seragam warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Pakaian `biasa` tidak butuh file gambar.
+  - `seragam`: `biasa` (bawaan), `toko` (seragam toko Indomaret), `blazer` (kantor formal), `sweater` (kantor kasual). Toko butuh `public/logo_indomaret_karakter.png` dan `public/pin_cinta_karakter.png`; blazer dan sweater butuh `public/pin_cinta_karakter.png` (salin dari `assets/karakter/`). Posisi pita, logo, dan pin terkunci di layar saat berbalik.
   - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
-  - `rambut`: `pendek` (bawaan), `panjang`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
+  - `rambut`: `pendek` (bawaan), `panjang`, `cepol`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
   - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan untuk `dari` pada Penunjuk.
+- `<LatarKantor varian palet />`: latar perkantoran SVG 1920x1080 (10 varian, lihat `VARIAN_KANTOR`), diletakkan paling bawah di scene. Wajib untuk karakter `blazer` dan `sweater`.
 - `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 8%.
 - `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.
 - `<Penunjuk jenis ke dari r muncul hilang warna tebal lengkung />`: `panah` (melengkung, dari tangan ke objek), `lingkaran` (sorot di sekitar `ke`, jari-jari `r`), `garis` (putus-putus). Warna default `C.accent`.

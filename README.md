@@ -20,7 +20,7 @@ Plugin lama `video-remotion-pld` boleh tetap terpasang; keduanya terpisah. Supay
 
 1. Buka chat baru. Lampirkan:
    - script (teks) dan voice over (mp3): wajib. Subtitle (SRT) tidak perlu; Claude membuatnya dari script dan mp3.
-   - gambar karakter atau zip berisi karakter (PNG transparan paling baik; JPG boleh; satu karakter pun cukup). Tanpa gambar karakter, Claude bisa membuat karakter vektor sederhana (lengan bergerak, berkedip, mulut bicara).
+   - gambar karakter atau zip berisi karakter (PNG transparan paling baik; JPG boleh; satu karakter pun cukup). Tanpa gambar karakter, Claude bisa membuat karakter vektor (lengan bergerak, berkedip, mulut bicara), dengan pakaian biasa, seragam toko Indomaret, atau pakaian kantor (blazer atau sweater, lanyard biru, pin CINTA) di 10 latar perkantoran.
    - gambar pendukung, SFX sendiri, logo sendiri: opsional
 2. Tulis: "Buatkan video motion grafis dari bahan ini." Claude juga bertanya: lanjutan seri atau gaya baru?
 3. Claude menyusun subtitle dan tabel waktunya, merangkum scene, membedah script (suasana tiap bagian, pesan inti, usulan teknik penekanan), lalu menunggu persetujuan Anda.
@@ -38,9 +38,9 @@ Bila sudah mengedit lalu ingin revisi dari Claude, push dulu dan kirim folder `s
 - `plugin/skills/remotion-video/SKILL.md`: alur kerja
 - `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan pendampingan, peta SFX
 - `.../styles/`: daftar singkat 20 gaya (A sampai T) dan detail tiap gaya
-- `.../templat/`: kerangka proyek Remotion (Teks, Balon, Karakter, KarakterVektor, Objek, KartuFoto, Penunjuk, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
+- `.../templat/`: kerangka proyek Remotion (Teks, Balon, Karakter, KarakterVektor dengan seragam, LatarKantor, Objek, KartuFoto, Penunjuk, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
 - `.../scripts/`: pembuat subtitle otomatis (script + mp3), gambar kontak, dan data gambar
-- `.../assets/`: logo Indomaret (PNG 1568x549) dan 28 SFX (WAV, ±5,4 MB)
+- `.../assets/`: logo Indomaret (PNG 1568x549), aset seragam karakter (logo dada dan pin CINTA), dan 28 SFX (WAV, ±5,4 MB)
 
 ## Aturan tetap
 

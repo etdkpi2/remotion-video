@@ -1,30 +1,47 @@
-// Scene 4 (Mode Defensif): lanjutan scene 3, tiga serangan datang lalu pagar menutup.
+// Scene 4 - PETA KONFLIK (49,5-66,3 s). Buku Moore, lalu lingkaran lima bagian terbentuk (Circle of Conflict),
+// cincin luar berputar perlahan, lima label menyala berurutan saat disebut. Masuk lewat wipe kotak piksel.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
-import {Latar} from '../components/Latar';
-import {Ikon} from '../components/Ikon';
-import {KarakterVektor} from '../components/KarakterVektor';
+import {C} from '../theme';
 import {Teks} from '../components/Teks';
-import {HOST, SATPAM} from './umum';
+import {KarakterVektor} from '../components/KarakterVektor';
+import {Ikon} from '../components/Ikon';
+import {RodaKonflik} from '../components/ElemenPiksel';
+import {LatarPiksel, WipePiksel} from '../components/Latar';
+
+const RODA = {x: 1150, y: 520};
 
 const Content: React.FC = () => (
   <AbsoluteFill>
-    <Latar mood="biru" sunX={1330} sunY={600} />
-    <KarakterVektor name="Host" x={470} y={930} tinggi={780} rambut="pendek" warna={HOST} hadap="kanan" pose={[{at: -10, pose: 'menjelaskan'}, {at: 5.0, pose: 'menunjuk'}, {at: 9.3, pose: 'setuju'}]} mode={[{at: -1, mode: 'goyang'}]} masuk={-3} garis seed="host" />
-    <Ikon name="Siluet kepala" jenis="siluet" x={1330} y={600} ukuran={740} masuk={-3} warna="#0B1E4A" />
-    <Ikon name="Pintu citra diri" jenis="pintu" x={1330} y={745} ukuran={340} masuk={-3} />
-    <Teks name="Label pintu" teks={'CITRA\nDIRI'} x={1284} y={650} lebar={220} ukuran={44} warna="#FFF1D6" rata="center" masuk={-3} />
-    <KarakterVektor name="Satpam Ego" x={1140} y={905} tinggi={400} rambut="pendek" warna={SATPAM} hadap="kanan" pose={[{at: -10, pose: 'setuju'}, {at: 6.7, pose: 'menunjuk'}]} mode={[{at: -1, mode: 'goyang'}, {at: 6.7, mode: 'diam'}]} masuk={-3} bicara={false} garis seed="satpam" />
-    <Ikon name="Panah serangan 1" jenis="panahSerang" x={880} y={430} ukuran={170} masuk={1.4} keluar={6.2} />
-    <Teks name="Label serangan 1" teks="MENYERANG" x={730} y={330} lebar={330} ukuran={36} warna="#FFF1D6" latar="#E5484D" rata="center" padding={10} masuk={1.5} keluar={6.2} />
-    <Ikon name="Panah serangan 2" jenis="panahSerang" x={880} y={600} ukuran={170} masuk={3.0} keluar={6.2} />
-    <Teks name="Label serangan 2" teks="MENGHAKIMI" x={730} y={500} lebar={330} ukuran={36} warna="#FFF1D6" latar="#E5484D" rata="center" padding={10} masuk={3.1} keluar={6.2} />
-    <Ikon name="Panah serangan 3" jenis="panahSerang" x={880} y={770} ukuran={170} masuk={4.6} keluar={6.2} />
-    <Teks name="Label serangan 3" teks="MENGUNGKIT KESALAHAN" x={680} y={670} lebar={430} ukuran={32} warna="#FFF1D6" latar="#E5484D" rata="center" padding={10} masuk={4.7} keluar={6.2} />
-    <Ikon name="Pagar menutup" jenis="pagar" x={1330} y={780} ukuran={420} masuk={6.3} aksi={6.5} />
-    <Teks name="Pita Mode Defensif" teks="MODE DEFENSIF" x={800} y={60} lebar={760} ukuran={80} warna="#FFF1D6" latar="#F28A2E" putar={-3} rata="center" padding={20} bayangan masuk={9.3} animasi="pop" />
-    <Ikon name="Perisai defensif" jenis="perisai" x={1650} y={330} ukuran={170} masuk={10.0} />
+    <LatarPiksel jenis="senja" kamera={1400} />
+    <Ikon name="Buku" jenis="buku" x={330} y={400} ukuran={230} masuk={0.4} keluar={7.0} />
+    <Teks name="Judul buku" teks="*The Mediation Process*" x={81} y={600} lebar={540} ukuran={40} tebal={800} warna={C.cream} latar={C.ink} radius={0} masuk={0.9} keluar={7.0} />
+    <Teks name="Penulis buku" teks="Christopher W. Moore" x={155} y={690} lebar={420} ukuran={32} tebal={700} warna={C.accent} masuk={1.2} keluar={7.0} />
+    <RodaKonflik
+      name="Lingkaran konflik"
+      cx={1150}
+      cy={520}
+      r={330}
+      masuk={3.3}
+      aktif={[
+        {at: 9.95, bagian: [0]},
+        {at: 10.5, bagian: [1]},
+        {at: 11.15, bagian: [2]},
+        {at: 11.85, bagian: [3]},
+        {at: 12.85, bagian: [4]},
+        {at: 13.7, bagian: []},
+      ]}
+    />
+    <Teks name="Circle of Conflict (tengah)" teks={'*Circle of\nConflict*'} x={1077} y={478} lebar={220} ukuran={34} tebal={800} warna={C.accent} rata="center" masuk={5.6} animasi="pop" />
+    <Teks name="Label Data" teks="Data" x={1247} y={315} lebar={160} ukuran={32} tebal={800} warna={C.ink} masuk={9.95} animasi="pop" />
+    <Teks name="Label Relasi" teks="Relasi" x={1320} y={573} lebar={160} ukuran={32} tebal={800} warna={C.ink} masuk={10.5} animasi="pop" />
+    <Teks name="Label Nilai" teks="Nilai" x={1114} y={732} lebar={160} ukuran={32} tebal={800} warna={C.ink} masuk={11.15} animasi="pop" />
+    <Teks name="Label Kepentingan" teks="Kepentingan" x={845} y={576} lebar={200} ukuran={26} tebal={800} warna={C.ink} masuk={11.85} animasi="pop" />
+    <Teks name="Label Struktural" teks="Struktural" x={932} y={316} lebar={180} ukuran={30} tebal={800} warna={C.ink} masuk={12.85} animasi="pop" />
+    <KarakterVektor name="Rekan pemandu" x={400} y={930} tinggi={620} rambut="pendek" warna={{baju: '#E8743B', celana: '#1F4E5F', aksen: '#FFF6E0', kulit: '#C98E6A', rambut: '#1A1030'}} pose={[{at: -10, pose: 'menunjuk'}, {at: 13.75, pose: 'menjelaskan'}]} hadap="kanan" seed="pemandu" garis masuk={7.3} mode={[{at: 7.3, mode: 'goyang'}, {at: 8.6, mode: 'hadap', target: RODA}]} />
+    <Ikon name="Kilau roda" jenis="kilau" x={1560} y={260} ukuran={60} masuk={15.0} />
+    <WipePiksel buka={0} />
   </AbsoluteFill>
 );
 

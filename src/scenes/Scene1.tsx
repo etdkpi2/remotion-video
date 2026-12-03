@@ -1,53 +1,31 @@
-// Scene 1 (Hook): atasan menunjuk monitor, staf membuang muka dengan tangan menyilang.
+// Scene 1 - HOOK (0,0-10,4 s). Dua rekan berselisih di kantor piksel, tanda tanya "Siapa yang salah?",
+// tanda tanya berhenti dengan ikon jeda, lalu judul video. Teknik: tanam pertanyaan (diputar ulang di scene 9),
+// motif ikon jeda (muncul lagi di scene 8 dan 9).
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
-import {Latar} from '../components/Latar';
-import {Ikon} from '../components/Ikon';
+import {C, FONT_PIKSEL} from '../theme';
+import {Teks} from '../components/Teks';
 import {KarakterVektor} from '../components/KarakterVektor';
-import {Penunjuk} from '../components/Penunjuk';
-import {ATASAN, STAF} from './umum';
-
-const MONITOR = {x: 960, y: 600};
+import {KartuFoto} from '../components/KartuFoto';
+import {Ikon} from '../components/Ikon';
+import {Papan} from '../components/ElemenPiksel';
+import {LatarPiksel} from '../components/Latar';
 
 const Content: React.FC = () => (
   <AbsoluteFill>
-    <Latar mood="biru" sunX={960} sunY={600} />
-    <Ikon name="Monitor laporan" jenis="monitor" x={960} y={620} ukuran={460} masuk={0.2} />
-    <KarakterVektor
-      name="Atasan"
-      x={420}
-      y={930}
-      tinggi={780}
-      rambut="pendek"
-      warna={ATASAN}
-      hadap="kanan"
-      pose={[{at: -10, pose: 'turun'}, {at: 0.5, pose: 'menunjuk'}, {at: 9.3, pose: 'berpikir'}]}
-      mode={[{at: -1, mode: 'goyang'}, {at: 0.6, mode: 'hadap', target: MONITOR}]}
-      masuk={0.1}
-      garis
-      seed="atasan"
-    />
-    <KarakterVektor
-      name="Staf"
-      x={1500}
-      y={930}
-      tinggi={760}
-      rambut="panjang"
-      warna={STAF}
-      hadap="kanan"
-      pose={[{at: -10, pose: 'turun'}, {at: 0.9, pose: 'setuju'}, {at: 9.8, pose: 'menjelaskan'}]}
-      mode={[{at: -1, mode: 'diam'}, {at: 9.8, mode: 'goyang'}]}
-      masuk={0.5}
-      garis
-      seed="staf"
-    />
-    <Penunjuk name="Sorot monitor" jenis="lingkaran" ke={MONITOR} r={270} muncul={1.4} hilang={3.6} />
-    <Ikon name="Jabat tangan (ngobrol baik-baik)" jenis="jabat" x={700} y={290} ukuran={200} masuk={3.9} keluar={5.6} />
-    <Ikon name="Laporan kesalahan" jenis="laporan" x={960} y={250} ukuran={190} masuk={5.9} keluar={8.2} />
-    <Ikon name="Tanda peringatan salah" jenis="peringatan" x={1180} y={270} ukuran={170} masuk={6.5} keluar={8.2} />
-    <Ikon name="Tanda tanya respon" jenis="tanya" x={1500} y={190} ukuran={200} masuk={8.5} keluar={11.5} />
-    <Ikon name="Kertas alasan" jenis="kertasAlasan" x={1180} y={250} ukuran={230} masuk={9.9} />
+    <LatarPiksel jenis="kantor" />
+    <KartuFoto name="Foto rekan berselisih" file="foto_rekan_berselisih.png" x={520} y={500} ukuran="sedang" keterangan="Dua rekan berselisih soal pekerjaan" masuk={0.1} keluar={8.0} miring={-2} />
+    <KarakterVektor name="Rekan pria" ekspresi={[{at: -10, ekspresi: 'kesal'}]} x={1080} y={930} tinggi={700} rambut="pendek" warna={{baju: '#8C5BD6', celana: '#2B1B4F', aksen: '#FFC20E', kulit: '#E8B691', rambut: '#2A1A14'}} pose={[{at: -10, pose: 'menunjuk'}]} hadap="kanan" bicara={false} seed="pria" garis masuk={0.3} mode={[{at: 0, mode: 'goyang'}, {at: 7.9, mode: 'diam'}]} />
+    <KarakterVektor name="Rekan wanita" ekspresi={[{at: -10, ekspresi: 'kesal'}]} x={1760} y={930} tinggi={700} rambut="panjang" warna={{baju: '#22A6B3', celana: '#1A1030', aksen: '#FFF6E0', kulit: '#F1C7A0', rambut: '#5A3A2A'}} pose={[{at: -10, pose: 'menunjuk'}]} hadap="kiri" bicara={false} seed="wanita" garis masuk={0.6} mode={[{at: 0, mode: 'goyang'}, {at: 7.9, mode: 'diam'}]} />
+    <Ikon name="Balon tegang" jenis="balonTegang" x={1420} y={600} ukuran={190} masuk={3.6} keluar={7.8} />
+    <Ikon name="Tanda tanya besar" jenis="tanya" x={1420} y={330} ukuran={130} masuk={2.0} keluar={7.85} />
+    <Ikon name="Ikon jeda" jenis="jeda" x={1420} y={330} ukuran={150} masuk={7.9} melayang={false} />
+    <Papan name="Papan siapa yang salah" x={108} y={66} lebar={744} tinggi={126} masuk={5.75} keluar={8.2} />
+    <Teks name="Siapa yang salah?" teks="Siapa yang salah?" x={150} y={98} lebar={680} ukuran={58} tebal={800} warna={C.accent} masuk={5.85} keluar={8.2} animasi="ketik" />
+    <Papan name="Papan judul" x={108} y={300} lebar={852} tinggi={348} masuk={8.5} />
+    <Teks name="Judul baris 1" teks="Bukan Semua Konflik Itu Sama:" x={156} y={360} lebar={780} ukuran={74} tebal={800} warna={C.cream} masuk={8.65} animasi="pop" />
+    <Teks name="Judul baris 2" teks="Kenali 5 Jenisnya" x={156} y={556} lebar={820} ukuran={44} tebal={400} font={FONT_PIKSEL} warna={C.accent} masuk={9.2} animasi="pop" />
   </AbsoluteFill>
 );
 

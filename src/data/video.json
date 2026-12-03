@@ -1,21 +1,10 @@
 {
- "judul": "Fokus pada Perbaikan, Bukan pada Masalah (Feedforward)",
+ "judul": "Bukan Semua Konflik Itu Sama: Kenali 5 Jenisnya",
  "voFile": "vo.mp3",
- "voDuration": 286.589,
+ "voDuration": 144.509,
  "istilahAsing": [
-  "error",
-  "self-image",
-  "handover",
-  "impactful",
-  "feedforward",
-  "feedback",
-  "leader",
-  "trust",
-  "closing",
-  "input",
-  "clerk",
-  "junior",
-  "mindset"
+  "the mediation process",
+  "circle of conflict"
  ],
  "scenes": [
   {
@@ -28,7 +17,7 @@
   },
   {
    "id": 3,
-   "kind": "iris"
+   "kind": "push"
   },
   {
    "id": 4,
@@ -36,739 +25,367 @@
   },
   {
    "id": 5,
-   "kind": "push"
+   "kind": "iris"
   },
   {
    "id": 6,
-   "kind": "iris"
-  },
-  {
-   "id": 7,
-   "kind": "cut"
-  },
-  {
-   "id": 8,
-   "kind": "fade"
-  },
-  {
-   "id": 9,
-   "kind": "cut"
-  },
-  {
-   "id": 10,
    "kind": "push"
   },
   {
-   "id": 11,
+   "id": 7,
    "kind": "fade"
   },
   {
-   "id": 12,
-   "kind": "iris"
+   "id": 8,
+   "kind": "cut"
+  },
+  {
+   "id": 9,
+   "kind": "push"
   }
  ],
  "cues": [
   {
    "scene": 1,
    "from": 0.0,
-   "to": 1.364,
-   "text": "Kita panggil tim ke ruangan."
+   "to": 1.966,
+   "text": "Dua rekan berselisih soal pekerjaan."
   },
   {
    "scene": 1,
-   "from": 1.374,
-   "to": 3.717,
-   "text": "Niatnya evaluasi kerjaan yang salah kemarin."
+   "from": 1.976,
+   "to": 5.811,
+   "text": "Apa pertanyaan pertama yang muncul di kepala kita?"
   },
   {
    "scene": 1,
-   "from": 3.727,
-   "to": 5.67,
-   "text": "Sudah diajak ngobrol baik-baik."
+   "from": 5.821,
+   "to": 7.853,
+   "text": "Biasanya, \"Siapa yang salah?\""
   },
   {
    "scene": 1,
-   "from": 5.68,
-   "to": 8.31,
-   "text": "Sudah dikasih tahu salahnya di mana."
-  },
-  {
-   "scene": 1,
-   "from": 8.32,
-   "to": 9.559,
-   "text": "Tapi responnya?"
-  },
-  {
-   "scene": 1,
-   "from": 9.569,
-   "to": 13.181,
-   "text": "Malah panjang lebar cari alasan."
+   "from": 7.863,
+   "to": 10.432,
+   "text": "Coba tahan pertanyaan itu sebentar."
   },
   {
    "scene": 2,
-   "from": 13.191,
-   "to": 16.215,
-   "text": "Niatnya memperbaiki, malah jadi debat gak ada habisnya."
+   "from": 10.442,
+   "to": 12.499,
+   "text": "Selamat datang di video ini."
   },
   {
    "scene": 2,
-   "from": 16.225,
-   "to": 19.148,
-   "text": "Tentunya bikin kesal, kalau setiap kali ada error"
+   "from": 12.509,
+   "to": 14.271,
+   "text": "Saat ada rekan yang berselisih"
   },
   {
    "scene": 2,
-   "from": 19.158,
-   "to": 21.881,
-   "text": "atau selisih data, kita harus adu argumen dulu."
+   "from": 14.281,
+   "to": 17.269,
+   "text": "wajar kalau kita ingin segera tahu siapa yang keliru."
   },
   {
    "scene": 2,
-   "from": 21.891,
-   "to": 24.254,
-   "text": "Kita cuma pengen kerjaan beres, tapi"
+   "from": 17.279,
+   "to": 21.058,
+   "text": "Kita ingin masalahnya cepat selesai dan suasana kembali tenang."
   },
   {
    "scene": 2,
-   "from": 24.264,
-   "to": 27.347,
-   "text": "yang keluar dari mulut mereka malah pembelaan diri."
+   "from": 21.068,
+   "to": 22.969,
+   "text": "Dorongan itu bisa dimengerti."
   },
   {
    "scene": 2,
-   "from": 27.357,
-   "to": 28.841,
-   "text": "\"Bukan salah saya, Pak.\""
+   "from": 22.979,
+   "to": 25.485,
+   "text": "Karena itu, mari kita lihat dulu apa saja"
   },
   {
    "scene": 2,
-   "from": 28.851,
-   "to": 30.831,
-   "text": "\"Kemarin situasinya begini, Bu.\""
-  },
-  {
-   "scene": 2,
-   "from": 30.841,
-   "to": 33.459,
-   "text": "\"Situasinya begitu, Bu.\""
+   "from": 25.495,
+   "to": 27.862,
+   "text": "yang bisa berada di balik sebuah konflik."
   },
   {
    "scene": 3,
-   "from": 33.469,
-   "to": 36.897,
-   "text": "Kenapa sih orang selalu refleks membela diri kalau ditegur?"
+   "from": 27.872,
+   "to": 30.345,
+   "text": "Konflik tidak lahir dari satu sebab yang sama."
   },
   {
    "scene": 3,
-   "from": 36.907,
-   "to": 38.778,
-   "text": "Kalau kita mau jujur, itu bukan"
+   "from": 30.355,
+   "to": 33.944,
+   "text": "Akarnya berbeda-beda, dan tidak semuanya soal sikap orang."
   },
   {
    "scene": 3,
-   "from": 38.788,
-   "to": 41.464,
-   "text": "karena mereka sengaja ngeyel atau susah diatur."
+   "from": 33.954,
+   "to": 37.342,
+   "text": "Kebiasaan yang sering terjadi adalah langsung menyimpulkan"
   },
   {
    "scene": 3,
-   "from": 41.474,
-   "to": 44.43,
-   "text": "Secara psikologis, manusia itu punya insting alami"
+   "from": 37.352,
+   "to": 38.845,
+   "text": "bahwa orangnya bermasalah."
   },
   {
    "scene": 3,
-   "from": 44.44,
-   "to": 46.274,
-   "text": "untuk melindungi satu hal"
+   "from": 38.855,
+   "to": 41.394,
+   "text": "Padahal sering kali akarnya adalah informasi"
   },
   {
    "scene": 3,
-   "from": 46.284,
-   "to": 49.071,
-   "text": "yang paling berharga bagi mereka: Citra Diri atau self-image."
+   "from": 41.404,
+   "to": 43.942,
+   "text": "yang tidak sampai atau aturan yang tidak jelas."
   },
   {
    "scene": 3,
-   "from": 49.081,
-   "to": 52.114,
-   "text": "Semua orang ingin merasa dirinya kompeten"
+   "from": 43.952,
+   "to": 47.838,
+   "text": "Akibatnya, penanganan tidak menyentuh masalah sebenarnya"
   },
   {
    "scene": 3,
-   "from": 52.124,
-   "to": 53.054,
-   "text": "dan berharga di tempat kerja."
-  },
-  {
-   "scene": 3,
-   "from": 53.064,
-   "to": 57.061,
-   "text": "Nah, bayangkan di dalam pikiran kita itu ada satpam penjaga pintu ego."
-  },
-  {
-   "scene": 3,
-   "from": 57.071,
-   "to": 60.925,
-   "text": "Tugas satpam ini cuma satu: memastikan harga diri kita tetap utuh."
+   "from": 47.848,
+   "to": 49.529,
+   "text": "dan ketegangan datang lagi."
   },
   {
    "scene": 4,
-   "from": 60.935,
-   "to": 63.266,
-   "text": "Begitu ada kata-kata yang dirasa menyerang"
+   "from": 49.539,
+   "to": 52.751,
+   "text": "Christopher W. Moore, dalam buku The Mediation Process"
   },
   {
    "scene": 4,
-   "from": 63.276,
-   "to": 65.998,
-   "text": "menghakimi, atau mengungkit-ungkit kesalahan"
+   "from": 52.761,
+   "to": 55.034,
+   "text": "memetakan akar konflik dalam lingkaran"
   },
   {
    "scene": 4,
-   "from": 66.008,
-   "to": 69.159,
-   "text": "yang udah lewat... satpam ini refleks langsung menutup pagar"
+   "from": 55.044,
+   "to": 56.847,
+   "text": "yang disebut Circle of Conflict."
   },
   {
    "scene": 4,
-   "from": 69.169,
-   "to": 70.094,
-   "text": "dan pasang badan."
+   "from": 56.857,
+   "to": 60.07,
+   "text": "Lingkaran ini punya lima bagian: data"
   },
   {
    "scene": 4,
-   "from": 70.104,
-   "to": 72.498,
-   "text": "Pikiran otomatis masuk ke mode defensif."
+   "from": 60.08,
+   "to": 63.277,
+   "text": "relasi, nilai, kepentingan, dan struktural."
+  },
+  {
+   "scene": 4,
+   "from": 63.287,
+   "to": 66.318,
+   "text": "Kita bahas satu per satu dalam bahasa sehari-hari."
   },
   {
    "scene": 5,
-   "from": 72.508,
-   "to": 74.695,
-   "text": "Kebayang kan situasinya di lapangan?"
+   "from": 66.328,
+   "to": 67.575,
+   "text": "Pertama, data."
   },
   {
    "scene": 5,
-   "from": 74.705,
-   "to": 77.352,
-   "text": "Kita panggil admin atau tim gudang kita."
+   "from": 67.585,
+   "to": 70.019,
+   "text": "Konflik data muncul saat informasi kurang"
   },
   {
    "scene": 5,
-   "from": 77.362,
-   "to": 78.776,
-   "text": "Kita tunjuk laporan di meja."
+   "from": 70.029,
+   "to": 72.803,
+   "text": "atau berbeda antara satu orang dengan orang lain."
   },
   {
    "scene": 5,
-   "from": 78.786,
-   "to": 81.876,
-   "text": "\"Ini kenapa selisih stoknya banyak banget minggu lalu?\""
+   "from": 72.813,
+   "to": 77.026,
+   "text": "Misalnya, dua rekan memegang kabar yang tidak sama tentang tenggat."
   },
   {
    "scene": 5,
-   "from": 81.886,
-   "to": 84.99,
-   "text": "Bagi kita, itu mungkin sekadar pertanyaan evaluasi."
+   "from": 77.036,
+   "to": 77.941,
+   "text": "Kedua, relasi."
   },
   {
    "scene": 5,
-   "from": 85.0,
-   "to": 87.417,
-   "text": "Tapi bagi si \"Satpam Ego\" di pikiran tim kita"
+   "from": 77.951,
+   "to": 79.584,
+   "text": "Di sini akarnya adalah emosi"
   },
   {
    "scene": 5,
-   "from": 87.427,
-   "to": 89.145,
-   "text": "pertanyaan \"kenapa\" di masa"
-  },
-  {
-   "scene": 5,
-   "from": 89.155,
-   "to": 92.551,
-   "text": "lalu itu terdengar seperti tuduhan: \"Kamu kerja becus nggak sih?\""
-  },
-  {
-   "scene": 5,
-   "from": 92.561,
-   "to": 94.784,
-   "text": "Karena merasa citra dirinya diserang"
-  },
-  {
-   "scene": 5,
-   "from": 94.794,
-   "to": 97.624,
-   "text": "satpam ini refleks melempar kesalahan ke luar"
-  },
-  {
-   "scene": 5,
-   "from": 97.634,
-   "to": 99.252,
-   "text": "untuk melindungi si karyawan."
-  },
-  {
-   "scene": 5,
-   "from": 99.262,
-   "to": 100.738,
-   "text": "Keluarlah jawaban: \"Oh, itu"
-  },
-  {
-   "scene": 5,
-   "from": 100.748,
-   "to": 103.957,
-   "text": "karena shift sebelum saya nggak handover dengan jelas, Pak.\""
-  },
-  {
-   "scene": 5,
-   "from": 103.967,
-   "to": 107.424,
-   "text": "Atau, \"Kemarin tokonya rame banget, Bu, saya nggak kepegang.\""
-  },
-  {
-   "scene": 5,
-   "from": 107.434,
-   "to": 108.436,
-   "text": "Debat dimulai."
-  },
-  {
-   "scene": 5,
-   "from": 108.446,
-   "to": 109.82,
-   "text": "Saling mencari alibi."
-  },
-  {
-   "scene": 5,
-   "from": 109.83,
-   "to": 110.956,
-   "text": "Waktu terbuang."
-  },
-  {
-   "scene": 5,
-   "from": 110.966,
-   "to": 112.071,
-   "text": "Dan masalah utamanya?"
-  },
-  {
-   "scene": 5,
-   "from": 112.081,
-   "to": 113.309,
-   "text": "Tetep aja nggak selesai."
-  },
-  {
-   "scene": 5,
-   "from": 113.319,
-   "to": 115.04,
-   "text": "Kalau ini terjadi terus-menerus"
-  },
-  {
-   "scene": 5,
-   "from": 115.05,
-   "to": 118.757,
-   "text": "tim jadi lebih sibuk menyiapkan alasan daripada memperbaiki proses."
-  },
-  {
-   "scene": 5,
-   "from": 118.767,
-   "to": 122.44,
-   "text": "Lama-lama mereka belajar bahwa mengakui kesalahan itu berisiko."
+   "from": 79.594,
+   "to": 82.254,
+   "text": "salah persepsi, atau komunikasi yang buruk."
   },
   {
    "scene": 6,
-   "from": 122.45,
-   "to": 125.995,
-   "text": "Di sinilah pakar kepemimpinan kelas dunia, Marshall Goldsmith"
+   "from": 82.264,
+   "to": 83.169,
+   "text": "Ketiga, nilai."
   },
   {
    "scene": 6,
-   "from": 126.005,
-   "to": 127.265,
-   "text": "menawarkan satu konsep"
+   "from": 83.179,
+   "to": 87.31,
+   "text": "Konflik nilai muncul saat prinsip atau keyakinan kedua pihak berbeda."
   },
   {
    "scene": 6,
-   "from": 127.275,
-   "to": 129.931,
-   "text": "yang sangat sederhana namun luar biasa impactful."
+   "from": 87.32,
+   "to": 89.71,
+   "text": "Dua orang bisa sama-sama punya niat baik"
   },
   {
    "scene": 6,
-   "from": 129.941,
-   "to": 131.045,
-   "text": "Namanya Feedforward."
+   "from": 89.72,
+   "to": 92.328,
+   "text": "tetapi memegang keyakinan yang tidak sama."
   },
   {
    "scene": 6,
-   "from": 131.055,
-   "to": 133.77,
-   "text": "Feedforward membalik cara pandang kita 180 derajat."
+   "from": 92.338,
+   "to": 93.7,
+   "text": "Keempat, kepentingan."
   },
   {
    "scene": 6,
-   "from": 133.78,
-   "to": 136.037,
-   "text": "Konsep ini berpijak pada satu realita"
+   "from": 93.71,
+   "to": 96.516,
+   "text": "Di sini kebutuhan kedua pihak tampak bersaing"
   },
   {
    "scene": 6,
-   "from": 136.047,
-   "to": 138.834,
-   "text": "sederhana: kita tidak bisa mengontrol kemarin"
-  },
-  {
-   "scene": 6,
-   "from": 138.844,
-   "to": 141.473,
-   "text": "tapi kita punya kendali penuh atas hari esok."
-  },
-  {
-   "scene": 6,
-   "from": 141.483,
-   "to": 143.887,
-   "text": "Jadi, berhenti membahas kesalahan kemarin."
-  },
-  {
-   "scene": 6,
-   "from": 143.897,
-   "to": 147.713,
-   "text": "Fokus seratus persen pada bagaimana kita akan bekerja esok hari."
+   "from": 96.526,
+   "to": 99.187,
+   "text": "seolah hanya salah satu yang bisa terpenuhi."
   },
   {
    "scene": 7,
-   "from": 147.723,
-   "to": 149.666,
-   "text": "Perbedaannya halus tapi terasa."
+   "from": 99.197,
+   "to": 100.429,
+   "text": "Kelima, struktural."
   },
   {
    "scene": 7,
-   "from": 149.676,
-   "to": 152.538,
-   "text": "Feedback bertanya, \"Kenapa kemarin bisa begini?\""
+   "from": 100.439,
+   "to": 102.548,
+   "text": "Akarnya ada pada aturan, wewenang"
   },
   {
    "scene": 7,
-   "from": 152.548,
-   "to": 155.881,
-   "text": "Jawabannya ada di masa lalu, dan masa lalu nggak bisa kita ubah."
+   "from": 102.558,
+   "to": 104.872,
+   "text": "waktu, atau sumber daya yang terbatas."
   },
   {
    "scene": 7,
-   "from": 155.891,
-   "to": 159.472,
-   "text": "Feedforward bertanya, \"Besok kita bisa ngapain biar hasilnya beda?\""
+   "from": 104.882,
+   "to": 107.159,
+   "text": "Dua rekan bisa berselisih karena batasan"
   },
   {
    "scene": 7,
-   "from": 159.482,
-   "to": 162.629,
-   "text": "Jawabannya ada di depan, dan itu sepenuhnya bisa kita atur."
+   "from": 107.169,
+   "to": 108.793,
+   "text": "yang sama-sama menekan mereka."
   },
   {
    "scene": 7,
-   "from": 162.639,
-   "to": 165.543,
-   "text": "Ini bukan berarti kesalahan dibiarkan begitu saja."
-  },
-  {
-   "scene": 7,
-   "from": 165.553,
-   "to": 167.895,
-   "text": "Kesalahan kemarin tetap jadi pemicu obrolan."
-  },
-  {
-   "scene": 7,
-   "from": 167.905,
-   "to": 170.434,
-   "text": "Bedanya, kita memakainya sebagai pintu masuk"
-  },
-  {
-   "scene": 7,
-   "from": 170.444,
-   "to": 173.963,
-   "text": "untuk merancang perbaikan, bukan untuk mencari siapa yang salah."
+   "from": 108.803,
+   "to": 111.276,
+   "text": "Aturan yang tidak jelas juga termasuk di sini."
   },
   {
    "scene": 8,
-   "from": 173.973,
-   "to": 176.996,
-   "text": "Terus, apa manfaat konkretnya buat kita sebagai Leader?"
+   "from": 111.286,
+   "to": 113.806,
+   "text": "Mengenali jenisnya sangat berpengaruh."
   },
   {
    "scene": 8,
-   "from": 177.006,
-   "to": 177.82,
-   "text": "Coba bayangkan"
+   "from": 113.816,
+   "to": 117.528,
+   "text": "Salah mengenali jenis konflik membuat penanganan salah arah"
   },
   {
    "scene": 8,
-   "from": 177.83,
-   "to": 181.307,
-   "text": "betapa leganya kalau kita tidak perlu lagi memakai topi \"Detektif\""
+   "from": 117.538,
+   "to": 119.389,
+   "text": "dan masalah yang sama berulang."
   },
   {
    "scene": 8,
-   "from": 181.317,
-   "to": 184.983,
-   "text": "yang tugasnya mengorek-ngorek masa lalu dan mencari siapa pelakunya."
+   "from": 119.399,
+   "to": 122.131,
+   "text": "Kepercayaan antar rekan pun ikut menurun."
   },
   {
    "scene": 8,
-   "from": 184.993,
-   "to": 187.46,
-   "text": "Peran itu sangat melelahkan dan menguras emosi."
+   "from": 122.141,
+   "to": 123.565,
+   "text": "Satu hal lagi."
   },
   {
    "scene": 8,
-   "from": 187.47,
-   "to": 191.051,
-   "text": "Dengan Feedforward, kita berganti peran menjadi seorang \"Arsitek\"."
+   "from": 123.575,
+   "to": 126.664,
+   "text": "Satu konflik bisa mengandung lebih dari satu jenis."
   },
   {
    "scene": 8,
-   "from": 191.061,
-   "to": 194.579,
-   "text": "Kita mengajak tim duduk bersama, melihat rancangan ke depan"
-  },
-  {
-   "scene": 8,
-   "from": 194.589,
-   "to": 197.736,
-   "text": "dan bertanya: \"Apa yang bisa kita lakukan beda besok"
-  },
-  {
-   "scene": 8,
-   "from": 197.746,
-   "to": 198.707,
-   "text": "supaya targetnya capai?\""
+   "from": 126.674,
+   "to": 130.633,
+   "text": "Karena itu, berhenti sejenak sebelum menilai atau bertindak."
   },
   {
    "scene": 9,
-   "from": 198.717,
-   "to": 200.812,
-   "text": "Pendekatan ini sangat menghemat energi."
+   "from": 130.643,
+   "to": 135.401,
+   "text": "Saat melihat konflik berikutnya, tanyakan dulu: ini jenis yang mana?"
   },
   {
    "scene": 9,
-   "from": 200.822,
-   "to": 203.227,
-   "text": "Kita tidak lagi membuang waktu untuk berdebat."
+   "from": 135.411,
+   "to": 137.951,
+   "text": "Cek juga apakah jenisnya lebih dari satu."
   },
   {
    "scene": 9,
-   "from": 203.237,
-   "to": 206.88,
-   "text": "Yang terpenting, metode ini menumbuhkan rasa saling percaya (trust)."
+   "from": 137.961,
+   "to": 140.463,
+   "text": "Tahan dulu penilaian terhadap orangnya."
   },
   {
    "scene": 9,
-   "from": 206.89,
-   "to": 209.45,
-   "text": "Tim tidak merasa sedang dihakimi atas masa lalu"
+   "from": 140.473,
+   "to": 143.731,
+   "text": "Latih kebiasaan ini di Misi 2, Konflik Apa Ini Sebenarnya?"
   },
   {
    "scene": 9,
-   "from": 209.46,
-   "to": 211.956,
-   "text": "melainkan didukung untuk sukses di masa depan."
-  },
-  {
-   "scene": 9,
-   "from": 211.966,
-   "to": 213.876,
-   "text": "Kerjaan jadi jauh lebih efektif"
-  },
-  {
-   "scene": 9,
-   "from": 213.886,
-   "to": 216.719,
-   "text": "dan masalah benar-benar mendapatkan solusinya."
-  },
-  {
-   "scene": 10,
-   "from": 216.729,
-   "to": 218.515,
-   "text": "Coba bayangkan skenario yang sama."
-  },
-  {
-   "scene": 10,
-   "from": 218.525,
-   "to": 220.186,
-   "text": "Ketika tim melakukan kesalahan."
-  },
-  {
-   "scene": 10,
-   "from": 220.196,
-   "to": 222.168,
-   "text": "Tapi kali ini, pendekatan kita beda."
-  },
-  {
-   "scene": 10,
-   "from": 222.178,
-   "to": 224.458,
-   "text": "Kita bilang: \"Oke, yang kemarin sudah lewat."
-  },
-  {
-   "scene": 10,
-   "from": 224.468,
-   "to": 227.685,
-   "text": "Supaya besok pas closing selisih ini nggak kejadian lagi"
-  },
-  {
-   "scene": 10,
-   "from": 227.695,
-   "to": 230.307,
-   "text": "apa yang bisa kita perbaiki di proses inputnya?\""
-  },
-  {
-   "scene": 10,
-   "from": 230.317,
-   "to": 231.112,
-   "text": "Gimana rasanya?"
-  },
-  {
-   "scene": 10,
-   "from": 231.122,
-   "to": 232.041,
-   "text": "Berbeda, bukan?"
-  },
-  {
-   "scene": 10,
-   "from": 232.051,
-   "to": 235.843,
-   "text": "Coba deh ingat lagi momen waktu kita dulu masih ada di posisi Clerk"
-  },
-  {
-   "scene": 10,
-   "from": 235.853,
-   "to": 237.373,
-   "text": "atau Junior yang baru bergabung."
-  },
-  {
-   "scene": 10,
-   "from": 237.383,
-   "to": 239.113,
-   "text": "Saat kita melakukan kesalahan"
-  },
-  {
-   "scene": 10,
-   "from": 239.123,
-   "to": 241.455,
-   "text": "dan sudah gemetar bersiap untuk disidang"
-  },
-  {
-   "scene": 10,
-   "from": 241.465,
-   "to": 244.667,
-   "text": "leader kita justru merangkul dan mengajak fokus ke depan."
-  },
-  {
-   "scene": 10,
-   "from": 244.677,
-   "to": 247.682,
-   "text": "Bukankah sosok leader seperti itulah"
-  },
-  {
-   "scene": 10,
-   "from": 247.692,
-   "to": 249.086,
-   "text": "yang selalu kita idam-idamkan dulu?"
-  },
-  {
-   "scene": 10,
-   "from": 249.096,
-   "to": 250.472,
-   "text": "Lalu... kenapa bukan kita"
-  },
-  {
-   "scene": 10,
-   "from": 250.482,
-   "to": 253.246,
-   "text": "yang menjadi sosok itu untuk tim kita hari ini?"
-  },
-  {
-   "scene": 11,
-   "from": 253.256,
-   "to": 256.279,
-   "text": "Karena pada akhirnya, pemimpin yang hebat bukan mereka"
-  },
-  {
-   "scene": 11,
-   "from": 256.289,
-   "to": 258.446,
-   "text": "yang pintar membuktikan siapa yang salah."
-  },
-  {
-   "scene": 11,
-   "from": 258.456,
-   "to": 261.454,
-   "text": "Tapi mereka yang paling mahir merangkul timnya"
-  },
-  {
-   "scene": 11,
-   "from": 261.464,
-   "to": 264.086,
-   "text": "dan fokus pada langkah perbaikan ke depan."
-  },
-  {
-   "scene": 12,
-   "from": 264.096,
-   "to": 264.278,
-   "text": "Nah"
-  },
-  {
-   "scene": 12,
-   "from": 264.288,
-   "to": 265.812,
-   "text": "di video ini kita sudah dapat"
-  },
-  {
-   "scene": 12,
-   "from": 265.822,
-   "to": 267.986,
-   "text": "mindset-nya: berhenti jadi detektif masa"
-  },
-  {
-   "scene": 12,
-   "from": 267.996,
-   "to": 269.967,
-   "text": "lalu, mulai jadi arsitek hari esok."
-  },
-  {
-   "scene": 12,
-   "from": 269.977,
-   "to": 272.258,
-   "text": "Tapi mungkin muncul pertanyaan berikutnya."
-  },
-  {
-   "scene": 12,
-   "from": 272.268,
-   "to": 275.445,
-   "text": "Kalau kita sudah sepakat untuk berhenti membahas masa lalu"
-  },
-  {
-   "scene": 12,
-   "from": 275.455,
-   "to": 278.759,
-   "text": "langkah selanjutnya sebenarnya kita harus melakukan apa sih?"
-  },
-  {
-   "scene": 12,
-   "from": 278.769,
-   "to": 280.936,
-   "text": "Bagaimana cara memberikan evaluasi ke"
-  },
-  {
-   "scene": 12,
-   "from": 280.946,
-   "to": 283.31,
-   "text": "anggota tim tanpa membuat mereka defensif?"
-  },
-  {
-   "scene": 12,
-   "from": 283.32,
-   "to": 286.519,
-   "text": "Penasaran, yuk kita lanjut di materi video yang berikutnya!"
+   "from": 143.741,
+   "to": 144.439,
+   "text": "Terima kasih."
   }
  ]
 }

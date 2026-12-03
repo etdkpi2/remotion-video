@@ -1,57 +1,29 @@
-// Scene 2 (Empati): atasan lelah, staf membela diri tanpa henti. Petunjuk satpam/pagar ditanam kecil di akhir.
+// Scene 2 - SAPAAN DAN EMPATI (10,4-27,9 s). Dua rekan berhenti berdebat dan saling menatap, suasana menghangat,
+// kaca pembesar muncul di antara mereka: "Lihat akarnya".
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
-import {Latar} from '../components/Latar';
-import {Ikon} from '../components/Ikon';
-import {KarakterVektor} from '../components/KarakterVektor';
+import {C, FONT_PIKSEL} from '../theme';
 import {Teks} from '../components/Teks';
-import {Balon} from '../components/Balon';
-import {ATASAN, STAF} from './umum';
+import {KarakterVektor} from '../components/KarakterVektor';
+import {Ikon} from '../components/Ikon';
+import {Papan} from '../components/ElemenPiksel';
+import {LatarPiksel} from '../components/Latar';
 
 const Content: React.FC = () => (
   <AbsoluteFill>
-    <Latar mood="biru" sunX={960} sunY={620} />
-    <Teks name="Judul scene 2" teks="NIAT EVALUASI = DEBAT KUSIR?" x={415} y={105} lebar={1400} ukuran={86} warna="#FFF1D6" latar="#F28A2E" putar={-3} rata="center" padding={22} bayangan masuk={0.4} keluar={12.8} animasi="pop" />
-    <KarakterVektor
-      name="Atasan"
-      x={440}
-      y={930}
-      tinggi={760}
-      rambut="pendek"
-      warna={ATASAN}
-      hadap="kanan"
-      pose={[{at: -10, pose: 'turun'}, {at: 0.6, pose: 'berpikir'}, {at: 9.5, pose: 'turun'}]}
-      mode={[{at: -1, mode: 'diam'}]}
-      masuk={0.1}
-      bicara={false}
-      garis
-      seed="atasan"
-    />
-    <KarakterVektor
-      name="Staf"
-      x={1420}
-      y={930}
-      tinggi={760}
-      rambut="panjang"
-      warna={STAF}
-      hadap="kiri"
-      pose={[{at: -10, pose: 'turun'}, {at: 1.0, pose: 'menjelaskan'}, {at: 8.0, pose: 'setuju'}, {at: 13.8, pose: 'menjelaskan'}]}
-      mode={[{at: -1, mode: 'goyang'}]}
-      masuk={0.3}
-      garis
-      seed="staf"
-    />
-    <Ikon name="Peringatan kesal" jenis="peringatan" x={640} y={300} ukuran={170} masuk={3.4} keluar={6.0} />
-    <Ikon name="Laporan error" jenis="laporan" x={960} y={560} ukuran={230} masuk={5.2} keluar={9.0} />
-    <Ikon name="Tanda silang error" jenis="silang" x={1060} y={500} ukuran={110} masuk={6.3} keluar={9.0} />
-    <Ikon name="Centang kerjaan beres" jenis="centang" x={720} y={430} ukuran={150} masuk={9.2} keluar={12.0} />
-    <Ikon name="Perisai pembelaan diri" jenis="perisai" x={1090} y={420} ukuran={190} masuk={11.6} />
-    <Ikon name="Pagar kecil (petunjuk satpam)" jenis="pagar" x={1010} y={790} ukuran={150} masuk={12.9} />
-    <Ikon name="Pintu kecil (petunjuk citra diri)" jenis="pintu" x={1140} y={800} ukuran={150} masuk={13.3} />
-    <Balon name="Balon alasan 1" teks="Bukan salah saya, Pak." jenis="ucapan" sisi="kiri" x={1420} y={215} lebar={420} masuk={14.1} keluar={15.6} />
-    <Balon name="Balon alasan 2" teks="Kemarin situasinya begini, Bu." jenis="ucapan" sisi="kiri" x={1420} y={215} lebar={420} masuk={15.7} keluar={17.6} />
-    <Balon name="Balon alasan 3" teks="Situasinya begitu, Bu." jenis="ucapan" sisi="kiri" x={1420} y={215} lebar={420} masuk={17.7} />
+    <LatarPiksel jenis="kantor" hangat={[6.9, 9.5]} />
+    <KarakterVektor name="Rekan pria" ekspresi={[{at: -10, ekspresi: 'senyum'}, {at: 2.1, ekspresi: 'bingung'}, {at: 6.9, ekspresi: 'senyum'}]} x={640} y={930} tinggi={760} rambut="pendek" warna={{baju: '#8C5BD6', celana: '#2B1B4F', aksen: '#FFC20E', kulit: '#E8B691', rambut: '#2A1A14'}} pose={[{at: -10, pose: 'melambai'}, {at: 2.1, pose: 'berpikir'}, {at: 10.6, pose: 'setuju'}]} hadap="kanan" bicara={false} seed="pria" garis masuk={-0.3} />
+    <KarakterVektor name="Rekan wanita" ekspresi={[{at: -10, ekspresi: 'senyum'}, {at: 2.1, ekspresi: 'bingung'}, {at: 6.9, ekspresi: 'senyum'}]} x={1280} y={930} tinggi={760} rambut="panjang" warna={{baju: '#22A6B3', celana: '#1A1030', aksen: '#FFF6E0', kulit: '#F1C7A0', rambut: '#5A3A2A'}} pose={[{at: -10, pose: 'melambai'}, {at: 2.1, pose: 'berpikir'}, {at: 10.6, pose: 'setuju'}]} hadap="kiri" bicara={false} seed="wanita" garis masuk={-0.1} />
+    <Papan name="Papan tahan dulu" x={408} y={54} lebar={1104} tinggi={120} masuk={3.7} keluar={12.3} />
+    <Teks name="Tahan dulu: siapa yang salah?" teks="Tahan dulu: siapa yang salah?" x={450} y={84} lebar={1040} ukuran={54} tebal={800} warna={C.cream} masuk={3.85} keluar={12.3} />
+    <Ikon name="Tanda tanya kecil" jenis="tanya" x={1440} y={250} ukuran={84} masuk={5.0} keluar={6.8} />
+    <Ikon name="Hati" jenis="hati" x={960} y={330} ukuran={110} masuk={7.4} keluar={12.4} />
+    <Ikon name="Kilau kiri" jenis="kilau" x={850} y={250} ukuran={60} masuk={8.5} keluar={12.4} />
+    <Ikon name="Kilau kanan" jenis="kilau" x={1075} y={420} ukuran={50} masuk={9.3} keluar={12.4} />
+    <Ikon name="Kaca pembesar" jenis="lup" x={960} y={500} ukuran={230} masuk={12.6} sorot={[15.4, 17.4]} />
+    <Papan name="Papan lihat akarnya" x={612} y={54} lebar={696} tinggi={120} masuk={15.0} />
+    <Teks name="Lihat akarnya" teks="Lihat akarnya" x={674} y={92} lebar={640} ukuran={44} tebal={400} font={FONT_PIKSEL} warna={C.accent} masuk={15.15} animasi="pop" />
   </AbsoluteFill>
 );
 

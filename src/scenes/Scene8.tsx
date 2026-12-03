@@ -1,33 +1,67 @@
-// Scene 8 (Detektif dan Arsitek): ikon detektif memudar jadi abu, berganti ikon arsitek.
+// Scene 8 - SALAH JENIS (111,3-130,6 s). Lingkaran penuh. Bagian yang salah disorot, panah penanganan melenceng,
+// masalah berulang, bilah kepercayaan menurun. Lalu dua bagian menyala bersamaan. Jeda refleksi: semua keluar,
+// tinggal ikon jeda dan "Berhenti sejenak". Masuk lewat wipe kotak piksel.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
-import {Latar} from '../components/Latar';
-import {Ikon} from '../components/Ikon';
-import {KarakterVektor} from '../components/KarakterVektor';
+import {C, FONT_PIKSEL} from '../theme';
 import {Teks} from '../components/Teks';
-import {Balon} from '../components/Balon';
-import {HOST} from './umum';
+import {Ikon} from '../components/Ikon';
+import {BilahNyawa, PanahPiksel, Papan, RodaKonflik} from '../components/ElemenPiksel';
+import {LatarPiksel, WipePiksel} from '../components/Latar';
 
 const Content: React.FC = () => (
   <AbsoluteFill>
-    <Latar mood="biru" sunX={1330} sunY={600} />
-    <KarakterVektor name="Host" x={470} y={930} tinggi={780} rambut="pendek" warna={HOST} hadap="kanan" pose={[{at: -10, pose: 'turun'}, {at: 0.8, pose: 'menjelaskan'}, {at: 5.0, pose: 'berpikir'}, {at: 13.6, pose: 'menunjuk'}, {at: 19.5, pose: 'menjelaskan'}]} mode={[{at: -1, mode: 'goyang'}]} masuk={0.1} garis seed="host" />
-    <Ikon name="Tanda tanya manfaat" jenis="tanya" x={1330} y={470} ukuran={260} masuk={0.8} keluar={3.2} />
-    <Ikon name="Cahaya lega" jenis="cahaya" x={1330} y={470} ukuran={260} masuk={3.4} keluar={4.9} />
-    <Ikon name="Topi detektif" jenis="topiDetektif" x={1280} y={470} ukuran={400} masuk={5.0} keluar={10.9} />
-    <Ikon name="Kaca pembesar detektif" jenis="kacaPembesar" x={1560} y={620} ukuran={300} masuk={5.3} keluar={10.9} />
-    <Teks name="Pill Detektif" teks="DETEKTIF" x={1100} y={720} lebar={420} ukuran={56} warna="#FFF1D6" latar="#0B1E4A" rata="center" padding={14} bayangan masuk={5.4} animasi="pop" />
-    <Ikon name="Topi detektif (abu)" jenis="topiDetektif" x={1280} y={470} ukuran={400} abu masuk={11.0} keluar={13.5} />
-    <Ikon name="Kaca pembesar (abu)" jenis="kacaPembesar" x={1560} y={620} ukuran={300} abu masuk={11.0} keluar={13.5} />
-    <Ikon name="Baterai lelah" jenis="baterai" x={1330} y={300} ukuran={200} masuk={11.2} keluar={13.5} warna="#E5484D" />
-    <Ikon name="Cetak biru arsitek" jenis="blueprint" x={1250} y={470} ukuran={400} masuk={14.0} />
-    <Ikon name="Penggaris arsitek" jenis="penggaris" x={1560} y={620} ukuran={300} masuk={14.5} />
-    <Teks name="Pill Arsitek" teks="ARSITEK" x={1060} y={720} lebar={420} ukuran={56} warna="#7EE0A8" latar="#0B1E4A" rata="center" padding={14} bayangan masuk={16.2} animasi="pop" />
-    <Ikon name="Jabat tangan bersama tim" jenis="jabat" x={1730} y={330} ukuran={200} masuk={17.4} />
-    <Balon name="Balon Host" teks="Apa yang bisa kita lakukan beda besok?" jenis="ucapan" sisi="kanan" x={470} y={165} lebar={560} masuk={19.8} keluar={24.5} />
-    <Ikon name="Target tercapai" jenis="target" x={1730} y={700} ukuran={200} masuk={22.6} />
-    <Ikon name="Centang target capai" jenis="centang" x={1400} y={820} ukuran={130} masuk={23.6} />
+    <LatarPiksel jenis="senja" kamera={6200} matahariX={220} tenang={[15.3, 16.5]} />
+    <RodaKonflik
+      name="Lingkaran konflik"
+      cx={760}
+      cy={500}
+      r={300}
+      masuk={0.1}
+      sapu={0.8}
+      keluar={15.2}
+      aktif={[
+        {at: 2.6, bagian: [1], warna: '#E8743B'},
+        {at: 10.8, bagian: []},
+        {at: 12.3, bagian: [0, 1]},
+      ]}
+    />
+    <Teks name="Label Data" teks="Data" x={847} y={313} lebar={160} ukuran={30} tebal={800} warna={C.ink} masuk={0.6} keluar={15.2} />
+    <Teks name="Label Relasi" teks="Relasi" x={913} y={547} lebar={160} ukuran={30} tebal={800} warna={C.ink} masuk={0.7} keluar={15.2} />
+    <Teks name="Label Nilai" teks="Nilai" x={726} y={693} lebar={160} ukuran={30} tebal={800} warna={C.ink} masuk={0.8} keluar={15.2} />
+    <Teks name="Label Kepentingan" teks="Kepentingan" x={488} y={551} lebar={200} ukuran={24} tebal={800} warna={C.ink} masuk={0.9} keluar={15.2} />
+    <Teks name="Label Struktural" teks="Struktural" x={560} y={314} lebar={180} ukuran={28} tebal={800} warna={C.ink} masuk={1.0} keluar={15.2} />
+    <PanahPiksel
+      name="Panah penanganan melenceng"
+      titik={[
+        {x: 1620, y: 760},
+        {x: 1180, y: 600},
+        {x: 1068, y: 420},
+        {x: 1180, y: 210},
+      ]}
+      mulai={3.4}
+      lama={1.6}
+      keluar={7.9}
+    />
+    <Teks name="Salah jenis, salah arah" teks="Salah jenis, salah arah" x={1250} y={380} lebar={560} ukuran={42} tebal={800} warna={C.ink} latar={C.accent} radius={0} masuk={3.6} keluar={10.7} />
+    <Ikon name="Masalah berulang" jenis="ulang" x={1420} y={250} ukuran={150} masuk={6.3} keluar={10.7} />
+    <BilahNyawa
+      name="Bilah kepercayaan"
+      x={1180}
+      y={780}
+      masuk={8.1}
+      keluar={10.7}
+      nilai={[
+        {at: 8.6, isi: 10},
+        {at: 10.4, isi: 3},
+      ]}
+    />
+    <Papan name="Papan lebih dari satu jenis" x={1176} y={396} lebar={624} tinggi={204} masuk={12.4} keluar={15.2} />
+    <Teks name="Satu konflik, bisa lebih dari satu jenis" teks="Satu konflik, bisa lebih dari satu jenis" x={1218} y={430} lebar={560} ukuran={46} tebal={800} warna={C.cream} masuk={12.5} keluar={15.2} />
+    <Ikon name="Ikon jeda besar" jenis="jeda" x={960} y={420} ukuran={260} masuk={15.6} sorot={[17.6, 19.2]} />
+    <Teks name="Berhenti sejenak" teks="Berhenti sejenak" x={512} y={640} lebar={1200} ukuran={56} tebal={400} font={FONT_PIKSEL} warna={C.cream} masuk={16.0} animasi="pop" />
+    <WipePiksel buka={0} />
   </AbsoluteFill>
 );
 

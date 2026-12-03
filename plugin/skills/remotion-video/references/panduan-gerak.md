@@ -55,12 +55,29 @@ Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih
 - **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
 - **Mulut bergerak** saat narasi berbicara (otomatis dari waktu subtitle), tersenyum saat jeda. Kepala mengangguk sangat pelan saat bicara. Matikan dengan `bicara={false}` untuk tokoh yang bukan pembicara.
 - **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
-- Rambut: `pendek` (bawaan), `panjang`, `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, tali, kulit, rambut, sepatu}}`; tali kartu pengenal bawaan biru.
+- Rambut: `pendek` (bawaan), `panjang`, `cepol` (rambut diikat cepol), `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, tali, kulit, rambut, sepatu}}`; tali kartu pengenal bawaan biru.
+- **Pakaian** (`seragam`):
+  - `biasa` (bawaan): kemeja polos, kerah aksen, tali kartu biru.
+  - `toko`: seragam toko Indomaret. Kemeja biru lengan pendek, pita kuning dan panel merah diagonal, lengan merah di sisi pita, logo di dada (`logo_indomaret_karakter.png`), pin CINTA (`pin_cinta_karakter.png`), kartu jepit, celana biru tua.
+  - `blazer`: pakaian kantor formal. Blazer biru tua, kemeja biru muda berkerah putih, manset putih, celana hitam, lanyard biru dengan kartu ID, pin CINTA. Cocok dengan `rambut="cepol"`.
+  - `sweater`: pakaian kantor kasual. Sweater ungu, kerah kemeja gelap, celana gelap, lanyard biru dengan kartu ID, pin CINTA.
+  - Warna seragam sudah terkunci (tidak mengikuti palet gaya), kecuali bila pengguna meminta lain.
+  - **Posisi atribut terkunci**: pita, logo, dan pin TIDAK ikut berpindah saat karakter berbalik atau berganti pose. Seragam toko: pita dan lengan merah selalu di kanan layar, logo di kiri. Karakter kantor: pin selalu di dada kiri layar. Logo dan pin tidak pernah tampil terbalik.
+  - Seragam `toko`, `blazer`, dan `sweater` butuh aset di `public/` (salin dari `assets/karakter/`): toko memakai `logo_indomaret_karakter.png` dan `pin_cinta_karakter.png`; blazer dan sweater memakai `pin_cinta_karakter.png`.
+
+## Latar perkantoran (`LatarKantor`)
+Untuk karakter `blazer` atau `sweater`, SEMUA latar scene adalah perkantoran (kecuali pengguna meminta lain). Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
+- `<LatarKantor varian palet />`, diletakkan paling bawah di scene (sebelum karakter dan teks). Gambar SVG penuh 1920x1080, lantai mulai y 700, jadi kaki karakter (y 900-1000) berdiri di lantai.
+- 10 varian: `ruang-kerja`, `kubikel`, `ruang-rapat`, `lobi` (dinding logo dari `LOGO_FILE`), `pantry`, `ruang-manajer`, `ruang-pelatihan`, `lorong`, `ruang-arsip`, `area-santai`. Daftar ada di `VARIAN_KANTOR`.
+- Pilih varian yang cocok dengan isi narasi tiap scene (rapat → `ruang-rapat`, pelatihan → `ruang-pelatihan`, istirahat → `pantry` atau `area-santai`). Variasikan antar scene; varian yang sama boleh berulang bila ceritanya tetap di ruang yang sama.
+- `palet`: `{dinding, dinding2, lantai, lantai2, kayu, kayuGelap, aksen, aksen2, aksen3}` untuk menyesuaikan warna dengan gaya terpilih. Bawaan memakai biru, kuning, merah Indomaret.
+- Latar tidak berisi teks. Gerak hanya awan pelan di jendela. Teks, ikon, dan panah tetap di atas latar lewat komponen biasa; jaga keterbacaan (beri latar kartu pada teks bila perlu).
 
 ```tsx
 const BOTOL = {x: 1250, y: 440};
+<LatarKantor varian="ruang-rapat" />
 <KarakterVektor
-  x={520} y={920} tinggi={760} rambut="pendek" warna={{baju: C.blue, rambut: '#3A2A20'}}
+  x={520} y={920} tinggi={760} rambut="cepol" seragam="blazer"
   pose={[{at: -10, pose: 'turun'}, {at: 0.8, pose: 'menunjuk'}]}   // pose jatuh pada kata kuncinya
   mode={[{at: -1, mode: 'goyang'}, {at: 0.8, mode: 'hadap', target: BOTOL}]}
 />
