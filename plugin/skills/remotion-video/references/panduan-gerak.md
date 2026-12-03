@@ -66,7 +66,7 @@ Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih
   - Seragam `toko`, `blazer`, dan `sweater` butuh aset di `public/` (salin dari `assets/karakter/`): toko memakai `logo_indomaret_karakter.png` dan `pin_cinta_karakter.png`; blazer dan sweater memakai `pin_cinta_karakter.png`.
 
 ## Latar perkantoran (`LatarKantor`)
-Untuk karakter `blazer` atau `sweater`, SEMUA latar scene adalah perkantoran (kecuali pengguna meminta lain). Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
+Setiap scene yang menampilkan karakter `blazer` atau `sweater` berlatar perkantoran (kecuali pengguna meminta lain). Karakter bawaan dan kapan munculnya: `references/karakter-bawaan.md`. Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
 - `<LatarKantor varian palet />`, diletakkan paling bawah di scene (sebelum karakter dan teks). Gambar SVG penuh 1920x1080, lantai mulai y 700, jadi kaki karakter (y 900-1000) berdiri di lantai.
 - 10 varian: `ruang-kerja`, `kubikel`, `ruang-rapat`, `lobi` (dinding logo dari `LOGO_FILE`), `pantry`, `ruang-manajer`, `ruang-pelatihan`, `lorong`, `ruang-arsip`, `area-santai`. Daftar ada di `VARIAN_KANTOR`.
 - Pilih varian yang cocok dengan isi narasi tiap scene (rapat → `ruang-rapat`, pelatihan → `ruang-pelatihan`, istirahat → `pantry` atau `area-santai`). Variasikan antar scene; varian yang sama boleh berulang bila ceritanya tetap di ruang yang sama.

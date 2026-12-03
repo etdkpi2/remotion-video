@@ -20,7 +20,7 @@ Plugin lama `video-remotion-pld` boleh tetap terpasang; keduanya terpisah. Supay
 
 1. Buka chat baru. Lampirkan:
    - script (teks) dan voice over (mp3): wajib. Subtitle (SRT) tidak perlu; Claude membuatnya dari script dan mp3.
-   - gambar karakter atau zip berisi karakter (PNG transparan paling baik; JPG boleh; satu karakter pun cukup). Tanpa gambar karakter, Claude bisa membuat karakter vektor (lengan bergerak, berkedip, mulut bicara), dengan pakaian biasa, seragam toko Indomaret, atau pakaian kantor (blazer atau sweater, lanyard biru, pin CINTA) di 10 latar perkantoran.
+   - gambar karakter atau zip berisi karakter (PNG transparan paling baik; JPG boleh; satu karakter pun cukup). Tanpa gambar karakter, Claude langsung memakai karakter bawaan (lengan bergerak, berkedip, mulut bicara): wanita kantor (blazer) dan pria kantor (sweater) selalu ada, di 10 latar perkantoran; pria toko (seragam toko Indomaret) hanya muncul bila script membahas toko. Bila Anda mengirim gambar karakter sendiri, Claude bertanya: pakai karakter bawaan, atau karakter Anda yang diubah menjadi karakter kode.
    - gambar pendukung, SFX sendiri, logo sendiri: opsional
 2. Tulis: "Buatkan video motion grafis dari bahan ini." Claude juga bertanya: lanjutan seri atau gaya baru?
 3. Claude menyusun subtitle dan tabel waktunya, merangkum scene, membedah script (suasana tiap bagian, pesan inti, usulan teknik penekanan), lalu menunggu persetujuan Anda.

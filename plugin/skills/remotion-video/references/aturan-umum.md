@@ -44,7 +44,8 @@ Baca seluruhnya sebelum membangun scene.
 ## 4. Gambar pengguna dan gambar kode
 - Semua gambar dari pengguna (karakter, objek, ilustrasi, foto) diatur oleh `panduan-aset-gambar.md`. Karakter digerakkan menurut `panduan-gerak.md`.
 - Bagian yang tidak punya gambar pengguna digambar dengan kode (SVG, ikon, diagram, kartu) sesuai gaya terpilih. JANGAN membuat gambar raster.
-- Tanpa gambar karakter dari pengguna: tawarkan karakter vektor buatan Claude (komponen `KarakterVektor`). Bila pengguna menjawab ya, orang di video HANYA lewat komponen itu (jangan menggambar orang dengan cara lain). Bila tidak, video tanpa orang: ilustrasi SVG, ikon, dan kartu.
+- Dengan gambar karakter dari pengguna: tanyakan dulu, karakter bawaan atau karakter pengguna yang diubah menjadi karakter kode (`references/karakter-bawaan.md`).
+- Tanpa gambar karakter dari pengguna: pakai karakter bawaan (komponen `KarakterVektor`) TANPA bertanya, ikuti `references/karakter-bawaan.md`. Wanita kantor dan pria kantor wajib ada; pria toko hanya bila script membahas toko, jangan dipaksakan. Orang di video HANYA lewat komponen itu (jangan menggambar orang dengan cara lain).
 - Karakter vektor NETRAL secara bawaan: tanpa atribut agama atau identitas (kerudung, peci, simbol). `rambut="kerudung"` HANYA bila pengguna memintanya.
 - Karakter berseragam (`seragam="toko" | "blazer" | "sweater"`) memakai warna seragamnya sendiri dan atribut yang posisinya terkunci (lihat `references/panduan-gerak.md`). Karakter `blazer` dan `sweater` selalu berada di latar perkantoran (`LatarKantor`).
 - Warna `KarakterVektor` pakaian `biasa` (baju, celana, aksen, kerudung bila diminta) mengikuti palet gaya terpilih, kecuali tali kartu pengenal yang selalu biru (bawaan); kulit dan rambut boleh bervariasi antar tokoh. Satu tokoh, satu kombinasi warna sepanjang video.
