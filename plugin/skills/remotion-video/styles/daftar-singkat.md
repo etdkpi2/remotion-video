@@ -14,11 +14,24 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | H | Kertas Potong Berlapis | hangat, bercerita | nilai perusahaan, motivasi, budaya kerja | draf |
 | I | Poster Retro Tebal | berani, energik | kampanye, promo, slogan, ajakan | draf |
 | J | Layar Aplikasi | praktis, tutorial | tutorial aplikasi, input data, prosedur digital | draf |
+| K | Dunia Pixel Art | seru, ala gim, gelap senja | materi bertahap, target, karyawan baru | draf |
+| L | Arena Olahraga | cepat, kompetitif | target penjualan, kompetisi, motivasi tim | draf |
+| M | Cairan Gradien | modern, lembut, gelap | visi dan nilai, layanan, pembuka atau penutup | draf |
+| N | Komik Halftone | lucu, penuh aksi | studi kasus, kesalahan umum, dialog | draf |
+| O | Papan Kapur | akrab, menjelaskan | rumus, perhitungan, konsep dasar | draf |
+| P | Memphis 80-an | ceria, acak seimbang | tips cepat, produk baru, acara internal | draf |
+| Q | Misi Luar Angkasa | petualangan, gelap | tahapan program, karier, target bertingkat | draf |
+| R | Ledakan Promo | meriah, energik | promo, peluncuran, perayaan pencapaian | draf |
+| S | Diorama Tanah Liat | hangat, ramah | cerita di toko, pelayanan, kebiasaan kerja | draf |
+| T | Papan Permainan | bertahap, interaktif | langkah prosedur, alur kerja, kuis | draf |
 
 Pedoman memilih:
 - Materi serius atau sanksi: hindari D (versi berwajah) dan I.
-- Banyak karakter dan cerita: A, H, F.
-- Banyak angka atau grafik: C, E, D.
+- Banyak karakter dan cerita: A, H, F, N, S.
+- Banyak angka atau grafik: C, E, D, L, O.
+- Langkah berurutan atau tahapan: T, K, Q, B.
+- Promo, kampanye, energi tinggi: R, I, L, P.
+- Materi serius atau sanksi juga hindari N, P, R.
 - Banyak langkah di aplikasi: J, G.
 - Banyak foto JPG dari pengguna: E, F, C (latar terang membuat foto lebih terbaca).
 

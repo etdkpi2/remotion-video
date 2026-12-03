@@ -1,0 +1,538 @@
+[
+ {
+  "at": 0.0,
+  "file": "07_fade_in.wav",
+  "volume": 0.25,
+  "durasi": 1.6
+ },
+ {
+  "at": 1.4,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 3.9,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 5.9,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 8.5,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 9.9,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 13.59,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 16.59,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 18.39,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 24.79,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 26.09,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 27.29,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 28.89,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 30.89,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 33.02,
+  "file": "27_transition.wav",
+  "volume": 0.4,
+  "durasi": 1.2
+ },
+ {
+  "at": 34.27,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 37.37,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 41.87,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 47.37,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 49.47,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 53.17,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 55.07,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 58.67,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 62.34,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 63.94,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 65.53,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 67.44,
+  "file": "06_enter.wav",
+  "volume": 0.38
+ },
+ {
+  "at": 70.23,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 70.94,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 72.06,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 77.41,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 78.91,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 89.71,
+  "file": "13_wrong_answer.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 92.81,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 94.91,
+  "file": "04_short_whoosh.wav",
+  "volume": 0.24
+ },
+ {
+  "at": 99.41,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 104.01,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 107.46,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 108.46,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 109.91,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 112.21,
+  "file": "13_wrong_answer.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 113.71,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 116.81,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 119.11,
+  "file": "17_beep.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 120.91,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 122.0,
+  "file": "27_transition.wav",
+  "volume": 0.4,
+  "durasi": 1.2
+ },
+ {
+  "at": 123.85,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 125.45,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 127.25,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 129.85,
+  "file": "03_whoosh_digital.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 130.65,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 131.35,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 134.05,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 136.45,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 141.75,
+  "file": "13_wrong_answer.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 144.05,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 149.72,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 150.92,
+  "file": "09_whoosh_fast.wav",
+  "volume": 0.23
+ },
+ {
+  "at": 152.92,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 156.72,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 157.92,
+  "file": "04_short_whoosh.wav",
+  "volume": 0.24
+ },
+ {
+  "at": 159.82,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 162.72,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 165.72,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 168.72,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 171.92,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 174.77,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 177.37,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 178.97,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 184.97,
+  "file": "26_rm_whoosh.wav",
+  "volume": 0.24
+ },
+ {
+  "at": 187.97,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 190.17,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 191.37,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 193.77,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 196.57,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 199.22,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 201.22,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 204.92,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 209.42,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 211.12,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 213.02,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 216.28,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 217.03,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 220.33,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 222.33,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 224.63,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 225.23,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 227.73,
+  "file": "23_paper_slide.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 231.63,
+  "file": "24_rewind.wav",
+  "volume": 0.28,
+  "durasi": 1.2
+ },
+ {
+  "at": 237.93,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 240.73,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 245.43,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 247.63,
+  "file": "07_fade_in.wav",
+  "volume": 0.25,
+  "durasi": 1.5
+ },
+ {
+  "at": 253.86,
+  "file": "11_ting.wav",
+  "volume": 0.21
+ },
+ {
+  "at": 255.66,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 258.66,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 259.86,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 262.06,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 263.65,
+  "file": "27_transition.wav",
+  "volume": 0.4,
+  "durasi": 1.2
+ },
+ {
+  "at": 264.7,
+  "file": "21_keyboard_press.wav",
+  "volume": 0.37
+ },
+ {
+  "at": 265.3,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 270.1,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 272.4,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 275.3,
+  "file": "06_enter.wav",
+  "volume": 0.38
+ },
+ {
+  "at": 278.9,
+  "file": "12_pop.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 282.4,
+  "file": "26_rm_whoosh.wav",
+  "volume": 0.24
+ }
+]

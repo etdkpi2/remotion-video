@@ -55,7 +55,7 @@ Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih
 - **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
 - **Mulut bergerak** saat narasi berbicara (otomatis dari waktu subtitle), tersenyum saat jeda. Kepala mengangguk sangat pelan saat bicara. Matikan dengan `bicara={false}` untuk tokoh yang bukan pembicara.
 - **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
-- Rambut: `pendek` (bawaan), `panjang`, `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, kulit, rambut, sepatu}}`.
+- Rambut: `pendek` (bawaan), `panjang`, `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, tali, kulit, rambut, sepatu}}`; tali kartu pengenal bawaan biru.
 
 ```tsx
 const BOTOL = {x: 1250, y: 440};

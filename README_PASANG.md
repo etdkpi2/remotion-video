@@ -1,30 +1,25 @@
-# Feedforward: Detektif → Arsitek (proyek Remotion)
+# Video: Fokus pada Perbaikan, Bukan pada Masalah (Feedforward)
 
-- Durasi 3:09 (189,07 s), 1920x1080, 60 fps, satu komposisi: **Main**.
-- Gaya: Papan Kasus Noir → Blueprint (Opsi 13), 22 scene.
-- Seluruh gambar digambar oleh mesin canvas di `src/engine/film.js` (sama dengan yang merender MP4 final). Subtitle dan logo ikut digambar di sana.
-- Audio: `public/audio_final.m4a` = voice over + efek suara (CC0), sudah dinormalisasi ke −16 LUFS. Tidak perlu menyalin voice over lagi.
-- Font lokal (OFL) di `public/fonts`, logo di `public/logo_223.png`.
-
-## Mengubah isi
-- Teks subtitle dan waktunya: `src/engine/subs.json` (format `[mulai, selesai, "teks"]`, istilah asing ditulis `*kata*`).
-- Waktu scene: konstanta `SC` di bagian bawah `src/engine/film.js`.
-- Waktu kalimat VO (patokan animasi): konstanta `SS` di bagian atas `src/engine/film.js`.
+- 12 scene, durasi sekitar 4 menit 47 detik (mengikuti voice over), 1920x1080, 60 fps.
+- Gaya: Sunburst Poster Retro (biru-oranye). Karakter vektor buatan kode. Logo Indomaret bawaan. SFX aktif (106 efek, 17 file bawaan).
+- Tidak ada gambar dari pengguna; semua visual digambar dengan kode.
 
 ## Cara pasang (ringkas)
-1. Unggah zip ke panel Explorer di GitHub Codespaces, di area kosong di bawah daftar file.
-2. Buka zip dan pasang:
+1. Unggah `video-feedforward.zip` ke panel Explorer GitHub Codespaces, di area kosong di bawah daftar file.
+2. Pasang dan buka Studio (satu baris):
    ```
-   unzip -o feedforward_remotion.zip
-   rm feedforward_remotion.zip
-   npm install
+   rm -rf src public && unzip -o video-feedforward.zip && rm video-feedforward.zip && npm install && ls public && npx remotion studio src/index.ts --force-new
    ```
-3. Jalankan Studio:
+3. Di Studio pilih "Main", klik di area video, tekan spasi.
+3b. Bila waktu subtitle ada yang meleset (opsional):
    ```
-   npx remotion studio src/index.ts --force-new
+   npm run srt && npx remotion studio src/index.ts --force-new
    ```
-4. Di Studio pilih "Main", klik di area video, tekan spasi untuk memutar.
-5. Render:
+4. Render (hentikan Studio dengan Ctrl+C dulu):
    ```
    npx remotion render src/index.ts Main out/video.mp4
+   ```
+5. Simpan ke GitHub:
+   ```
+   git add . && git commit -m "video jadi" && git push
    ```

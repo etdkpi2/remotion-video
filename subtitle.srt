@@ -1,0 +1,468 @@
+1
+00:00:00,000 --> 00:00:01,364
+Kita panggil tim ke ruangan.
+
+2
+00:00:01,374 --> 00:00:03,717
+Niatnya evaluasi kerjaan yang salah kemarin.
+
+3
+00:00:03,727 --> 00:00:05,670
+Sudah diajak ngobrol baik-baik.
+
+4
+00:00:05,680 --> 00:00:08,310
+Sudah dikasih tahu salahnya di mana.
+
+5
+00:00:08,320 --> 00:00:09,559
+Tapi responnya?
+
+6
+00:00:09,569 --> 00:00:13,181
+Malah panjang lebar cari alasan.
+
+7
+00:00:13,191 --> 00:00:16,215
+Niatnya memperbaiki, malah jadi debat gak ada habisnya.
+
+8
+00:00:16,225 --> 00:00:19,148
+Tentunya bikin kesal, kalau setiap kali ada <i>error</i>
+
+9
+00:00:19,158 --> 00:00:21,881
+atau selisih data, kita harus adu argumen dulu.
+
+10
+00:00:21,891 --> 00:00:24,254
+Kita cuma pengen kerjaan beres, tapi
+
+11
+00:00:24,264 --> 00:00:27,347
+yang keluar dari mulut mereka malah pembelaan diri.
+
+12
+00:00:27,357 --> 00:00:28,841
+"Bukan salah saya, Pak."
+
+13
+00:00:28,851 --> 00:00:30,831
+"Kemarin situasinya begini, Bu."
+
+14
+00:00:30,841 --> 00:00:33,459
+"Situasinya begitu, Bu."
+
+15
+00:00:33,469 --> 00:00:36,897
+Kenapa sih orang selalu refleks membela diri kalau ditegur?
+
+16
+00:00:36,907 --> 00:00:38,778
+Kalau kita mau jujur, itu bukan
+
+17
+00:00:38,788 --> 00:00:41,464
+karena mereka sengaja ngeyel atau susah diatur.
+
+18
+00:00:41,474 --> 00:00:44,430
+Secara psikologis, manusia itu punya insting alami
+
+19
+00:00:44,440 --> 00:00:46,274
+untuk melindungi satu hal
+
+20
+00:00:46,284 --> 00:00:49,071
+yang paling berharga bagi mereka: Citra Diri atau <i>self-image</i>.
+
+21
+00:00:49,081 --> 00:00:52,114
+Semua orang ingin merasa dirinya kompeten
+
+22
+00:00:52,124 --> 00:00:53,054
+dan berharga di tempat kerja.
+
+23
+00:00:53,064 --> 00:00:57,061
+Nah, bayangkan di dalam pikiran kita itu ada satpam penjaga pintu ego.
+
+24
+00:00:57,071 --> 00:01:00,925
+Tugas satpam ini cuma satu: memastikan harga diri kita tetap utuh.
+
+25
+00:01:00,935 --> 00:01:03,266
+Begitu ada kata-kata yang dirasa menyerang
+
+26
+00:01:03,276 --> 00:01:05,998
+menghakimi, atau mengungkit-ungkit kesalahan
+
+27
+00:01:06,008 --> 00:01:09,160
+yang udah lewat... satpam ini refleks langsung menutup pagar
+
+28
+00:01:09,170 --> 00:01:10,094
+dan pasang badan.
+
+29
+00:01:10,104 --> 00:01:12,498
+Pikiran otomatis masuk ke mode defensif.
+
+30
+00:01:12,508 --> 00:01:14,695
+Kebayang kan situasinya di lapangan?
+
+31
+00:01:14,705 --> 00:01:17,352
+Kita panggil admin atau tim gudang kita.
+
+32
+00:01:17,362 --> 00:01:18,776
+Kita tunjuk laporan di meja.
+
+33
+00:01:18,786 --> 00:01:21,876
+"Ini kenapa selisih stoknya banyak banget minggu lalu?"
+
+34
+00:01:21,886 --> 00:01:24,990
+Bagi kita, itu mungkin sekadar pertanyaan evaluasi.
+
+35
+00:01:25,000 --> 00:01:27,417
+Tapi bagi si "Satpam Ego" di pikiran tim kita
+
+36
+00:01:27,427 --> 00:01:29,145
+pertanyaan "kenapa" di masa
+
+37
+00:01:29,155 --> 00:01:32,551
+lalu itu terdengar seperti tuduhan: "Kamu kerja becus nggak sih?"
+
+38
+00:01:32,561 --> 00:01:34,784
+Karena merasa citra dirinya diserang
+
+39
+00:01:34,794 --> 00:01:37,624
+satpam ini refleks melempar kesalahan ke luar
+
+40
+00:01:37,634 --> 00:01:39,252
+untuk melindungi si karyawan.
+
+41
+00:01:39,262 --> 00:01:40,738
+Keluarlah jawaban: "Oh, itu
+
+42
+00:01:40,748 --> 00:01:43,957
+karena shift sebelum saya nggak <i>handover</i> dengan jelas, Pak."
+
+43
+00:01:43,967 --> 00:01:47,424
+Atau, "Kemarin tokonya rame banget, Bu, saya nggak kepegang."
+
+44
+00:01:47,434 --> 00:01:48,436
+Debat dimulai.
+
+45
+00:01:48,446 --> 00:01:49,820
+Saling mencari alibi.
+
+46
+00:01:49,830 --> 00:01:50,956
+Waktu terbuang.
+
+47
+00:01:50,966 --> 00:01:52,071
+Dan masalah utamanya?
+
+48
+00:01:52,081 --> 00:01:53,309
+Tetep aja nggak selesai.
+
+49
+00:01:53,319 --> 00:01:55,040
+Kalau ini terjadi terus-menerus
+
+50
+00:01:55,050 --> 00:01:58,757
+tim jadi lebih sibuk menyiapkan alasan daripada memperbaiki proses.
+
+51
+00:01:58,767 --> 00:02:02,440
+Lama-lama mereka belajar bahwa mengakui kesalahan itu berisiko.
+
+52
+00:02:02,450 --> 00:02:05,995
+Di sinilah pakar kepemimpinan kelas dunia, Marshall Goldsmith
+
+53
+00:02:06,005 --> 00:02:07,265
+menawarkan satu konsep
+
+54
+00:02:07,275 --> 00:02:09,931
+yang sangat sederhana namun luar biasa <i>impactful</i>.
+
+55
+00:02:09,941 --> 00:02:11,045
+Namanya <i>Feedforward</i>.
+
+56
+00:02:11,055 --> 00:02:13,770
+<i>Feedforward</i> membalik cara pandang kita 180 derajat.
+
+57
+00:02:13,780 --> 00:02:16,037
+Konsep ini berpijak pada satu realita
+
+58
+00:02:16,047 --> 00:02:18,834
+sederhana: kita tidak bisa mengontrol kemarin
+
+59
+00:02:18,844 --> 00:02:21,473
+tapi kita punya kendali penuh atas hari esok.
+
+60
+00:02:21,483 --> 00:02:23,887
+Jadi, berhenti membahas kesalahan kemarin.
+
+61
+00:02:23,897 --> 00:02:27,713
+Fokus seratus persen pada bagaimana kita akan bekerja esok hari.
+
+62
+00:02:27,723 --> 00:02:29,666
+Perbedaannya halus tapi terasa.
+
+63
+00:02:29,676 --> 00:02:32,538
+<i>Feedback</i> bertanya, "Kenapa kemarin bisa begini?"
+
+64
+00:02:32,548 --> 00:02:35,881
+Jawabannya ada di masa lalu, dan masa lalu nggak bisa kita ubah.
+
+65
+00:02:35,891 --> 00:02:39,472
+<i>Feedforward</i> bertanya, "Besok kita bisa ngapain biar hasilnya beda?"
+
+66
+00:02:39,482 --> 00:02:42,629
+Jawabannya ada di depan, dan itu sepenuhnya bisa kita atur.
+
+67
+00:02:42,639 --> 00:02:45,543
+Ini bukan berarti kesalahan dibiarkan begitu saja.
+
+68
+00:02:45,553 --> 00:02:47,895
+Kesalahan kemarin tetap jadi pemicu obrolan.
+
+69
+00:02:47,905 --> 00:02:50,434
+Bedanya, kita memakainya sebagai pintu masuk
+
+70
+00:02:50,444 --> 00:02:53,963
+untuk merancang perbaikan, bukan untuk mencari siapa yang salah.
+
+71
+00:02:53,973 --> 00:02:56,996
+Terus, apa manfaat konkretnya buat kita sebagai <i>Leader</i>?
+
+72
+00:02:57,006 --> 00:02:57,820
+Coba bayangkan
+
+73
+00:02:57,830 --> 00:03:01,307
+betapa leganya kalau kita tidak perlu lagi memakai topi "Detektif"
+
+74
+00:03:01,317 --> 00:03:04,983
+yang tugasnya mengorek-ngorek masa lalu dan mencari siapa pelakunya.
+
+75
+00:03:04,993 --> 00:03:07,460
+Peran itu sangat melelahkan dan menguras emosi.
+
+76
+00:03:07,470 --> 00:03:11,051
+Dengan <i>Feedforward</i>, kita berganti peran menjadi seorang "Arsitek".
+
+77
+00:03:11,061 --> 00:03:14,579
+Kita mengajak tim duduk bersama, melihat rancangan ke depan
+
+78
+00:03:14,589 --> 00:03:17,736
+dan bertanya: "Apa yang bisa kita lakukan beda besok
+
+79
+00:03:17,746 --> 00:03:18,707
+supaya targetnya capai?"
+
+80
+00:03:18,717 --> 00:03:20,812
+Pendekatan ini sangat menghemat energi.
+
+81
+00:03:20,822 --> 00:03:23,227
+Kita tidak lagi membuang waktu untuk berdebat.
+
+82
+00:03:23,237 --> 00:03:26,880
+Yang terpenting, metode ini menumbuhkan rasa saling percaya (<i>trust</i>).
+
+83
+00:03:26,890 --> 00:03:29,450
+Tim tidak merasa sedang dihakimi atas masa lalu
+
+84
+00:03:29,460 --> 00:03:31,956
+melainkan didukung untuk sukses di masa depan.
+
+85
+00:03:31,966 --> 00:03:33,876
+Kerjaan jadi jauh lebih efektif
+
+86
+00:03:33,886 --> 00:03:36,719
+dan masalah benar-benar mendapatkan solusinya.
+
+87
+00:03:36,729 --> 00:03:38,515
+Coba bayangkan skenario yang sama.
+
+88
+00:03:38,525 --> 00:03:40,186
+Ketika tim melakukan kesalahan.
+
+89
+00:03:40,196 --> 00:03:42,168
+Tapi kali ini, pendekatan kita beda.
+
+90
+00:03:42,178 --> 00:03:44,458
+Kita bilang: "Oke, yang kemarin sudah lewat.
+
+91
+00:03:44,468 --> 00:03:47,685
+Supaya besok pas <i>closing</i> selisih ini nggak kejadian lagi
+
+92
+00:03:47,695 --> 00:03:50,307
+apa yang bisa kita perbaiki di proses <i>input</i>nya?"
+
+93
+00:03:50,317 --> 00:03:51,112
+Gimana rasanya?
+
+94
+00:03:51,122 --> 00:03:52,041
+Berbeda, bukan?
+
+95
+00:03:52,051 --> 00:03:55,843
+Coba deh ingat lagi momen waktu kita dulu masih ada di posisi <i>Clerk</i>
+
+96
+00:03:55,853 --> 00:03:57,373
+atau <i>Junior</i> yang baru bergabung.
+
+97
+00:03:57,383 --> 00:03:59,113
+Saat kita melakukan kesalahan
+
+98
+00:03:59,123 --> 00:04:01,455
+dan sudah gemetar bersiap untuk disidang
+
+99
+00:04:01,465 --> 00:04:04,667
+<i>leader</i> kita justru merangkul dan mengajak fokus ke depan.
+
+100
+00:04:04,677 --> 00:04:07,682
+Bukankah sosok <i>leader</i> seperti itulah
+
+101
+00:04:07,692 --> 00:04:09,086
+yang selalu kita idam-idamkan dulu?
+
+102
+00:04:09,096 --> 00:04:10,472
+Lalu... kenapa bukan kita
+
+103
+00:04:10,482 --> 00:04:13,246
+yang menjadi sosok itu untuk tim kita hari ini?
+
+104
+00:04:13,256 --> 00:04:16,279
+Karena pada akhirnya, pemimpin yang hebat bukan mereka
+
+105
+00:04:16,289 --> 00:04:18,446
+yang pintar membuktikan siapa yang salah.
+
+106
+00:04:18,456 --> 00:04:21,454
+Tapi mereka yang paling mahir merangkul timnya
+
+107
+00:04:21,464 --> 00:04:24,086
+dan fokus pada langkah perbaikan ke depan.
+
+108
+00:04:24,096 --> 00:04:24,278
+Nah
+
+109
+00:04:24,288 --> 00:04:25,812
+di video ini kita sudah dapat
+
+110
+00:04:25,822 --> 00:04:27,986
+<i>mindset</i>-nya: berhenti jadi detektif masa
+
+111
+00:04:27,996 --> 00:04:29,967
+lalu, mulai jadi arsitek hari esok.
+
+112
+00:04:29,977 --> 00:04:32,258
+Tapi mungkin muncul pertanyaan berikutnya.
+
+113
+00:04:32,268 --> 00:04:35,445
+Kalau kita sudah sepakat untuk berhenti membahas masa lalu
+
+114
+00:04:35,455 --> 00:04:38,759
+langkah selanjutnya sebenarnya kita harus melakukan apa sih?
+
+115
+00:04:38,769 --> 00:04:40,936
+Bagaimana cara memberikan evaluasi ke
+
+116
+00:04:40,946 --> 00:04:43,310
+anggota tim tanpa membuat mereka defensif?
+
+117
+00:04:43,320 --> 00:04:46,519
+Penasaran, yuk kita lanjut di materi video yang berikutnya!
+

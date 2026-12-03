@@ -44,7 +44,7 @@ Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): s
 - `<KarakterVektor x y tinggi rambut warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Tidak butuh file gambar.
   - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
-  - `rambut`: `pendek` (bawaan), `panjang`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen}`.
+  - `rambut`: `pendek` (bawaan), `panjang`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
   - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan untuk `dari` pada Penunjuk.
 - `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 8%.
 - `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.

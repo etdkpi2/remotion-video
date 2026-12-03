@@ -20,7 +20,8 @@ export type WarnaVektor = {
   baju: string;
   celana: string;
   sepatu: string;
-  aksen: string; // tali kartu pengenal, kerah
+  aksen: string; // kerah
+  tali: string; // tali kartu pengenal (lanyard), bawaan biru
 };
 
 const WARNA_BAWAAN: WarnaVektor = {
@@ -30,6 +31,7 @@ const WARNA_BAWAAN: WarnaVektor = {
   celana: '#27303F',
   sepatu: '#1B1B1F',
   aksen: '#FFC20E',
+  tali: '#0D3B8C',
 };
 
 // Sudut lengan dalam derajat. a1 = lengan atas dari posisi tergantung, positif = ke luar badan.
@@ -300,7 +302,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
             <rect x={-30} y={-805} width={60} height={70} rx={20} fill={warna.kulit} />
             <path d="M -48 -752 L 0 -700 L 48 -752" fill="none" stroke={warna.aksen} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
             {/* tali dan kartu pengenal */}
-            <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.aksen} strokeWidth={7} />
+            <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.tali} strokeWidth={9} />
             <rect x={-26} y={-602} width={52} height={66} rx={6} fill="#FFFFFF" />
             <rect x={-16} y={-590} width={32} height={22} rx={3} fill={warna.baju} opacity={0.5} />
             {/* kepala */}
