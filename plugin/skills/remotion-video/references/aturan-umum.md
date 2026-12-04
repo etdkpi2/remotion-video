@@ -14,7 +14,7 @@ Baca seluruhnya sebelum membangun scene.
 - Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Logo dan subtitle tidak ikut kamera.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
 - Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
-- Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py`.
+- Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py` (yang dihitung hanya huruf dan angka; tanda baca dan simbol seperti ° tidak). Pengecualian `Angka` di scene pendek: angka tetap muncul tepat saat diucapkan; bila waktu tidak cukup untuk hitungan penuh, persingkat hitungannya (mis. `lamaHitung` 0,3 detik) atau biarkan angka tetap sampai akhir scene, jangan memunculkan angka jauh sebelum diucapkan.
 
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
@@ -65,9 +65,9 @@ Baca seluruhnya sebelum membangun scene.
 - Jangan mengubah file gambar pengguna (ukuran, warna, potongan). Salin apa adanya ke `public/gambar/`. Pengecualian: WebP berekstensi .png disimpan ulang sebagai PNG asli.
 
 ## 5. Logo
-- Logo wajib ada di setiap video. Bawaan: salin `assets/logo/Logo_Indomaret.png` ke `public/Logo_Indomaret.png`. Bila pengguna mengirim logo sendiri, salin logo itu dengan nama aslinya dan sesuaikan nama file di `src/flags.ts` (`LOGO_FILE`).
+- Logo wajib ada di setiap video. Bawaan: salin `assets/logo/Logo_IDM_Group.png` ke `public/Logo_IDM_Group.png`. Bila pengguna mengirim logo sendiri, salin logo itu dengan nama aslinya dan sesuaikan nama file di `src/flags.ts` (`LOGO_FILE`).
 - `ENABLE_LOGO = true`. Bila file berformat WebP walau berekstensi .png, simpan ulang sebagai PNG asli.
-- Tampil kanan atas, tinggi 78 px (lebar mengikuti rasio), margin 60 px, diatur oleh Overlay di templat. Jangan digambar ulang. Lapisan paling atas, tidak ikut gerak kamera atau transisi.
+- Tampil kanan atas, tinggi 104 px (lebar mengikuti rasio, sekitar 195 px), margin 50 px, dengan bayangan gelap tipis supaya tulisan GROUP yang putih tetap terbaca di latar terang. Diatur oleh Overlay di templat. Logo di seragam karakter (`logo_indomaret_karakter.png`) tidak berubah. Jangan digambar ulang. Lapisan paling atas, tidak ikut gerak kamera atau transisi.
 
 ## 6. Subtitle
 - Diatur oleh Overlay di templat: Poppins SemiBold 600, 34 px, putih, garis tepi hitam 3 px, tanpa kotak atau pita, satu baris, baseline y=1000, rata tengah.
@@ -112,6 +112,10 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Mulut karakter bergerak padahal suaranya bukan suaranya (pria vs wanita), atau dua karakter bicara bersamaan: `bicara` hanya pada rentang kalimat miliknya (cek dengan `scripts/cek_suara.py`).
   - Monitor atau benda melayang: monitor selalu lewat `MejaMonitor`.
   - Topi atau aksesori terpisah dari karakter: pakai prop `topi`/`kacamata` atau varian di `KarakterVektor.tsx`, jangan `Objek`.
+  - Nilai di layar atau kotak ("6 °C" di layar chiller, harga di papan) condong ke satu sisi: pakai `LayarNilai` (kotak dan teks digambar bersama, teks tepat di tengah), atau `Teks` dengan `rata="center"`, `lebarTetap`, dan `lebar`/`tinggi` sama dengan kotaknya. `cek_tata_letak.py` memeriksa ini (TENGAH).
+  - Wajah karakter datar sepanjang video: beri `ekspresi` per kalimat sesuai isi.
+  - Istilah asing di dalam kotak tampil dengan bintang (`*chiller*`): semua komponen teks kini mendukung miring; tetap tulis `*kata*`.
+  - Dialog salah dibagi (kalimat pria jatuh ke suara wanita): beri penanda `[pria]`/`[wanita]` di `narasi.txt` agar `buat_srt.py` membagi di pergantian suara.
   - Logo di baju karakter digambar tiruan: minta file logo pengguna, pasang lewat `logoBaju`/`logoTopi`.
   - Karakter baru dari gambar referensi dengan baju kedodoran atau proporsi berbeda: pakai badan bawaan yang pas, ubah warna dan detail saja.
   - Logo tertimpa atau hilang; subtitle menimpa teks penting.

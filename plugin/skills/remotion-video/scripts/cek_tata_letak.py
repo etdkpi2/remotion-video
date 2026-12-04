@@ -19,8 +19,12 @@ import re
 import sys
 
 ATRIBUT = re.compile(r'(\w+)=(?:"([^"]*)"|\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\})')
-TEKS_LIKE = ('Teks', 'BalonDialog', 'Balon', 'KotakSejajar', 'KartuMelayang', 'Rumus', 'JudulEditorial', 'Angka', 'Ceklis', 'Bandingkan', 'Grafik', 'Linimasa', 'LabelPenunjuk')
+TEKS_LIKE = ('Teks', 'LayarNilai', 'BalonDialog', 'Balon', 'KotakSejajar', 'KartuMelayang', 'Rumus', 'JudulEditorial', 'Angka', 'Ceklis', 'Bandingkan', 'Grafik', 'Linimasa', 'LabelPenunjuk')
 KARAKTER = ('KarakterVektor', 'Karakter')
+
+
+DIKENAL = set(TEKS_LIKE + KARAKTER + ('Objek', 'MejaMonitor', 'KartuFoto', 'LatarKantor', 'Kamera', 'AbsoluteFill', 'Sequence',
+               'BarisanIkon', 'BentukBerubah', 'JalurTitik', 'Img', 'Audio', 'Video', 'OffthreadVideo', 'Series', 'Fragment'))
 
 
 def angka(v):
@@ -91,6 +95,11 @@ def kotak(jenis, a, gambar):
         gx = -lebar * 0.22 if sisi == 'kanan' else -lebar * 0.78 if sisi == 'kiri' else -lebar / 2
         # badan balon saja (ekor boleh menyentuh puncak kepala tokohnya)
         return (x + gx, y - 46 - h, x + gx + lebar, y - 46)
+    if jenis == 'LayarNilai':
+        lb, tg = angka(a.get('lebar')), angka(a.get('tinggi'))
+        if None in (x, y, lb, tg):
+            return None
+        return (x, y, x + lb, y + tg)
     if jenis == 'BalonDialog':
         if x is None or y is None:
             return None
@@ -216,6 +225,21 @@ def main():
                 temuan.append((nama, label, 'MIRING', 'kotak berlatar dimiringkan; buat lurus (putar 0)'))
             if jenis == 'Objek' and re.search(r'monitor|komputer|laptop|layar', (a.get('file') or '') + label, re.I):
                 temuan.append((nama, label, 'MONITOR', 'monitor sebagai objek lepas bisa melayang; pakai MejaMonitor'))
+        # komponen buatan sendiri (tidak dikenal pemeriksa): tandai MANUAL supaya dicek di gambar diam
+        for m in re.finditer(r'<([A-Z]\w+)\b([^<>]*?\bx=\{[^<>]*?)/?>', src, re.S):
+            if m.group(1) not in DIKENAL:
+                nm = re.search(r'name="([^"]*)"', m.group(2))
+                temuan.append((nama, nm.group(1) if nm else m.group(1), 'MANUAL', f'komponen buatan sendiri <{m.group(1)}>: cek tumpukan dengan teks/karakter di gambar diam'))
+        # nilai pendek (angka + satuan) di kotak/layar harus tepat di tengah
+        for jenis, label, k, w, a in el:
+            if jenis != 'Teks':
+                continue
+            isi = teks_dari(a.get('teks'))
+            rata = (a.get('rata') or 'left').strip("'\"")
+            nilai = len(isi) <= 14 and re.search(r'\d', isi) and re.search(r'°|%|\bRp\b|\bkg\b|\bcm\b|\bm\b|\bpcs\b|^\s*[\d.,:\s-]+\s*$', isi)
+            berkotak = 'tinggi' in a or re.search(r'\blebarTetap\b(?!=\{false\})', a['_mentah'])
+            if rata != 'center' and (nilai or (berkotak and len(isi) <= 20)):
+                temuan.append((nama, label, 'TENGAH', 'nilai/teks di kotak atau layar tidak rata tengah; pakai LayarNilai, atau rata="center" + lebarTetap + tinggi seukuran kotaknya'))
         # tumpang tindih teks-teks dan teks menutupi karakter
         for i in range(len(el)):
             for j in range(i + 1, len(el)):

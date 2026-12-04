@@ -17,6 +17,7 @@ Menjalankan:
      - kotak atau karakter tidak dimiringkan (putar / rotate selain 0)
      - lebih dari satu KarakterVektor dalam scene: bicara harus berupa rentang per kalimat, bukan true
      - outro dalam keadaan mati
+     - src/data/gambar.json tidak berisi entri contoh yang filenya tidak ada
      - aksesori (topi, helm, kacamata, masker) tidak dipasang sebagai Objek terpisah; harus prop karakter
      - logo karakter (logoBaju, logoTopi) memakai file dari pengguna yang ada di public/, bukan tiruan gambar kode
      - topi tidak dipasang bersama rambut kerudung (tidak akan tampil)
@@ -115,6 +116,14 @@ def main():
     if re.search(r'ENABLE_OUTRO:\s*boolean\s*=\s*true', flags) and not os.path.exists(os.path.join(pub, 'outro.mp4')):
         tambah('outro', 'ENABLE_OUTRO true tetapi public/outro.mp4 tidak ada')
 
+    try:
+        gj = json.load(open(os.path.join(src, 'data/gambar.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        gj = {}
+    for nm in gj:
+        if not os.path.exists(os.path.join(pub, 'gambar', nm)) and not os.path.exists(os.path.join(pub, nm)):
+            tambah('gambar.json', f'entri "{nm}" tanpa file di public/gambar/ (sisa contoh templat?); hapus entrinya atau salin filenya')
+
     folder = os.path.join(src, 'scenes')
     for nama in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         if not nama.endswith('.tsx'):
@@ -148,8 +157,8 @@ def main():
                 if not os.path.exists(os.path.join(pub, f)):
                     tambah(nama, f'seragam {sr.group(1)} butuh public/{f} (salin dari assets/karakter/)')
         for m in re.finditer(r"""(?:file=|staticFile\()\s*["'`]([^"'`]+\.(?:png|jpe?g|webp|svg|mp3|wav|mp4))["'`]""", s, re.I):
-            if not os.path.exists(os.path.join(pub, m.group(1))):
-                tambah(nama, f'file public/{m.group(1)} tidak ada')
+            if not os.path.exists(os.path.join(pub, m.group(1))) and not os.path.exists(os.path.join(pub, 'gambar', m.group(1))):
+                tambah(nama, f'file {m.group(1)} tidak ada di public/ maupun public/gambar/')
 
     kvf = os.path.join(src, 'components/KarakterVektor.tsx')
     if os.path.exists(kvf):

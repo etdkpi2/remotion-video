@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/BalonDialog.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `components/Kamera.tsx`, `components/Rumus.tsx`, `components/KartuMelayang.tsx`, `components/JalurTitik.tsx`, `components/BentukBerubah.tsx`, `components/JudulEditorial.tsx`, `components/KotakSejajar.tsx`, `components/MejaMonitor.tsx`, `scripts/srt-presisi.mjs`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/BalonDialog.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `components/Kamera.tsx`, `components/Rumus.tsx`, `components/KartuMelayang.tsx`, `components/JalurTitik.tsx`, `components/BentukBerubah.tsx`, `components/JudulEditorial.tsx`, `components/KotakSejajar.tsx`, `components/MejaMonitor.tsx`, `components/LayarNilai.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -33,6 +33,7 @@ Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): s
 
 - `<Teks name teks x y lebar ukuran warna tebal font rata miring latar radius padding bayangan garisKiri garisBawah putar lebarTetap tinggi masuk keluar animasi melayang />`: SEMUA teks di layar. `x, y` = pojok kiri atas. `animasi`: `pudar`, `geser`, `pop`, `ketik`. Pita: `latar` (lurus, `putar` 0); kotak sama besar: `lebarTetap` + `tinggi`; kartu: `latar="#fff"` + `garisKiri` + `bayangan`; judul: `garisBawah`. Istilah asing ditulis `*kata*` agar miring.
 - `<Balon name teks x y jenis bentuk sisi lebar ukuran warna latar garis masuk keluar />`: balon ucapan (`jenis="ucapan"`) atau balon pikiran (`"pikiran"`) yang menempel ke tokoh. `x, y` = ujung ekor, letakkan tepat di atas kepala tokoh. `sisi`: `kanan`, `kiri`, `tengah` (letak badan balon). `bentuk`: `bulat` (bawaan), `pil`, `kotak`, `komik`, `awan`, `catatan`, `kaca`, mengikuti gaya (tabel "Balon per gaya" di `references/panduan-gerak.md`). Isi singkat (maks 8 kata).
+- `<LayarNilai name teks x y lebar tinggi ukuran latar warna garis tebalGaris radius font masuk keluar />`: layar atau kotak nilai (layar suhu, timbangan, papan harga). Kotak dan teks digambar bersama; teks selalu tepat di tengah. `x, y` = pojok kiri atas kotak.
 - `<BalonDialog name x y lebar tinggi ukuran bentuk latar warna garis masuk keluar kalimat={[{teks, at, ke: {x, y}}]} />`: SATU balon untuk percakapan. `x, y` = pojok kiri atas badan balon (tetap), `kalimat` = isi per kalimat; `at` = detik kalimat mulai diucapkan, `ke` = titik di atas kepala pembicara (ujung ekor). Isi berganti cepat dan ekor meluncur ke pembicara berikutnya. Samakan dengan `bicara={[[at, akhir]]}` pada KarakterVektor pembicara. Jangan memakai beberapa `Balon` untuk dialog.
 
 ## Lapisan informatif (angka, grafik, label, perbandingan, langkah)
@@ -59,7 +60,7 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
   - `hadap` dengan `target`: geser mendekat (maks 45 px), condong 2,5°, skala 1,03, dan berbalik arah otomatis (meredup 0,6 detik) bila objek di sisi lain.
   - `hadap` (prop) = arah saat tidak dalam mode hadap; default arah bawaan gambar.
   - `poses`: `[{at, file}]` untuk pose lain tokoh yang sama (potong langsung).
-- `<KarakterVektor x y tinggi rambut seragam warna pose mode hadap bicara topi warnaTopi kacamata logoBaju logoTopi masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Pakaian `biasa` tidak butuh file gambar. `topi`: `satpam`, `pet`, `helm`; `kacamata` = true untuk kacamata; keduanya menempel di kepala. `logoBaju`/`logoTopi` = nama file logo pengguna di `public/` (jangan menggambar tiruan logo).
+- `<KarakterVektor x y tinggi rambut seragam warna pose mode hadap bicara topi warnaTopi kacamata logoBaju logoTopi ekspresi masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Pakaian `biasa` tidak butuh file gambar. `topi`: `satpam`, `pet`, `helm`; `kacamata` = true untuk kacamata; keduanya menempel di kepala. `logoBaju`/`logoTopi` = nama file logo pengguna di `public/` (jangan menggambar tiruan logo). `ekspresi={[{at, ekspresi}]}`: `senang` (bawaan), `netral`, `khawatir`, `kaget`, `serius`, `bingung`, berganti halus.
   - `seragam`: `biasa` (bawaan), `toko` (seragam toko Indomaret), `blazer` (kantor formal), `sweater` (kantor kasual). Toko butuh `public/logo_indomaret_karakter.png` dan `public/pin_cinta_karakter.png`; blazer dan sweater butuh `public/pin_cinta_karakter.png` (salin dari `assets/karakter/`). Posisi pita, logo, dan pin terkunci di layar saat berbalik.
   - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri. Mulut bergerak hanya dengan `bicara` (bawaan false): `bicara` = sepanjang scene, `bicara={[[dari, sampai]]}` = per kalimat (detik scene). Satu pembicara per waktu.
@@ -89,7 +90,7 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
 ## Struktur zip hasil
 ```
 package.json, tsconfig.json, README_PASANG.md, RINGKASAN_GAYA.md, .gitignore, subtitle.srt, scripts/srt-presisi.mjs
-public/  vo.mp3, Logo_Indomaret.png (atau logo pengguna), gambar/ (gambar pengguna yang dipakai), (sfx/ yang dipakai)
+public/  vo.mp3, Logo_IDM_Group.png (atau logo pengguna), gambar/ (gambar pengguna yang dipakai), (sfx/ yang dipakai)
 src/     (semua file di templat ini, scene sudah diganti)
 ```
 

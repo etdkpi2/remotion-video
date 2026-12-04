@@ -8,6 +8,7 @@ import {pop, rampOut} from '../anim';
 import {C, FONT_SUB} from '../theme';
 import {KotakEdit, angka, tulisan, warnaBidang} from './KotakEdit';
 import {Ikon, JenisIkon, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type BarisanIkonProps = {
   jumlah: number;
@@ -68,7 +69,7 @@ const BarisanGambar: React.FC<BarisanIkonProps> = (p) => {
       </svg>
       {keterangan && (
         <div style={{position: 'absolute', left: 0, bottom: 0, fontFamily: FONT_SUB, fontWeight: 600, fontSize: 30, color: warnaTeks, border: `2px solid ${warnaTeks}`, borderRadius: 8, padding: '4px 14px', opacity: rampOut(t, masuk + 0.4, masuk + 0.9)}}>
-          {keterangan}
+          {denganMiring(keterangan)}
         </div>
       )}
     </div>

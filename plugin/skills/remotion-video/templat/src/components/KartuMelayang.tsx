@@ -10,6 +10,7 @@ import {pop} from '../anim';
 import {C, FONT_SUB} from '../theme';
 import {KotakEdit, angka} from './KotakEdit';
 import {tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type KartuKecil = {teks: string; sub?: string; x: number; y: number; at: number};
 
@@ -58,8 +59,8 @@ const Gambar: React.FC<KartuMelayangProps> = ({kartu, ukuran = 24, warna = C.acc
           >
             <div style={{width: ukuran * 0.5, height: ukuran * 0.5, borderRadius: 4, background: warna, flex: 'none'}} />
             <div>
-              <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, color: warnaTeks, lineHeight: 1.1}}>{k.teks}</div>
-              {k.sub && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran * 0.72, color: warnaTeks, opacity: 0.55, marginTop: 4}}>{k.sub}</div>}
+              <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, color: warnaTeks, lineHeight: 1.1}}>{denganMiring(k.teks)}</div>
+              {k.sub && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran * 0.72, color: warnaTeks, opacity: 0.55, marginTop: 4}}>{denganMiring(k.sub)}</div>}
             </div>
           </div>
         );

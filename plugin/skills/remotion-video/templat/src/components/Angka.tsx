@@ -7,6 +7,7 @@ import {rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {angka, tulisan, warnaBidang} from './KotakEdit';
 import {formatAngka, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type AngkaProps = {
   nilai: number;
@@ -64,7 +65,7 @@ const AngkaInner = forwardRef<HTMLDivElement, AngkaProps>(
         </div>
         {keterangan && (
           <div style={{marginTop: Math.round(ukuran * 0.12), fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.max(30, Math.round(ukuran * 0.28)), color: warnaKeterangan, maxWidth: Math.max(420, ukuran * 4)}}>
-            {keterangan}
+            {denganMiring(keterangan)}
           </div>
         )}
       </div>

@@ -9,6 +9,7 @@ import {pop, rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka} from './KotakEdit';
 import {tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type TitikLinimasa = {label: string; sub?: string; at: number};
 
@@ -59,11 +60,11 @@ const LinimasaGambar: React.FC<LinimasaProps> = ({titik, x, y, lebar = 1600, uku
         return (
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: px(i) - 160, width: 320, top: 160 - 50 - ukuran * 1.2, textAlign: 'center', fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * (ini ? 1.15 : 1), color: ini ? warna : warnaTeks, opacity: k, transform: `translateY(${(1 - k) * 14}px)`}}>
-              {tt.label}
+              {denganMiring(tt.label)}
             </div>
             {tt.sub && (
               <div style={{position: 'absolute', left: px(i) - 160, width: 320, top: 160 + 46, textAlign: 'center', fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran * 0.85, lineHeight: 1.2, color: warnaTeks, opacity: k * (ini ? 1 : 0.75)}}>
-                {tt.sub}
+                {denganMiring(tt.sub)}
               </div>
             )}
           </React.Fragment>

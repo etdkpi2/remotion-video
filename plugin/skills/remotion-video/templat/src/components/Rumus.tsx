@@ -9,6 +9,7 @@ import {pop, rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka, tulisan} from './KotakEdit';
 import {formatAngka, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type SukuRumus = {nilai: string; ket?: string; at: number};
 
@@ -75,7 +76,7 @@ const RumusGambar: React.FC<RumusProps> = ({suku, operator, hasil, awalan = '', 
         }}
       >
         <div style={{fontFamily: FONT_JUDUL, fontWeight: 800, fontSize: ukuran, color: warnaTeks, lineHeight: 1}}>{s.nilai}</div>
-        {s.ket && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.4), color: warnaTeks, opacity: 0.6, marginTop: 6}}>{s.ket}</div>}
+        {s.ket && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.4), color: warnaTeks, opacity: 0.6, marginTop: 6}}>{denganMiring(s.ket)}</div>}
       </div>,
     );
     kiri += w;
@@ -100,7 +101,7 @@ const RumusGambar: React.FC<RumusProps> = ({suku, operator, hasil, awalan = '', 
           <span style={{visibility: 'hidden'}}>{akhir}</span>
           <span style={{position: 'absolute', left: 0, right: 0, top: ukuran * 0.3, textAlign: 'center'}}>{teks}</span>
         </div>
-        {ketHasil && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.45), color: warnaTeks, opacity: 0.7, marginTop: 10}}>{ketHasil}</div>}
+        {ketHasil && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.45), color: warnaTeks, opacity: 0.7, marginTop: 10}}>{denganMiring(ketHasil)}</div>}
       </div>,
     );
   }

@@ -16,6 +16,37 @@ export type RambutVektor = 'pendek' | 'panjang' | 'kerudung' | 'cepol';
 /** 'biasa' = kemeja polos + tali kartu; 'toko' = seragam toko (lengan pendek, pita kuning-merah diagonal, badge nama, kartu jepit). */
 export type SeragamVektor = 'biasa' | 'toko' | 'blazer' | 'sweater' | 'satpam';
 /** Topi yang MENEMPEL di kepala (ikut angguk, balik, dan gerak badan). Jangan menggambar topi sebagai objek terpisah. */
+/** Ekspresi wajah (alis, mata, mulut). Dipilih per kalimat sesuai isi naskah; berganti halus 0,35 detik. */
+export type EkspresiVektor = 'senang' | 'netral' | 'khawatir' | 'kaget' | 'serius' | 'bingung';
+type Wajah = {
+  /** alis kiri/kanan layar: geser y ujung luar, ujung dalam (negatif = naik), dan lengkung */
+  ak: [number, number, number];
+  an: [number, number, number];
+  mata: number; // skala tinggi mata
+  lebar: number; // lebar mulut tertutup
+  senyum: number; // + senyum, - cemberut
+  miring: number; // mulut miring (bingung)
+  o: number; // 0-1 mulut bulat (kaget)
+};
+const WAJAH: Record<EkspresiVektor, Wajah> = {
+  senang: {ak: [0, 0, 11], an: [0, 0, 11], mata: 1, lebar: 26, senyum: 22, miring: 0, o: 0},
+  netral: {ak: [0, 2, 6], an: [0, 2, 6], mata: 1, lebar: 20, senyum: 6, miring: 0, o: 0},
+  khawatir: {ak: [8, -12, 3], an: [8, -12, 3], mata: 1.05, lebar: 20, senyum: -12, miring: 0, o: 0},
+  kaget: {ak: [-3, -4, 15], an: [-3, -4, 15], mata: 1.3, lebar: 14, senyum: 0, miring: 0, o: 1},
+  serius: {ak: [-3, 7, 0], an: [-3, 7, 0], mata: 0.8, lebar: 22, senyum: -3, miring: 0, o: 0},
+  bingung: {ak: [-4, -2, 13], an: [4, 6, 2], mata: 1, lebar: 20, senyum: 2, miring: 7, o: 0},
+};
+const campur = (a: number, b: number, k: number) => a + (b - a) * k;
+const campurWajah = (a: Wajah, b: Wajah, k: number): Wajah => ({
+  ak: [campur(a.ak[0], b.ak[0], k), campur(a.ak[1], b.ak[1], k), campur(a.ak[2], b.ak[2], k)],
+  an: [campur(a.an[0], b.an[0], k), campur(a.an[1], b.an[1], k), campur(a.an[2], b.an[2], k)],
+  mata: campur(a.mata, b.mata, k),
+  lebar: campur(a.lebar, b.lebar, k),
+  senyum: campur(a.senyum, b.senyum, k),
+  miring: campur(a.miring, b.miring, k),
+  o: campur(a.o, b.o, k),
+});
+
 export type TopiVektor = 'tidak' | 'satpam' | 'pet' | 'helm';
 
 export type WarnaVektor = {
@@ -131,6 +162,11 @@ export type KarakterVektorProps = {
   topi?: TopiVektor;
   /** Warna topi atau helm (bawaan: biru tua untuk satpam, warna baju untuk pet, kuning untuk helm). */
   warnaTopi?: string;
+  /**
+   * Ekspresi wajah per kalimat: [{at, ekspresi}] (detik scene). Bawaan 'senang'. Pilih sesuai isi kalimat:
+   * kabar baik = senang, masalah = khawatir, kejutan = kaget, instruksi/aturan = serius, pertanyaan/ragu = bingung.
+   */
+  ekspresi?: {at: number; ekspresi: EkspresiVektor}[];
   /** Kacamata yang menempel di wajah (ikut angguk dan berbalik). */
   kacamata?: boolean;
   /**
@@ -288,6 +324,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   topi = 'tidak',
   warnaTopi,
   kacamata = false,
+  ekspresi = [],
   logoBaju,
   logoTopi,
   masuk = 0,
@@ -372,6 +409,9 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   // --- mulut bicara: buka-tutup ±3 kali per detik, mengikuti subtitle ---
   const dalamGiliran = bicara === true || (Array.isArray(bicara) && bicara.some(([a, b]) => t >= a && t <= b));
   const kBicara = dalamGiliran ? sedangBicara(abs) : 0;
+  // --- ekspresi wajah (peralihan halus) ---
+  let wajah = WAJAH.senang;
+  for (const e of [...ekspresi].sort((a, b) => a.at - b.at)) wajah = campurWajah(wajah, WAJAH[e.ekspresi], ramp(t, e.at, e.at + 0.35));
   const buka = kBicara * (0.35 + 0.65 * Math.abs(Math.sin(abs * Math.PI * 3.1)) * (0.7 + 0.3 * Math.sin(abs * 5.3)));
   // anggukan kepala pelan saat bicara
   const angguk = kBicara * Math.sin((2 * Math.PI * t) / 2.4) * 1.5;
@@ -581,11 +621,11 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
                 </>
               )}
               {/* alis */}
-              <path d="M -62 -950 Q -42 -962 -22 -952" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
-              <path d="M 22 -952 Q 42 -962 62 -950" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
+              <path d={`M -62 ${-950 + wajah.ak[0]} Q -42 ${-951 + (wajah.ak[0] + wajah.ak[1]) / 2 - wajah.ak[2]} -22 ${-952 + wajah.ak[1]}`} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
+              <path d={`M 22 ${-952 + wajah.an[1]} Q 42 ${-951 + (wajah.an[0] + wajah.an[1]) / 2 - wajah.an[2]} 62 ${-950 + wajah.an[0]}`} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
               {/* mata (kedip = tinggi elips mengecil) */}
-              <ellipse cx={-42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
-              <ellipse cx={42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
+              <ellipse cx={-42} cy={-912} rx={11 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 15 * wajah.mata * (1 - kedip))} fill="#2A2224" />
+              <ellipse cx={42} cy={-912} rx={11 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 15 * wajah.mata * (1 - kedip))} fill="#2A2224" />
               {kacamata && (
                 <g fill="rgba(255,255,255,0.18)" stroke="#1E1E24" strokeWidth={7} strokeLinejoin="round">
                   {/* kacamata menempel di wajah: dua lensa, jembatan, dan gagang ke telinga */}
@@ -596,11 +636,19 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
                   <path d="M 78 -920 L 108 -926" fill="none" />
                 </g>
               )}
-              {/* mulut: senyum saat diam, terbuka saat bicara */}
+              {/* mulut: mengikuti ekspresi saat diam, terbuka saat bicara */}
               {buka > 0.05 ? (
-                <ellipse cx={0} cy={-848} rx={24 - 4 * buka} ry={4 + 16 * buka} fill="#7A2E2E" />
+                <ellipse cx={0} cy={-848} rx={24 - 4 * buka - 6 * wajah.o} ry={4 + 16 * buka + 4 * wajah.o} fill="#7A2E2E" />
+              ) : wajah.o > 0.5 ? (
+                <ellipse cx={0} cy={-846} rx={8 + 6 * wajah.o} ry={10 + 6 * wajah.o} fill="#7A2E2E" />
               ) : (
-                <path d="M -26 -856 Q 0 -834 26 -856" fill="none" stroke="#7A2E2E" strokeWidth={8} strokeLinecap="round" />
+                <path
+                  d={`M ${-wajah.lebar} ${-852 + wajah.miring - wajah.senyum / 4} Q 0 ${-852 + wajah.senyum * 0.75} ${wajah.lebar} ${-852 - wajah.miring - wajah.senyum / 4}`}
+                  fill="none"
+                  stroke="#7A2E2E"
+                  strokeWidth={8}
+                  strokeLinecap="round"
+                />
               )}
             </g>
             {/* lengan kanan (sisi hadap, di depan badan) */}

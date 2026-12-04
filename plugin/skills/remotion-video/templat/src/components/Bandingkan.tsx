@@ -8,6 +8,7 @@ import {rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka} from './KotakEdit';
 import {Centang, Silang, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type KolomBanding = {judul: string; poin: string[]};
 
@@ -56,13 +57,13 @@ const Kolom: React.FC<{k: KolomBanding; kiriKolom: boolean; jenis: string; left:
           </g>
         )}
       </svg>
-      <div style={{position: 'absolute', left: 124, top: 44, right: 30, fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * 1.25, lineHeight: 1.1, color: warna}}>{k.judul}</div>
+      <div style={{position: 'absolute', left: 124, top: 44, right: 30, fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * 1.25, lineHeight: 1.1, color: warna}}>{denganMiring(k.judul)}</div>
       {k.poin.slice(0, 3).map((p, i) => {
         const kp = rampOut(t, mulai + 0.5 + i * 0.25, mulai + 1.0 + i * 0.25);
         return (
           <div key={i} style={{position: 'absolute', left: 40, right: 34, top: 150 + i * (ukuran * 2.3), display: 'flex', gap: 16, opacity: kp, transform: `translateX(${(1 - kp) * -16}px)`}}>
             <div style={{width: 14, height: 14, borderRadius: 7, background: warna, marginTop: ukuran * 0.42, flex: 'none'}} />
-            <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, lineHeight: 1.2, color: warnaTeks}}>{p}</div>
+            <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, lineHeight: 1.2, color: warnaTeks}}>{denganMiring(p)}</div>
           </div>
         );
       })}

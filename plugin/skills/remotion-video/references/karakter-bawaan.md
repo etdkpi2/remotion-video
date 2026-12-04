@@ -14,7 +14,8 @@ Suara: tanyakan di langkah 0 apakah VO pria, wanita, atau dialog, dan periksa de
 ## Aturan
 - Tanpa gambar karakter dari pengguna: JANGAN bertanya "pakai karakter vektor atau tidak". Langsung pakai karakter bawaan.
 - Karakter kantor (1 dan 2) wajib ada di video. Tidak harus di setiap scene: taruh di scene yang memang butuh tokoh (pembuka, contoh kasus, penjelasan, penutup). Scene murni data atau diagram boleh tanpa tokoh.
-- Karakter kantor selalu berdiri di latar perkantoran (`LatarKantor`), varian berganti sesuai isi narasi.
+- Karakter kantor berdiri di latar perkantoran (`LatarKantor`) saat adegannya di kantor, varian berganti sesuai isi narasi. Bila cerita terjadi di toko (mis. penyelia atau atasan berkunjung, dialog dengan pegawai toko), karakter kantor BOLEH tampil di latar toko dengan pakaian kantornya; perannya disebut di langkah 1 (mis. "Bu Rina, penyelia dari kantor"). Wajib-ada artinya tokoh kantor muncul minimal di satu scene, bukan memaksa semua adegan pindah ke kantor.
+- Ekspresi wajah (`ekspresi={[{at, ekspresi}]}`): `senang` (bawaan), `netral`, `khawatir`, `kaget`, `serius`, `bingung`. Pilih per kalimat sesuai isi: kabar baik = senang, masalah atau angka di luar batas = khawatir, kejutan = kaget, instruksi atau aturan = serius, pertanyaan atau ragu = bingung. Ganti ekspresi di awal kalimatnya (`at` = detik kalimat), jangan lebih sering dari sekali per kalimat.
 - Pria toko (3) hanya muncul bila isi script berkaitan dengan toko: gerai, kasir, rak, pelanggan atau konsumen di toko, stok barang, pelayanan toko. Bila tidak ada kaitannya, JANGAN dimunculkan. Jangan memaksakan.
   - Saat muncul, latarnya mengikuti adegan. Toko belum punya latar bawaan, jadi gambar suasana toko sederhana dengan kode (rak, kasir), atau pakai latar kantor bila adegannya di kantor.
   - Bila ragu apakah script terkait toko, sebutkan di langkah 1 sebagai hal ambigu dan tanya pengguna.

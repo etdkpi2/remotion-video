@@ -19,7 +19,7 @@ Tulis panduan di pesan YANG SAMA dengan zip. Pengguna pemula di GitHub Codespace
 Tanpa gambar pengguna, ganti `ls public public/gambar` dengan `ls public`.
 Jelaskan singkat di bawah blok kode:
 - `rm -rf src public` menghapus video lama di Codespace. Bila video lama belum di-push dan masih dibutuhkan, simpan dulu.
-- Hasil `ls public` harus memuat `vo.mp3` dan file logo (bawaan `Logo_Indomaret.png`). Voice over, logo, gambar, dan SFX sudah ada di dalam zip; tidak ada yang perlu disalin.
+- Hasil `ls public` harus memuat `vo.mp3` dan file logo (bawaan `Logo_IDM_Group.png`). Voice over, logo, gambar, dan SFX sudah ada di dalam zip; tidak ada yang perlu disalin.
 - Video tanpa subtitle: `npm run srt` langsung menulis "Video tanpa subtitle: penyelarasan Whisper dilewati" dan Studio terbuka; tidak ada unduhan.
 - `npm run srt` WAJIB: menyelaraskan waktu subtitle dan scene dengan suara VO memakai Whisper. Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit); berikutnya hanya transkripsi. Di akhir muncul "Semua subtitle cocok dengan suara VO" atau daftar PERLU DICEK (subtitle vs yang terdengar): minta pengguna mengirim daftar itu (juga tersimpan di `laporan-subtitle.txt`). Bila langkah ini gagal, Studio tidak terbuka: minta pesan errornya.
 - Setelah Studio jalan, buka tautan port 3000 di panel Ports, lalu pilih "Main" di panel kiri Studio.

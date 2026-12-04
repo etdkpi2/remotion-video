@@ -9,7 +9,7 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 
 ## Menjalankan uji
 1. Buka percakapan baru di Claude dengan plugin versi terbaru.
-2. Kirim: isi `naskah-uji.txt` + `uji.mp3`, lalu tulis "uji plugin".
+2. Kirim: isi `naskah-uji.txt` + `uji.mp3`, lalu tulis "uji plugin". Claude tidak berhenti untuk persetujuan tabel dan gaya, kecuali ada masalah yang butuh keputusan Anda.
 3. Jawab pertanyaan awal: karakter bawaan, dengan subtitle, tanpa SFX.
 4. Pilih gaya yang berbeda dari uji sebelumnya (catat hurufnya), supaya bentuk balon per gaya ikut teruji.
 5. Pasang di Codespace dengan baris yang diberikan, buka Studio, lalu centang daftar di bawah.
@@ -48,6 +48,14 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 - [ ] Bentuk balon sesuai gaya yang dipilih (lihat tabel "Balon per gaya" di `references/panduan-gerak.md`).
 - [ ] Topi satpam (bila ada) menempel di kepala.
 - [ ] (1.6.5) Bila memakai karakter dari gambar referensi: baju pas, aksesori menempel dan ikut bergerak, Claude meminta file logo dan logo tidak terbalik.
+
+### Versi 1.6.6
+- [ ] Logo kanan atas = logo IDM Group, tulisan GROUP terbaca di latar terang maupun gelap.
+- [ ] Kalimat dialog terbagi benar: "Siap, Bu!" jatuh di suara pria (Mas Dodi), bukan wanita.
+- [ ] Nilai di layar (mis. "6 °C" di layar chiller) tepat di tengah kotaknya.
+- [ ] Istilah asing di kotak rekap (`KotakSejajar`) miring, tanpa tanda bintang.
+- [ ] Wajah karakter berekspresi sesuai kalimat (mis. Bu Rina khawatir saat suhu 6 °C, Mas Dodi serius saat "Siap, Bu!").
+- [ ] Bu Rina (kantor) tampil di toko sebagai penyelia tanpa dipaksa ke latar kantor.
 
 ### Pemeriksa otomatis (dijalankan Claude sebelum mengirim zip)
 - [ ] Claude menyebut hasil `scripts/cek_semua.py`: bersih (0 temuan).

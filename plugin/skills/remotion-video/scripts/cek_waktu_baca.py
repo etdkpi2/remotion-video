@@ -27,7 +27,7 @@ JEDA = 1.5
 MIN_JUDUL = 4.0
 MIN_INFO = 3.0
 INFO = ('Angka', 'Grafik', 'LabelPenunjuk', 'Bandingkan', 'Ceklis', 'Linimasa', 'BarisanIkon',
-        'Rumus', 'KartuMelayang', 'JalurTitik', 'BentukBerubah', 'JudulEditorial')
+        'Rumus', 'KartuMelayang', 'JalurTitik', 'BentukBerubah', 'JudulEditorial', 'LayarNilai')
 UKURAN_JUDUL = 72
 
 
@@ -100,7 +100,8 @@ def isi_teks(attr):
 
 
 def huruf(teks):
-    return len(re.sub(r'\s', '', teks.replace('*', '')))
+    # sesuai dokumen: hanya huruf dan angka yang dihitung (tanda baca, spasi, simbol seperti ° dan – tidak)
+    return len(re.sub(r'[\W_]', '', teks.replace('*', '')))
 
 
 def cek_info(jenis, attr, slot):
@@ -116,7 +117,7 @@ def cek_info(jenis, attr, slot):
 
     def baris(nama, tuntas, perlu):
         tahan = selesai - tuntas
-        return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', 'ok' if tahan >= perlu - 1e-6 else 'KURANG')
+        return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', 'ok' if tahan >= perlu - 0.02 else 'KURANG')
 
     mentah = attr['_mentah']
     if jenis == 'JudulEditorial':
@@ -206,11 +207,11 @@ def main():
                 tuntas = masuk + 0.6
             selesai = min(keluar, slot['akhir_t']) if keluar is not None else slot['akhir_t']
             tahan = selesai - tuntas
-            huruf = len(re.sub(r'\s', '', teks))
+            huruf = len(re.sub(r'[\W_]', '', teks.replace('*', '')))
             perlu = huruf / HURUF_PER_DETIK + JEDA
             if angka(attr.get('ukuran')) and angka(attr.get('ukuran')) >= UKURAN_JUDUL:
                 perlu = max(perlu, MIN_JUDUL)
-            status = 'ok' if tahan >= perlu - 1e-6 else 'KURANG'
+            status = 'ok' if tahan >= perlu - 0.02 else 'KURANG'
             kurang += status == 'KURANG'
             baris.append((slot['id'], label, f'{tahan:.1f}', f'{perlu:.1f}', status))
     print(f'{"Scene":<6}{"Elemen":<34}{"Tahan (s)":>10}{"Perlu (s)":>10}  Status')

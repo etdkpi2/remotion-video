@@ -8,6 +8,7 @@ import {pop, rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka, tulisan} from './KotakEdit';
 import {Centang, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type ButirCeklis = {teks: string; at: number};
 
@@ -39,7 +40,7 @@ const CeklisGambar: React.FC<CeklisProps> = ({butir, judul, gaya = 'centang', x,
   return (
     <div style={{position: 'absolute', left: x, top: y, width: lebar, height: tinggiCeklis(butir.length, ukuran, judul), opacity: vis, transform: `translateY(${(1 - vis) * 24}px)`}}>
       {latar && <div style={{position: 'absolute', inset: 0, background: latar, borderRadius: 24, boxShadow: '0 12px 30px rgba(0,0,0,0.18)'}} />}
-      {judul && <div style={{position: 'absolute', left: 36, top: 26, fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * 1.15, color: warnaTeks}}>{judul}</div>}
+      {judul && <div style={{position: 'absolute', left: 36, top: 26, fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * 1.15, color: warnaTeks}}>{denganMiring(judul)}</div>}
       {butir.slice(0, 5).map((b, i) => {
         const aktif = rampOut(t, b.at, b.at + 0.4);
         const kc = Math.min(1, pop(t, b.at, 13));
@@ -62,7 +63,7 @@ const CeklisGambar: React.FC<CeklisProps> = ({butir, judul, gaya = 'centang', x,
               )}
             </svg>
             <div style={{position: 'absolute', left: 36 + r * 2 + 24, right: 30, top: 0, height: baris, display: 'flex', alignItems: 'center', fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, lineHeight: 1.15, color: warnaTeks, opacity: 0.4 + 0.6 * aktif, transform: `translateX(${aktif * 6}px)`}}>
-              {b.teks}
+              {denganMiring(b.teks)}
             </div>
           </div>
         );

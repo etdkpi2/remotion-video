@@ -10,6 +10,7 @@ import {pop, ramp} from '../anim';
 import {C, FONT_SUB} from '../theme';
 import {KotakEdit, angka} from './KotakEdit';
 import {tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type Perhentian = {x: number; y: number; label?: string; at: number};
 
@@ -66,7 +67,7 @@ const Gambar: React.FC<JalurTitikProps> = ({titik, warna = C.accent, warnaGaris 
             <circle cx={p.x} cy={p.y} r={10 + 4 * Math.min(1, k)} fill={C.white} stroke={warnaGaris} strokeWidth={4} />
             {p.label && (
               <text x={p.x} y={labelBawah ? p.y + 30 + ukuran : p.y - 34} textAnchor="middle" fontFamily={FONT_SUB} fontWeight={600} fontSize={ukuran} fill={warnaTeks} opacity={Math.min(1, Math.max(0, k))}>
-                {p.label}
+                {denganMiring(p.label)}
               </text>
             )}
           </g>

@@ -17,6 +17,9 @@ terakhir yang ada di VO. Hapus (atau beri `//`) kalimat yang tidak diucapkan, la
 `--paksa` melewati pemeriksaan ini (hanya bila pengguna memastikan script dan VO sama).
 
 narasi.txt: narasi yang DIUCAPKAN, satu kalimat per baris, urut. Baris `#scene N` menandai awal scene.
+DIALOG: awali kalimat dengan penanda suara `[pria]` atau `[wanita]` (penanda tidak masuk subtitle). Bila dua kalimat
+berurutan beda suara, batas kalimatnya dicari di titik pergantian nada pria/wanita (bukan hanya di jeda hening), dan jeda
+pendek dideteksi lebih peka (-30 dB, 0,12 s). Kalimat yang suaranya tidak cocok dengan penandanya diberi tanda CEK.
 Istilah asing ditandai `*kata*` (dicetak miring di SRT; dikumpulkan ke istilahAsing).
 Baris kosong dan baris yang diawali `//` diabaikan.
 
@@ -78,7 +81,12 @@ def baca_narasi(path):
         for t in re.findall(r'\*([^*]+)\*', s):
             if t.lower() not in istilah:
                 istilah.append(t.lower())
-        kalimat.append({'scene': scene, 'mark': s, 'text': s.replace('*', '')})
+        suara = None
+        m = re.match(r'\[(pria|wanita|p|w|l|laki-laki|perempuan)\]\s*', s, re.I)
+        if m:
+            suara = 'P' if m.group(1).lower() in ('pria', 'p', 'l', 'laki-laki') else 'W'
+            s = s[m.end():]
+        kalimat.append({'scene': scene, 'mark': s, 'text': s.replace('*', ''), 'suara': suara})
     return kalimat, istilah
 
 
@@ -87,7 +95,58 @@ def bobot(teks):
     return max(1, len(re.sub(r'[^0-9A-Za-zÀ-ÿ]', '', teks)) + 3 * teks.count(','))
 
 
-def pilih_batas(n_kalimat, bobot_kal, hening, t0, t1):
+def jejak_nada(mp3):
+    """(waktu, Hz) bingkai bersuara, memakai cek_suara.py. None bila numpy tidak ada."""
+    try:
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import cek_suara
+        return cek_suara.nada_bingkai(cek_suara.baca(mp3))
+    except Exception as e:  # noqa: BLE001
+        print(f'Jejak nada tidak bisa dibuat ({e}); batas dialog hanya dari jeda.')
+        return None
+
+
+def kelas_nada(nada, a, b):
+    """'P', 'W', atau None untuk rentang waktu a..b."""
+    if nada is None:
+        return None
+    w, f = nada
+    m = (w >= a) & (w <= b)
+    if m.sum() < 4:
+        return None
+    import numpy as np
+    hz = float(np.median(f[m]))
+    return 'P' if hz < 160 else 'W' if hz > 165 else None
+
+
+def titik_ganti(nada, t0, t1):
+    """Titik pergantian suara pria/wanita (tanpa harus ada jeda): [(t, dari, ke)]."""
+    if nada is None or len(nada[0]) < 10:
+        return []
+    import numpy as np
+    w, f = nada
+    m = (w >= t0) & (w <= t1)
+    w, f = w[m], f[m]
+    kls = (f > 162).astype(float)  # 1 = wanita
+    r = 7  # haluskan ±7 bingkai bersuara (sekitar 0,3 detik)
+    halus = np.array([np.median(kls[max(0, i - r):i + r + 1]) for i in range(len(kls))])
+    hasil = []
+    for i in range(1, len(halus)):
+        if halus[i] != halus[i - 1] and halus[i] in (0, 1) and halus[i - 1] in (0, 1):
+            dekat = np.where(np.abs(w - w[i]) < 0.45)[0]
+            if len(dekat) > 1:
+                g = int(np.argmax(np.diff(w[dekat])))
+                t = float((w[dekat][g] + w[dekat][g + 1]) / 2)
+            else:
+                t = float(w[i])
+            a, b = ('W', 'P') if halus[i - 1] == 1 else ('P', 'W')
+            if not hasil or t - hasil[-1][0] > 0.8:
+                hasil.append((t, a, b))
+    return hasil
+
+
+def pilih_batas(n_kalimat, bobot_kal, hening, t0, t1, suara=None, nada=None, ganti=()):
     """Pilih n-1 jeda (urut) sebagai batas kalimat. Kembalikan daftar (awal, akhir) waktu bicara per kalimat."""
     # waktu bicara kumulatif
     total_bicara = (t1 - t0) - sum(max(0, min(e, t1) - max(s, t0)) for s, e in hening)
@@ -104,6 +163,12 @@ def pilih_batas(n_kalimat, bobot_kal, hening, t0, t1):
         target.append(acc / W)
     # kandidat: jeda nyata di antara bicara (+ titik buatan bila jeda kurang)
     kand = [(s, e, (e - s)) for s, e in hening if s > t0 + 0.05 and e < t1 - 0.05]
+    # dialog: titik pergantian suara juga kandidat batas
+    for tg, _, _ in ganti:
+        if not any(s - 0.15 <= tg <= e + 0.15 for s, e, _ in kand):
+            kand.append((tg, tg, 0.0))
+    kand.sort()
+    arah = [(kelas_nada(nada, s - 0.8, s), kelas_nada(nada, e, e + 0.8)) for s, e, _ in kand] if nada is not None else [(None, None)] * len(kand)
     q = [bicara_sampai(s) / max(total_bicara, 1e-6) for s, _, _ in kand]
     K, N = len(kand), n_kalimat - 1
     if N == 0:
@@ -112,7 +177,16 @@ def pilih_batas(n_kalimat, bobot_kal, hening, t0, t1):
     # biaya: selisih proporsi (dalam detik bicara) kuadrat, dikurangi bonus jeda panjang
     def biaya(i, k):
         dev = (q[k] - target[i]) * total_bicara
-        return dev * dev - 0.8 * min(kand[k][2], 1.2)
+        c = dev * dev - 0.8 * min(kand[k][2], 1.2)
+        if suara and nada is not None:
+            mau = (suara[i], suara[i + 1])
+            ada = arah[k]
+            if mau[0] and mau[1] and mau[0] != mau[1]:
+                # batas antar pembicara: harus di pergantian nada yang arahnya sama
+                c += -8.0 if ada == mau else 40.0
+            elif ada[0] and ada[1] and ada[0] != ada[1]:
+                c += 25.0  # pergantian nada di tengah kalimat satu pembicara: hindari
+        return c
     if K >= N:
         dp = [[INF] * K for _ in range(N)]
         bk = [[-1] * K for _ in range(N)]
@@ -257,7 +331,18 @@ def main():
             print(f'VO LEBIH PANJANG DARI SCRIPT: VO kira-kira memuat {round(100 * LAJU_WAJAR * bicara / sum(bobot_kal))}% isi script; ada ucapan yang tidak tertulis di script.')
         print('Berhenti tanpa menulis keluaran. Tanyakan ke pengguna, sesuaikan narasi.txt dengan VO, lalu jalankan ulang (atau --paksa bila pengguna memastikan sama).')
         sys.exit(2)
-    waktu, dev = pilih_batas(len(kalimat), bobot_kal, hening, t0, t1)
+    suara = [k['suara'] for k in kalimat]
+    dialog = any(a and b and a != b for a, b in zip(suara, suara[1:]))
+    nada, ganti = None, []
+    if dialog:
+        peka = deteksi_hening(mp3, max(noise, -30), min(jeda, 0.12))
+        gabung = sorted(hening + [h for h in peka if not any(min(h[1], g[1]) > max(h[0], g[0]) for g in hening)])
+        hening = gabung
+        nada = jejak_nada(mp3)
+        ganti = titik_ganti(nada, t0, t1)
+        print(f'Dialog: {sum(1 for a, b in zip(suara, suara[1:]) if a and b and a != b)} pergantian pembicara di narasi, '
+              f'{len(ganti)} pergantian nada pria/wanita terdeteksi di VO.')
+    waktu, dev = pilih_batas(len(kalimat), bobot_kal, hening, t0, t1, suara if dialog else None, nada, ganti)
 
     potongan = []  # (scene, mulai, selesai, teks, teks_bertanda)
     tabel = []
@@ -268,6 +353,10 @@ def main():
             cek.append('kalimat < 1,5 s')
         if i < len(dev) and dev[i] > 2:
             cek.append(f'batas bergeser {dev[i]:.1f} s dari perkiraan')
+        if dialog and k['suara']:
+            terdengar = kelas_nada(nada, a, b)
+            if terdengar and terdengar != k['suara']:
+                cek.append(f"suara terdengar {'pria' if terdengar == 'P' else 'wanita'}, penanda {'pria' if k['suara'] == 'P' else 'wanita'}")
         laju = len(k['text']) / max(b - a, 0.01)
         if laju > 22 or laju < 7:
             cek.append(f'kecepatan bicara tidak wajar ({laju:.0f} huruf/s)')

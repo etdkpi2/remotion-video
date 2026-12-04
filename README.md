@@ -38,16 +38,16 @@ Bila sudah mengedit lalu ingin revisi dari Claude, push dulu dan kirim folder `s
 - `plugin/skills/remotion-video/SKILL.md`: alur kerja
 - `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan informatif, panduan pendampingan, peta SFX
 - `.../styles/`: daftar singkat 27 gaya (A sampai Z, AA) dan detail tiap gaya
-- `.../templat/`: kerangka proyek Remotion (Teks, Balon dan BalonDialog (satu balon untuk dialog, bentuk mengikuti gaya), Karakter, KarakterVektor dengan seragam, LatarKantor, Objek, KartuFoto, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon, Rumus, KartuMelayang, JalurTitik, BentukBerubah, JudulEditorial, KotakSejajar, MejaMonitor), Kamera dan transisi banjir/tirai/lesat, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
+- `.../templat/`: kerangka proyek Remotion (Teks, LayarNilai, Balon dan BalonDialog (satu balon untuk dialog, bentuk mengikuti gaya), Karakter, KarakterVektor dengan seragam dan ekspresi wajah, LatarKantor, Objek, KartuFoto, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon, Rumus, KartuMelayang, JalurTitik, BentukBerubah, JudulEditorial, KotakSejajar, MejaMonitor), Kamera dan transisi banjir/tirai/lesat, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
 - `.../scripts/`: pembuat subtitle otomatis (script + mp3), gambar kontak, data gambar, dan pemeriksa waktu baca teks, pemeriksa tata letak, pemeriksa suara VO, dan pemeriksa gabungan `cek_semua.py`
 - `.../uji/`: naskah uji 30 detik dan `CARA-UJI.md` (daftar periksa tiap versi). Tulis "uji plugin" di chat baru bersama naskah dan VO uji.
 - `CHANGELOG.md`: catatan perubahan semua versi
-- `.../assets/`: logo Indomaret (PNG 1568x549), aset seragam karakter (logo dada dan pin CINTA), dan 45 SFX (WAV, ±19 MB)
+- `.../assets/`: logo IDM Group untuk pojok kanan atas (PNG 1007x537, tulisan GROUP putih dengan bayangan tipis), aset seragam karakter (logo dada dan pin CINTA), dan 45 SFX (WAV, ±19 MB)
 
 ## Aturan tetap
 
 Claude tidak merender video dan tidak push ke GitHub. Gambar diam untuk pemeriksaan boleh.
-Logo Indomaret selalu ada (boleh diganti logo sendiri). SFX hanya bila dijawab ya.
+Logo IDM Group selalu ada di kanan atas (boleh diganti logo sendiri). SFX hanya bila dijawab ya.
 Gerak karakter lambat dan halus. Kode outro ada tetapi mati (`ENABLE_OUTRO = false`).
 
 ## Lisensi Remotion

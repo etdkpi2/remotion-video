@@ -9,6 +9,7 @@ import {rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka, tulisan, warnaBidang} from './KotakEdit';
 import {formatAngka, tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type DataGrafik = {label: string; nilai: number; sorot?: boolean; warna?: string};
 
@@ -143,7 +144,7 @@ const GrafikGambar: React.FC<GrafikProps> = ({
     <div style={{position: 'absolute', left: x, top: y, width: lebar, height: tinggi, opacity: vis, transform: `translateY(${(1 - vis) * 24}px)`}}>
       <div style={{position: 'absolute', inset: 0, background: latar, borderRadius: 24, boxShadow: '0 12px 32px rgba(0,0,0,0.18)'}} />
       {judul && (
-        <div style={{position: 'absolute', left: PAD, top: 28, fontFamily: FONT_JUDUL, fontWeight: 800, fontSize: 40, color: warnaTeks}}>{judul}</div>
+        <div style={{position: 'absolute', left: PAD, top: 28, fontFamily: FONT_JUDUL, fontWeight: 800, fontSize: 40, color: warnaTeks}}>{denganMiring(judul)}</div>
       )}
       <svg width={lebar} height={tinggi} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         {isi}

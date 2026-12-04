@@ -8,6 +8,7 @@ Untuk setiap kalimat narasi, tanyakan: apakah kalimat ini membawa angka, urutan,
 | Narasi membawa | Pakai | Catatan |
 |---|---|---|
 | satu angka penting (target, persen, rupiah, menit) | `Angka` | satu angka besar per momen; keterangan singkat di bawahnya |
+| nilai yang tampil di layar atau kotak benda (suhu chiller, timbangan, papan harga) | `LayarNilai` | teks selalu tepat di tengah kotaknya |
 | beberapa angka yang dibandingkan atau tren | `Grafik` batang (bandingkan), garis (tren waktu) | maks 6 data; sorot satu data yang dibahas |
 | bagian dari keseluruhan | `Grafik` donat | maks 4 bagian; jumlahnya harus 100% |
 | jumlah orang, toko, atau barang | `BarisanIkon` | tulis skala ("1 ikon = 10 orang") |

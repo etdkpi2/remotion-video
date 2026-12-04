@@ -11,6 +11,7 @@ import {pop} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
 import {KotakEdit, angka, warnaBidang} from './KotakEdit';
 import {tampil} from './infoDasar';
+import {denganMiring} from './miring';
 
 export type ButirKotak = {teks: string; sub?: string; at: number; warna?: string; warnaTeks?: string};
 
@@ -81,8 +82,8 @@ const Gambar: React.FC<KotakSejajarProps> = (p) => {
               transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`,
             }}
           >
-            <div style={{fontFamily: font, fontWeight: 800, fontSize: ukuran, lineHeight: 1.12, color: b.warnaTeks ?? warnaTeks}}>{b.teks}</div>
-            {b.sub && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.5), lineHeight: 1.2, color: b.warnaTeks ?? warnaTeks, opacity: 0.75, marginTop: 8}}>{b.sub}</div>}
+            <div style={{fontFamily: font, fontWeight: 800, fontSize: ukuran, lineHeight: 1.12, color: b.warnaTeks ?? warnaTeks}}>{denganMiring(b.teks)}</div>
+            {b.sub && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.5), lineHeight: 1.2, color: b.warnaTeks ?? warnaTeks, opacity: 0.75, marginTop: 8}}>{denganMiring(b.sub)}</div>}
           </div>
         );
       })}

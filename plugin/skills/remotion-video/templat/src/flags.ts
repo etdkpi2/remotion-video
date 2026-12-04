@@ -1,8 +1,8 @@
 // Saklar utama. Ubah di sini.
 
-/** Logo wajib ada. Bawaan Logo_Indomaret.png di public/. Bila pengguna mengirim logo sendiri, ganti LOGO_FILE dengan nama filenya. */
+/** Logo wajib ada. Bawaan Logo_IDM_Group.png di public/. Bila pengguna mengirim logo sendiri, ganti LOGO_FILE dengan nama filenya. */
 export const ENABLE_LOGO: boolean = true;
-export const LOGO_FILE = 'Logo_Indomaret.png';
+export const LOGO_FILE = 'Logo_IDM_Group.png';
 
 /** true = suara public/vo.mp3 diputar. Waktu scene dan subtitle selalu dari SRT (src/data/video.json). */
 export const ENABLE_VO: boolean = true;

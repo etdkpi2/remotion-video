@@ -40,7 +40,7 @@ export const Overlay: React.FC<{offset?: number}> = ({offset = 0}) => {
       {ENABLE_LOGO && (
         <Img
           src={staticFile(LOGO_FILE)}
-          style={{position: 'absolute', right: 60, top: 60, height: 78, width: 'auto', maxWidth: 300, objectFit: 'contain'}}
+          style={{position: 'absolute', right: 50, top: 50, height: 104, width: 'auto', maxWidth: 320, objectFit: 'contain', filter: 'drop-shadow(0 0 1.5px rgba(0,0,0,0.9)) drop-shadow(0 2px 4px rgba(0,0,0,0.45))'}}
         />
       )}
       {ENABLE_SUBTITLE && !SELARAS && getRemotionEnvironment().isStudio && (

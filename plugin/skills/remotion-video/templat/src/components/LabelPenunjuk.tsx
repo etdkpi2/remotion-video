@@ -9,6 +9,7 @@ import {C, FONT_SUB} from '../theme';
 import {KotakEdit, angka, tulisan, warnaBidang} from './KotakEdit';
 import {tampil} from './infoDasar';
 import {Titik} from '../gambar';
+import {denganMiring} from './miring';
 
 export type LabelPenunjukProps = {
   /** Titik pada benda yang dijelaskan. */
@@ -58,8 +59,8 @@ const LabelGambar: React.FC<LabelPenunjukProps> = ({titik, label, teks, subteks,
         }}
       >
         <div style={{background: latar, borderRadius: 12, padding: `${ukuran * 0.3}px ${ukuran * 0.55}px`, boxShadow: '0 8px 22px rgba(0,0,0,0.16)', borderLeft: rata === 'kiri' ? `8px solid ${warna}` : undefined, borderRight: rata === 'kanan' ? `8px solid ${warna}` : undefined}}>
-          <div style={{fontFamily: FONT_SUB, fontWeight: 700, fontSize: ukuran, lineHeight: 1.15, color: warnaTeks}}>{teks}</div>
-          {subteks && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.78), lineHeight: 1.2, color: warnaTeks, opacity: 0.75, marginTop: 4}}>{subteks}</div>}
+          <div style={{fontFamily: FONT_SUB, fontWeight: 700, fontSize: ukuran, lineHeight: 1.15, color: warnaTeks}}>{denganMiring(teks)}</div>
+          {subteks && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.78), lineHeight: 1.2, color: warnaTeks, opacity: 0.75, marginTop: 4}}>{denganMiring(subteks)}</div>}
         </div>
       </div>
     </div>
