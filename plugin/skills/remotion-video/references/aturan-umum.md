@@ -11,6 +11,7 @@ Baca seluruhnya sebelum membangun scene.
 - Transisi fade, push, dan iris memakai TransitionSeries lewat `kind` di video.json. Transisi lain (zoom-through, match cut, pan, mundur kamera) dibuat sebagai animasi di dalam scene dengan `kind: "cut"`.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
 - Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
+- Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py`.
 
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
@@ -30,7 +31,7 @@ Baca seluruhnya sebelum membangun scene.
 ## 2b. Elemen yang bisa diedit di Studio (WAJIB)
 - Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
 - Semua teks di layar (judul, pita, pill, kartu, label, angka) lewat komponen `Teks`. Jangan menulis teks langsung di `<div>` atau `<text>` SVG, kecuali teks dekoratif latar (mis. nomor bab samar).
-- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; panah dan sorot lewat `Penunjuk`; balon ucapan atau pikiran lewat `Balon`.
+- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; panah dan sorot lewat `Penunjuk`; balon ucapan atau pikiran lewat `Balon`; angka, grafik, label bagian benda, perbandingan, langkah, linimasa, dan jumlah ikon lewat komponen lapisan informatif (`references/panduan-informatif.md`).
 - Setiap elemen ditulis sebagai elemen JSX TERPISAH langsung di scene, dengan `name` yang jelas dalam bahasa Indonesia (mis. `name="Judul scene 2"`, `name="Botol"`). Jangan membungkus beberapa elemen dalam satu komponen kelompok; jangan membuat elemen lewat `.map()` bila pengguna mungkin ingin menggesernya satu per satu.
 - Nilai yang bisa diedit (teks, x, y, ukuran, lebar, tinggi, masuk, keluar, warna) ditulis sebagai angka atau teks langsung (literal), bukan konstanta atau hasil hitungan, supaya Studio bisa menyimpannya. Konstanta boleh untuk `target` mode hadap dan titik Penunjuk.
 - Dekorasi latar (pola, gradasi, bentuk samar) boleh digabung dalam satu komponen latar.
@@ -74,6 +75,14 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 ## 9. Pemeriksaan sebelum mengirim
 - `tsc` sampai bersih.
 - Tabel awal tiap scene (detik) dan durasi total.
-- Gambar diam hanya untuk 3-4 frame paling berisiko (scene paling ramai, scene dengan karakter menghadap objek, kartu foto, teks terpanjang). Periksa: zona logo, jalur subtitle y 960-1010 bersih, wajah karakter tidak tertutup, panah berlabel dan tidak menimpa label, zona aman karakter, karakter menghadap ke objek yang benar, penunjuk mengenai objeknya, teks bertumpuk, teks muat di kotaknya, keterangan kartu foto terbaca, kontras cukup, latar penuh. Perbaiki semua temuan dalam satu putaran.
+- `python3 scripts/cek_waktu_baca.py <folder proyek>` tanpa KURANG; teks bertanda MANUAL (isi atau waktu berupa hitungan) diperiksa sendiri dengan aturan bagian 1.
+- Gambar diam hanya untuk 3-4 frame paling berisiko (scene paling ramai, scene dengan karakter menghadap objek, kartu foto, teks terpanjang, satu frame di tengah transisi). Periksa: zona logo, jalur subtitle y 960-1010 bersih, wajah karakter tidak tertutup, panah berlabel dan tidak menimpa label, zona aman karakter, karakter menghadap ke objek yang benar, penunjuk mengenai objeknya, teks bertumpuk, teks muat di kotaknya, keterangan kartu foto terbaca, kontras cukup, latar penuh. Perbaiki semua temuan dalam satu putaran.
+- Kegagalan yang paling sering, periksa di setiap gambar diam:
+  - Subjek terlalu kecil, terlalu jauh, atau terdorong ke tepi. Pada momen inti, subjek (tokoh, objek, angka utama) setinggi minimal sepertiga layar.
+  - Warna di atas warna sejenis (merah di atas merah, teks biru tua di atas latar biru tua) atau scene terlalu gelap untuk dibaca.
+  - Subtitle atau teks lain menutupi subjek, wajah, atau objek yang sedang ditunjuk.
+  - Frame kosong atau latar polos sesaat di tengah transisi.
+  - Penunjuk, sorot, atau balon yang tidak lagi mengenai sasarannya setelah kamera atau objek bergerak.
+  - Kejadian penting (contoh salah, kejutan, angka kunci) lewat terlalu cepat untuk dipahami.
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.

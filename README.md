@@ -36,11 +36,11 @@ Bila sudah mengedit lalu ingin revisi dari Claude, push dulu dan kirim folder `s
 ## Isi
 
 - `plugin/skills/remotion-video/SKILL.md`: alur kerja
-- `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan pendampingan, peta SFX
-- `.../styles/`: daftar singkat 20 gaya (A sampai T) dan detail tiap gaya
-- `.../templat/`: kerangka proyek Remotion (Teks, Balon, Karakter, KarakterVektor dengan seragam, LatarKantor, Objek, KartuFoto, Penunjuk, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
-- `.../scripts/`: pembuat subtitle otomatis (script + mp3), gambar kontak, dan data gambar
-- `.../assets/`: logo Indomaret (PNG 1568x549), aset seragam karakter (logo dada dan pin CINTA), dan 28 SFX (WAV, ±5,4 MB)
+- `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan informatif, panduan pendampingan, peta SFX
+- `.../styles/`: daftar singkat 26 gaya (A sampai Z) dan detail tiap gaya
+- `.../templat/`: kerangka proyek Remotion (Teks, Balon, Karakter, KarakterVektor dengan seragam, LatarKantor, Objek, KartuFoto, Penunjuk, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon), subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
+- `.../scripts/`: pembuat subtitle otomatis (script + mp3), gambar kontak, data gambar, dan pemeriksa waktu baca teks
+- `.../assets/`: logo Indomaret (PNG 1568x549), aset seragam karakter (logo dada dan pin CINTA), dan 45 SFX (WAV, ±19 MB)
 
 ## Aturan tetap
 

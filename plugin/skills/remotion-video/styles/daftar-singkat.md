@@ -24,14 +24,23 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | R | Ledakan Promo | meriah, energik | promo, peluncuran, perayaan pencapaian | draf |
 | S | Diorama Tanah Liat | hangat, ramah | cerita di toko, pelayanan, kebiasaan kerja | draf |
 | T | Papan Permainan | bertahap, interaktif | langkah prosedur, alur kerja, kuis | draf |
+| U | Papan Tulis Spidol | menjelaskan, tenang, terang | konsep, definisi, SOP singkat, "kenapa" di balik aturan | draf |
+| V | Catatan Visual | rapi, ringkas, terang | ringkasan, langkah 3-5 tahap, tips, rekap modul | draf |
+| W | Piktogram Bergerak | modern, tegas, warna padat | data orang dan jumlah, statistik, kebijakan | draf |
+| X | Gambar Buku Panduan | teknis, tenang, terang | cara memakai alat, perakitan rak/display, langkah teknis | draf |
+| Y | Peta Jalur Kereta | terstruktur, informatif | alur barang, proses lintas bagian, tahapan bercabang | draf |
+| Z | Buku Pop-up Kertas | hangat, ceria, bercerita | budaya kerja, nilai perusahaan, karyawan baru | draf |
 
 Pedoman memilih:
 - Materi serius atau sanksi: hindari D (versi berwajah) dan I.
-- Banyak karakter dan cerita: A, H, F, N, S.
-- Banyak angka atau grafik: C, E, D, L, O.
-- Langkah berurutan atau tahapan: T, K, Q, B.
+- Banyak karakter dan cerita: A, H, F, N, S, Z.
+- Banyak angka atau grafik: C, E, D, L, O, W.
+- Langkah berurutan atau tahapan: T, K, Q, B, V, X, Y.
 - Promo, kampanye, energi tinggi: R, I, L, P.
-- Materi serius atau sanksi juga hindari N, P, R.
+- Materi serius atau sanksi juga hindari N, P, R, Z.
+- Menjelaskan konsep atau istilah: U, O, V.
+- Alur antar bagian atau perjalanan barang: Y, B.
+- Gaya U, V, dan X berlatar terang: tunjukkan lapisan latarnya di gambar contoh (pengguna pernah menolak latar pucat yang polos).
 - Banyak langkah di aplikasi: J, G.
 - Banyak foto JPG dari pengguna: E, F, C (latar terang membuat foto lebih terbaca).
 
@@ -54,4 +63,4 @@ Ditolak (jangan diusulkan lagi):
 ## Gaya terkunci untuk seri
 Bila pengguna memilih "lanjutan seri", pakai ringkasan gaya dari video sebelumnya (palet hex, font, elemen khas, tata letak pembuka dan penutup) apa adanya. Komposisi tiap scene tetap baru.
 
-Cara menambah gaya: buat `detail/gaya-<huruf>.md` dengan pola yang sama (konsep, cocok untuk, palet hex, font Google, elemen khas, gerak dan transisi, kamera, gambar pengguna, risiko), lalu tambahkan satu baris di tabel ini.
+Cara menambah gaya: buat `detail/gaya-<huruf>.md` dengan pola yang sama (konsep, cocok untuk, palet hex, font Google, elemen khas, gerak dan transisi, kamera, gambar pengguna, risiko), lalu tambahkan satu baris di tabel ini. Gaya U sampai Z memakai pola yang lebih lengkap (ditambah: bukan gaya ini, latar, logika warna, momen khas, variasi); pola ini dianjurkan untuk gaya baru.

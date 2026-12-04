@@ -9,8 +9,8 @@ import {Teks} from '../components/Teks';
 
 const Content: React.FC = () => (
   <AbsoluteFill style={{background: `linear-gradient(${C.bg}, ${C.bg2})`}}>
-    <Teks name="Judul scene 1" teks="CONTOH SCENE 1" x={160} y={380} lebar={1400} ukuran={96} tebal={900} latar={C.accent} putar={-3} masuk={0.3} animasi="pop" />
-    <Teks name="Subjudul scene 1" teks="Teks ini bisa diedit di Studio" x={170} y={600} lebar={1400} ukuran={44} tebal={700} masuk={0.8} />
+    <Teks name="Judul scene 1" teks="CONTOH SCENE 1" x={160} y={380} lebar={1400} ukuran={96} tebal={900} latar={C.accent} putar={-3} masuk={0.1} animasi="pop" />
+    <Teks name="Subjudul scene 1" teks="Teks ini bisa diedit di Studio" x={170} y={600} lebar={1400} ukuran={44} tebal={700} masuk={0.6} />
   </AbsoluteFill>
 );
 

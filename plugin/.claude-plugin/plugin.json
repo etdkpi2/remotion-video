@@ -1,7 +1,7 @@
 {
   "name": "remotion-video",
-  "version": "1.5.2",
-  "description": "Membuat proyek video motion grafis pembelajaran (Remotion, 16:9) dari script dan voice over mp3, dengan aset gambar pengguna, 20 gaya pilihan, karakter vektor (termasuk seragam toko dan pakaian kantor), latar perkantoran, logo Indomaret, dan SFX opsional. Khusus pengguna Claude.",
+  "version": "1.5.6",
+  "description": "Membuat proyek video motion grafis pembelajaran (Remotion, 16:9) dari script dan voice over mp3, dengan aset gambar pengguna, 26 gaya pilihan, karakter vektor (termasuk seragam toko dan pakaian kantor), latar perkantoran, komponen infografis (angka, grafik, label, perbandingan, ceklis, linimasa, ikon), logo Indomaret, dan SFX opsional. Khusus pengguna Claude.",
   "author": {
     "name": "ETD"
   }

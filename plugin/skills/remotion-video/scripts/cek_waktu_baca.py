@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Memeriksa waktu baca teks di layar (komponen Teks dan Balon) di semua scene.
+
+Pemakaian:
+    python3 cek_waktu_baca.py <folder proyek>
+
+Membaca src/data/video.json (waktu scene) dan src/scenes/Scene*.tsx (Teks, Balon, dan komponen lapisan informatif).
+Aturan: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks harus diam di layar
+minimal  jumlah huruf/angka / 15 + 1,5  detik. Judul besar (ukuran >= 72) minimal 4 detik.
+Komponen informatif (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon) minimal 3 detik;
+untuk Ceklis dan Linimasa tiap butir atau titik diperiksa sejak `at`-nya.
+Hasil: tabel per teks, KURANG untuk yang terlalu cepat. Kode keluar 1 bila ada yang KURANG.
+Teks yang tidak bisa dibaca otomatis (isi atau waktu berupa hitungan) ditandai MANUAL: periksa sendiri.
+"""
+import json
+import os
+import re
+import sys
+
+FPS = 60
+TRANS = 30
+LEAD = TRANS
+TAIL = 0.5
+HURUF_PER_DETIK = 15
+JEDA = 1.5
+MIN_JUDUL = 4.0
+MIN_INFO = 3.0
+INFO = ('Angka', 'Grafik', 'LabelPenunjuk', 'Bandingkan', 'Ceklis', 'Linimasa', 'BarisanIkon')
+UKURAN_JUDUL = 72
+
+
+def slot_scene(video):
+    """Meniru src/timing.ts: jendela tampil tiap scene dalam detik t (0 = narasi scene mulai)."""
+    cues = video['cues']
+    scenes = video['scenes']
+    base = []
+    for i, s in enumerate(scenes):
+        cs = [c for c in cues if c['scene'] == s['id']]
+        if not cs:
+            raise SystemExit(f'Scene {s["id"]} tidak punya cue di video.json')
+        start = 0 if i == 0 else round(cs[0]['from'] * FPS)
+        akhir = video['voDuration'] + TAIL if i == len(scenes) - 1 else cs[-1]['to']
+        base.append((s, start, round(akhir * FPS)))
+    leads = []
+    for i, (s, start, _) in enumerate(base):
+        if i == 0:
+            leads.append(0)
+        elif s['kind'] != 'cut':
+            leads.append(LEAD)
+        else:
+            leads.append(min(LEAD, max(0, start - base[i - 1][2])))
+    hasil = []
+    for i, (s, start, end) in enumerate(base):
+        pos = start - leads[i]
+        if i + 1 < len(base):
+            nxt = base[i + 1]
+            overlap = TRANS if nxt[0]['kind'] != 'cut' else 0
+            length = nxt[1] - leads[i + 1] + overlap - pos
+        else:
+            overlap = 0
+            length = end - pos
+        # teks dihitung sampai transisi keluar dimulai
+        hasil.append({'id': s['id'], 'akhir_t': (length - leads[i] - overlap) / FPS})
+    return hasil
+
+
+ATRIBUT = re.compile(r'(\w+)=(?:"([^"]*)"|\{([^{}]*)\})')
+
+
+def angka(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def elemen(src):
+    for m in re.finditer(r'<(Teks|Balon|' + '|'.join(INFO) + r')\b(.*?)/>', src, re.S):
+        attr = {}
+        # hanya atribut tingkat atas (di luar kurung kurawal bersarang)
+        polos = re.sub(r'\{\[.*?\]\}', '{}', m.group(2), flags=re.S)
+        polos = re.sub(r'=\{\{.*?\}\}', '={}', polos, flags=re.S)
+        for a in ATRIBUT.finditer(polos):
+            attr[a.group(1)] = a.group(2) if a.group(2) is not None else a.group(3).strip()
+        attr['_mentah'] = m.group(2)
+        yield m.group(1), attr
+
+
+def isi_teks(attr):
+    v = attr.get('teks')
+    if v is None:
+        return None
+    if attr.get('teks', '').startswith(("'", '"', '`')):
+        v = v[1:-1]
+    if '${' in v:
+        return None
+    return v.replace('\\n', ' ').replace('*', '')
+
+
+def huruf(teks):
+    return len(re.sub(r'\s', '', teks.replace('*', '')))
+
+
+def cek_info(jenis, attr, slot):
+    """Baris hasil untuk satu komponen informatif."""
+    label = attr.get('name', jenis)
+    akhir = slot['akhir_t']
+    keluar_raw = attr.get('keluar')
+    keluar = None if keluar_raw in (None, 'null') else angka(keluar_raw)
+    masuk = angka(attr.get('masuk', '0'))
+    if masuk is None or (keluar_raw not in (None, 'null') and keluar is None):
+        return [(slot['id'], label, '-', '-', 'MANUAL')]
+    selesai = min(keluar, akhir) if keluar is not None else akhir
+
+    def baris(nama, tuntas, perlu):
+        tahan = selesai - tuntas
+        return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', 'ok' if tahan >= perlu - 1e-6 else 'KURANG')
+
+    mentah = attr['_mentah']
+    if jenis in ('Ceklis', 'Linimasa'):
+        kunci = 'teks' if jenis == 'Ceklis' else 'label'
+        hasil = []
+        for i, b in enumerate(re.finditer(r'\{([^{}]*?\bat:\s*([\d.]+)[^{}]*)\}', mentah)):
+            isi = ' '.join(re.findall(r"(?:%s|sub):\s*['\"]([^'\"]*)['\"]" % kunci, b.group(1)))
+            at = float(b.group(2))
+            hasil.append(baris(f'{label} #{i + 1}', at + 0.4, max(MIN_INFO, huruf(isi) / HURUF_PER_DETIK + JEDA)))
+        return hasil or [(slot['id'], label, '-', '-', 'MANUAL')]
+    if jenis == 'Angka':
+        ket = attr.get('keterangan', '')
+        lama = angka(attr.get('lamaHitung', '1.2')) or 1.2
+        return [baris(label, masuk + lama, max(MIN_INFO, huruf(ket) / HURUF_PER_DETIK + JEDA))]
+    if jenis == 'LabelPenunjuk':
+        teks = (attr.get('teks', '') + ' ' + attr.get('subteks', '')).strip()
+        return [baris(label, masuk + 0.9, max(1.5, huruf(teks) / HURUF_PER_DETIK + JEDA))]
+    if jenis == 'Bandingkan':
+        mk = angka(attr.get('masukKanan')) if attr.get('masukKanan') else masuk + 1.2
+        poin = re.findall(r"['\"]([^'\"]+)['\"]", re.search(r'kanan=\{\{(.*?)\}\}', mentah, re.S).group(1)) if re.search(r'kanan=\{\{(.*?)\}\}', mentah, re.S) else []
+        return [baris(label + ' (kanan)', (mk or masuk) + 1.0, max(MIN_INFO, huruf(' '.join(poin)) / HURUF_PER_DETIK + JEDA))]
+    # Grafik, BarisanIkon
+    return [baris(label, masuk + 1.0, MIN_INFO)]
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    root = sys.argv[1]
+    with open(os.path.join(root, 'src/data/video.json'), encoding='utf-8') as f:
+        slots = slot_scene(json.load(f))
+    folder = os.path.join(root, 'src/scenes')
+    baris, kurang, manual = [], 0, 0
+    for nama in sorted(os.listdir(folder), key=lambda n: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', n)]):
+        if not nama.endswith('.tsx'):
+            continue
+        src = open(os.path.join(folder, nama), encoding='utf-8').read()
+        m = re.search(r'defineScene\(\s*(\d+)', src)
+        if not m or int(m.group(1)) >= len(slots):
+            continue
+        slot = slots[int(m.group(1))]
+        for jenis, attr in elemen(src):
+            if jenis in INFO:
+                for b in cek_info(jenis, attr, slot):
+                    baris.append(b)
+                    kurang += b[4] == 'KURANG'
+                    manual += b[4] == 'MANUAL'
+                continue
+            teks = isi_teks(attr)
+            masuk = angka(attr.get('masuk', '0'))
+            keluar_raw = attr.get('keluar')
+            keluar = None if keluar_raw in (None, 'null') else angka(keluar_raw)
+            label = attr.get('name', jenis)
+            if teks is None or masuk is None or (keluar_raw not in (None, 'null') and keluar is None):
+                baris.append((slot['id'], label, '-', '-', 'MANUAL'))
+                manual += 1
+                continue
+            animasi = attr.get('animasi', 'geser' if jenis == 'Teks' else 'pop')
+            if animasi == 'ketik':
+                tuntas = masuk + len(teks) / 28
+            elif animasi == 'pop':
+                tuntas = masuk + 0.3
+            else:
+                tuntas = masuk + 0.6
+            selesai = min(keluar, slot['akhir_t']) if keluar is not None else slot['akhir_t']
+            tahan = selesai - tuntas
+            huruf = len(re.sub(r'\s', '', teks))
+            perlu = huruf / HURUF_PER_DETIK + JEDA
+            if angka(attr.get('ukuran')) and angka(attr.get('ukuran')) >= UKURAN_JUDUL:
+                perlu = max(perlu, MIN_JUDUL)
+            status = 'ok' if tahan >= perlu - 1e-6 else 'KURANG'
+            kurang += status == 'KURANG'
+            baris.append((slot['id'], label, f'{tahan:.1f}', f'{perlu:.1f}', status))
+    print(f'{"Scene":<6}{"Elemen":<34}{"Tahan (s)":>10}{"Perlu (s)":>10}  Status')
+    for b in baris:
+        print(f'{b[0]:<6}{b[1][:33]:<34}{b[2]:>10}{b[3]:>10}  {b[4]}')
+    print(f'\n{len(baris)} teks, {kurang} KURANG, {manual} MANUAL.')
+    sys.exit(1 if kurang else 0)
+
+
+if __name__ == '__main__':
+    main()

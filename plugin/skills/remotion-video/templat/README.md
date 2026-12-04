@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `scripts/srt-presisi.mjs`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -33,6 +33,16 @@ Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): s
 
 - `<Teks name teks x y lebar ukuran warna tebal font rata miring latar radius padding bayangan garisKiri garisBawah putar masuk keluar animasi melayang />`: SEMUA teks di layar. `x, y` = pojok kiri atas. `animasi`: `pudar`, `geser`, `pop`, `ketik`. Pita: `latar` + `putar={-3}`; kartu: `latar="#fff"` + `garisKiri` + `bayangan`; judul: `garisBawah`. Istilah asing ditulis `*kata*` agar miring.
 - `<Balon name teks x y jenis sisi lebar ukuran warna latar garis masuk keluar />`: balon ucapan (`jenis="ucapan"`) atau balon pikiran (`"pikiran"`) yang menempel ke tokoh. `x, y` = ujung ekor, letakkan tepat di atas kepala tokoh. `sisi`: `kanan`, `kiri`, `tengah` (letak badan balon). Isi singkat (maks 8 kata).
+
+## Lapisan informatif (angka, grafik, label, perbandingan, langkah)
+Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks). Data berupa daftar (`data`, `butir`, `titik`, `poin`) ditulis langsung di scene. Warna default mengikuti `C.accent`; sesuaikan dengan palet gaya. Kapan memakai yang mana: `references/panduan-informatif.md`.
+- `<Angka name nilai dari awalan akhiran desimal keterangan x y ukuran warna warnaKeterangan lamaHitung latar masuk keluar />`: angka berhitung naik mulai `masuk`, format Indonesia (titik ribuan, koma desimal). `awalan="Rp "`, `akhiran="%"`.
+- `<Grafik name jenis data x y lebar tinggi judul satuan desimal warna warnaSorot latar warnaTeks selisih masuk keluar />`: `jenis` = `batang` | `donat` | `garis`. `data`: `[{label, nilai, sorot?, warna?}]`, maks 6. Kartu putih; batang selalu dari nol; donat menulis persen otomatis.
+- `<LabelPenunjuk name titik label teks subteks rata lebar warna latar warnaTeks ukuran masuk keluar />`: titik pada bagian benda (`titik`), garis siku, kotak label (`label` = pojok kiri atas, atau kanan atas bila `rata="kanan"`).
+- `<Bandingkan name jenis kiri kanan x y lebar tinggi warnaKiri warnaKanan ukuran masuk masukKanan keluar />`: `jenis` = `benarSalah` (silang dan centang) | `sebelumSesudah` (nomor dan panah). `kiri`/`kanan`: `{judul, poin: [maks 3]}`. Tinggi otomatis.
+- `<Ceklis name butir judul gaya x y lebar ukuran warna latar warnaTeks masuk keluar />`: `butir`: `[{teks, at}]`, maks 5; tiap butir menyala dan tercentang pada `at`. `gaya` = `centang` | `nomor`.
+- `<Linimasa name titik x y lebar ukuran warna warnaGaris warnaTeks masuk keluar />`: `titik`: `[{label, sub?, at}]`, maks 6; garis tumbuh ke tiap titik pada `at`, titik terbaru diberi aksen. `y` = tinggi garis.
+- `<BarisanIkon name jumlah sorot sorotDi ikon kolom ukuran x y warna warnaSorot keterangan selang masuk keluar />`: `ikon` = `orang` | `toko` | `keranjang` | `kotak` | `koin` | `jam`; maks 60 ikon; `sorot` ikon pertama berganti warna pada `sorotDi`. Tulis skala di `keterangan`.
 
 ## Komponen gambar pengguna (file di `public/gambar/`, data di `src/data/gambar.json`)
 - `<Karakter file x y tinggi mode masuk keluar hadap poses garis bayangan />`

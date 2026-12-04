@@ -28,7 +28,7 @@ const Content: React.FC = () => (
       garis
     />
     {/* Balon menempel ke tokoh: ujung ekor di atas kepala (x tokoh, y puncak kepala). */}
-    <Balon name="Balon tokoh" teks="Ini yang dimaksud!" jenis="ucapan" sisi="kanan" x={560} y={185} lebar={380} masuk={2.0} keluar={4.6} />
+    <Balon name="Balon tokoh" teks="Ini dia!" jenis="ucapan" sisi="kanan" x={560} y={185} lebar={380} masuk={1.6} />
     <Penunjuk name="Panah ke objek" jenis="panah" dari={{x: 820, y: 390}} ke={{x: OBJ.x - 240, y: OBJ.y}} muncul={2.0} hilang={5.0} />
     <Penunjuk name="Lingkaran sorot" jenis="lingkaran" ke={OBJ} r={250} muncul={2.3} hilang={5.0} />
   </AbsoluteFill>
