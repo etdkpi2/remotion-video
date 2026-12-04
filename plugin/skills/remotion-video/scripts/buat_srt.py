@@ -9,7 +9,12 @@ Teks sudah ada di script, jadi yang dicari hanya waktunya:
 4. Aturan tampil: muncul 0,05 s sebelum frasa, hilang 0,2 s sesudahnya, minimal 1,8 s.
 
 Pemakaian:
-    python3 buat_srt.py <narasi.txt> <vo.mp3> <keluaran_prefix> [--noise -35] [--jeda 0.25]
+    python3 buat_srt.py <narasi.txt> <vo.mp3> <keluaran_prefix> [--noise -35] [--jeda 0.25] [--paksa]
+
+VO adalah patokan. Sebelum membagi waktu, laju rata-rata (huruf per detik bicara) diperiksa. Bila script jauh
+lebih panjang atau lebih pendek dari isi VO, skrip berhenti dengan kode 2 dan melaporkan perkiraan kalimat
+terakhir yang ada di VO. Hapus (atau beri `//`) kalimat yang tidak diucapkan, lalu jalankan ulang.
+`--paksa` melewati pemeriksaan ini (hanya bila pengguna memastikan script dan VO sama).
 
 narasi.txt: narasi yang DIUCAPKAN, satu kalimat per baris, urut. Baris `#scene N` menandai awal scene.
 Istilah asing ditandai `*kata*` (dicetak miring di SRT; dikumpulkan ke istilahAsing).
@@ -25,6 +30,8 @@ import re
 import subprocess
 import sys
 
+LAJU_WAJAR = 16.0  # huruf per detik bicara, narasi bahasa Indonesia
+LAJU_MIN, LAJU_MAX = 11.0, 21.0
 MAX_CHARS = 70
 MAX_DUR = 6.0
 MIN_TAMPIL = 1.8
@@ -229,7 +236,28 @@ def main():
     kalimat, istilah = baca_narasi(narasi)
     if not kalimat:
         sys.exit('narasi.txt kosong')
-    waktu, dev = pilih_batas(len(kalimat), [bobot(k['text']) for k in kalimat], hening, t0, t1)
+    bobot_kal = [bobot(k['text']) for k in kalimat]
+    bicara = (t1 - t0) - sum(max(0, min(e, t1) - max(s, t0)) for s, e in hening)
+    laju = sum(bobot_kal) / max(bicara, 0.01)
+    print(f'Laju rata-rata: {laju:.1f} huruf per detik bicara (wajar {LAJU_MIN:.0f}-{LAJU_MAX:.0f}); bicara {bicara:.1f} s dari mp3 {D:.1f} s.')
+    if not (LAJU_MIN <= laju <= LAJU_MAX) and '--paksa' not in args:
+        if laju > LAJU_MAX:
+            muat = LAJU_WAJAR * bicara
+            acc, akhir = 0, len(kalimat) - 1
+            for i, w in enumerate(bobot_kal):
+                acc += w
+                if acc > muat:
+                    akhir = max(0, i - 1)
+                    break
+            k = kalimat[akhir]
+            print(f'SCRIPT LEBIH PANJANG DARI VO: VO kira-kira hanya memuat {min(100, round(100 * muat / sum(bobot_kal)))}% script.')
+            print(f'Perkiraan kalimat terakhir yang ada di VO: kalimat {akhir + 1} (scene {k["scene"]}): "{k["text"][:70]}"')
+            print(f'{len(kalimat) - akhir - 1} kalimat sesudahnya mungkin tidak diucapkan. Ini perkiraan dari laju bicara, bukan pengenal suara.')
+        else:
+            print(f'VO LEBIH PANJANG DARI SCRIPT: VO kira-kira memuat {round(100 * LAJU_WAJAR * bicara / sum(bobot_kal))}% isi script; ada ucapan yang tidak tertulis di script.')
+        print('Berhenti tanpa menulis keluaran. Tanyakan ke pengguna, sesuaikan narasi.txt dengan VO, lalu jalankan ulang (atau --paksa bila pengguna memastikan sama).')
+        sys.exit(2)
+    waktu, dev = pilih_batas(len(kalimat), bobot_kal, hening, t0, t1)
 
     potongan = []  # (scene, mulai, selesai, teks, teks_bertanda)
     tabel = []

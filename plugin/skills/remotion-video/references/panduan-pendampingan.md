@@ -44,7 +44,7 @@ Tidak perlu unzip atau `npm install` lagi.
 
     npm run srt && npx remotion studio src/index.ts --force-new
 
-Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit). Teks subtitle tetap dari script; hanya waktunya yang diperbarui di `src/data/video.json` dan `subtitle.srt`. Animasi scene ikut bergeser karena dihitung dari waktu kata. Cue yang dilaporkan "cocok rendah" perlu dicek di Studio.
+Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit). Teks subtitle tetap dari script; hanya waktunya yang diperbarui di `src/data/video.json` dan `subtitle.srt` (cadangan lama: `src/data/video.sebelum-srt.json`). Animasi scene ikut bergeser karena dihitung dari waktu kata. Cue yang dilaporkan "cocok rendah" perlu dicek di Studio.
 
 **4. Render (satu baris, setelah video dicek).** Hentikan Studio dulu dengan Ctrl+C di terminal, lalu:
 
@@ -69,3 +69,6 @@ PENTING tentang revisi: baris pemasangan diawali `rm -rf src public`, jadi edit 
 - Studio mati sendiri: Codespace tertidur. Muat ulang halaman, lalu `npx remotion studio src/index.ts --force-new`.
 - Peringatan `npm warn install-scripts` tentang esbuild boleh diabaikan.
 - `npm run srt` gagal saat mengunduh atau memasang whisper.cpp: ulangi sekali; bila tetap gagal, lewati langkah ini (subtitle dari Claude sudah bisa dipakai) dan kirim pesan errornya.
+- `npm run srt` berhenti dengan "SUARA LEBIH PENDEK DARI SCRIPT": mp3 di `public/` tidak memuat seluruh narasi (sering karena VO terbagi beberapa file). Minta mp3 lengkap; bila VO memang beberapa file, gabungkan dulu: `npx remotion ffmpeg -i bagian1.mp3 -i bagian2.mp3 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" public/vo.mp3 -y`, lalu `npm run srt` lagi.
+- `npm run srt` berhenti dengan "DIBATALKAN: hasil penyelarasan tidak wajar": `video.json` tidak diubah, Studio tetap bisa dibuka. Minta pengguna mengirim pesan itu; biasanya isi VO berbeda dari script atau mp3 sudah diganti.
+- `durationInFrames ... must be positive` di Studio (proyek dari plugin sebelum 1.5.7, biasanya setelah `npm run srt`): waktu cue di `src/data/video.json` rusak. Pulihkan dengan `cp src/data/video.sebelum-srt.json src/data/video.json` (versi 1.5.7 ke atas) atau `git checkout -- src/data/video.json` (bila sudah pernah di-push), lalu buka Studio lagi. Untuk versi lama, kirim zip proyek baru yang sudah memakai pengaman 1.5.7.

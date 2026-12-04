@@ -3,7 +3,7 @@
 Baca seluruhnya sebelum membangun scene.
 
 ## 1. Waktu dan teks
-- Pengguna hanya mengirim script dan mp3; SRT dibuat Claude dengan `scripts/buat_srt.py` (script diselaraskan ke jeda di mp3). Teks subtitle = narasi script yang diucapkan. Bila pengguna mengatakan VO menyimpang dari script, ikuti koreksi pengguna. Bila pengguna kebetulan mengirim SRT sendiri, pakai waktunya, dan gabungkan potongan yang terpotong-potong menjadi per frasa.
+- Pengguna hanya mengirim script dan mp3; SRT dibuat Claude dengan `scripts/buat_srt.py` (script diselaraskan ke jeda di mp3). Teks subtitle = narasi script yang diucapkan. VO adalah patokan isi dan durasi: kalimat script yang tidak ada di VO tidak dipakai, dan bila pengguna mengatakan VO menyimpang dari script, ikuti VO (koreksi pengguna). Bila pengguna kebetulan mengirim SRT sendiri, pakai waktunya, dan gabungkan potongan yang terpotong-potong menjadi per frasa.
 - Tabel waktu hasil `buat_srt.py` (dengan tanda CEK) ditunjukkan ke pengguna sebelum membangun scene. Untuk waktu per kata yang lebih presisi, pengguna boleh menjalankan `npm run srt` (Whisper) di Codespace.
 - Tiap scene dimulai pada kata pertamanya di SRT hasil penyelarasan dan selesai pada kata terakhirnya. Total video = akhir suara + ekor 0,5 detik. Semua dihitung dari data (`src/data/video.json`), tanpa angka mati.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.

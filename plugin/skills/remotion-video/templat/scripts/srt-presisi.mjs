@@ -3,6 +3,7 @@
 // Jalankan:  npm run srt
 // Sekali pertama: memasang whisper.cpp (~1-2 menit) dan mengunduh model "small" (~470 MB).
 // Hasil: src/data/video.json (waktu cue diperbarui) dan subtitle.srt, plus laporan kalimat yang perlu dicek.
+// Sebelum menimpa, video.json lama disimpan sebagai src/data/video.sebelum-srt.json. Bila hasil tidak wajar, video.json tidak diubah.
 import {execSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -74,6 +75,43 @@ export const aturTampil = (cues, durasi) => {
   return cues;
 };
 
+/** Durasi file suara (detik) lewat ffprobe bawaan Remotion; null bila gagal. */
+const durasiMp3 = (file) => {
+  try {
+    const out = execSync(`npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "${file}"`, {encoding: 'utf8'});
+    const d = parseFloat(out.trim().split(/\s+/).pop());
+    return Number.isFinite(d) && d > 0 ? d : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Pengaman: waktu di dalam durasi suara, urut, tidak bertumpuk, dan tiap cue minimal 0,3 s. */
+export const rapikan = (cues, durasi) => {
+  let batas = 0;
+  cues.forEach((c) => {
+    c.from = Math.min(Math.max(c.from, batas), durasi);
+    c.to = Math.min(Math.max(c.to, c.from + 0.3), durasi);
+    batas = c.to + 0.01;
+  });
+  return cues;
+};
+
+/** Pesan kesalahan bila ada scene yang terlalu pendek atau cue yang tidak masuk akal. */
+export const periksaScene = (scenes, cues) => {
+  const salah = [];
+  cues.forEach((c, i) => {
+    if (!(c.to - c.from >= 0.29)) salah.push(`cue ${i + 1} (scene ${c.scene}) "${c.text.slice(0, 40)}": ${c.from.toFixed(2)}-${c.to.toFixed(2)} s terlalu pendek`);
+  });
+  scenes.forEach((s) => {
+    const cs = cues.filter((c) => c.scene === s.id);
+    if (!cs.length) return;
+    const lama = cs[cs.length - 1].to - cs[0].from;
+    if (lama < 0.8) salah.push(`scene ${s.id}: hanya ${lama.toFixed(2)} s`);
+  });
+  return salah;
+};
+
 const srtWaktu = (t) => {
   const ms = Math.round(t * 1000);
   const p = (v, l = 2) => String(v).padStart(l, '0');
@@ -113,15 +151,48 @@ const main = async () => {
       model: MODEL,
       tokenLevelTimestamps: true,
       language: 'id',
-      splitOnWord: true,
     });
     const {captions} = toCaptions({whisperCppOutput: out});
     kata = captions
       .flatMap((c) => kataDari(c.text).map((w) => ({w, start: c.startMs / 1000, end: c.endMs / 1000})))
       .filter((k) => k.w);
   }
-  const hasil = aturTampil(selaraskan(video.cues, kata), video.voDuration);
+  // Durasi suara yang sebenarnya (mp3 bisa sudah diganti setelah proyek dibuat).
+  if (uji < 0) {
+    const d = durasiMp3(path.join(ROOT, 'public', video.voFile));
+    console.log(`Durasi ${video.voFile}: ${d ? d.toFixed(1) + ' s' : 'tidak terbaca'} (video.json: ${video.voDuration} s).`);
+    if (d && Math.abs(d - video.voDuration) > 0.3) {
+      console.log(`voDuration di video.json ${video.voDuration} s, durasi ${video.voFile} sebenarnya ${d.toFixed(3)} s: diperbarui.`);
+      video.voDuration = +d.toFixed(3);
+    }
+  }
+  // Kata Whisper di luar durasi suara (halusinasi di akhir) dibuang.
+  kata = kata.filter((k) => k.start < video.voDuration && k.end > 0);
+  const hasil = rapikan(aturTampil(selaraskan(video.cues, kata), video.voDuration), video.voDuration);
   const cek = hasil.filter((c) => c.cocok < 0.5);
+  const salah = periksaScene(video.scenes, hasil);
+  // Script lebih panjang dari suara: cue-cue terakhir tidak ditemukan sama sekali di suara.
+  let akhirCocok = -1;
+  hasil.forEach((c, i) => {
+    if (c.cocok >= 0.5) akhirCocok = i;
+  });
+  const sisa = hasil.length - 1 - akhirCocok;
+  if (sisa >= 3) {
+    const terakhir = hasil[akhirCocok];
+    console.error(`SUARA LEBIH PENDEK DARI SCRIPT: suara di ${video.voFile} berakhir pada cue ${akhirCocok + 1} (scene ${terakhir?.scene}) "${terakhir?.text.slice(0, 50)}".`);
+    console.error(`${sisa} cue sesudahnya (scene ${hasil[akhirCocok + 1].scene} sampai ${hasil[hasil.length - 1].scene}) tidak ada di suara.`);
+    console.error('Periksa apakah mp3 sudah lengkap (mungkin voice over terbagi dua file), lalu kirim pesan ini ke Claude.');
+    process.exit(1);
+  }
+  if (salah.length) {
+    console.error('DIBATALKAN: hasil penyelarasan tidak wajar, src/data/video.json TIDAK diubah.');
+    salah.forEach((m) => console.error('  ' + m));
+    console.error('Biasanya karena isi voice over berbeda dari script atau mp3 sudah diganti. Kirim pesan ini ke Claude.');
+    process.exit(1);
+  }
+  // Cadangan sebelum menimpa: kembalikan dengan  cp src/data/video.sebelum-srt.json src/data/video.json
+  const cadangan = path.join(ROOT, 'src/data/video.sebelum-srt.json');
+  if (!fs.existsSync(cadangan)) fs.copyFileSync(VIDEO, cadangan);
   video.cues = hasil.map(({scene, from, to, text}) => ({scene, from: +from.toFixed(3), to: +to.toFixed(3), text}));
   fs.writeFileSync(VIDEO, JSON.stringify(video, null, 1) + '\n');
   tulisSrt(video.cues, video.istilahAsing || [], path.join(ROOT, 'subtitle.srt'));

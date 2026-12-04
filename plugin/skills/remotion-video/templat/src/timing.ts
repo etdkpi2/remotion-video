@@ -25,16 +25,32 @@ export type Slot = {
   length: number; // panjang sequence
 };
 
-const base = SCENES.map((s, i) => {
+/** Lama minimal satu scene (frame). Pengaman bila data waktu di video.json rusak. */
+const MIN_SCENE = 2 * FPS;
+
+/** Peringatan data waktu yang dibetulkan otomatis (tampil di konsol Studio). */
+export const PERINGATAN_WAKTU: string[] = [];
+
+const base: {s: (typeof SCENES)[number]; start: number; end: number}[] = [];
+SCENES.forEach((s, i) => {
   const isFirst = i === 0;
   const isLast = i === SCENES.length - 1;
-  return {
-    s,
-    // scene pertama dimulai di frame 0; scene terakhir berakhir di akhir suara + ekor
-    start: isFirst ? 0 : Math.round(s.voMulai * FPS),
-    end: Math.round((isLast ? VO.duration + TAIL_SEC : s.voSelesai) * FPS),
-  };
+  // scene pertama dimulai di frame 0; scene terakhir berakhir di akhir suara + ekor
+  let start = isFirst ? 0 : Math.round(s.voMulai * FPS);
+  let end = Math.round((isLast ? Math.max(VO.duration, s.voSelesai) + TAIL_SEC : s.voSelesai) * FPS);
+  // Pengaman: awal scene tidak boleh mundur dari scene sebelumnya, dan scene minimal 2 detik.
+  const prev = base[i - 1];
+  if (prev && start < prev.start + MIN_SCENE) {
+    PERINGATAN_WAKTU.push(`Scene ${s.id}: mulai (${(start / FPS).toFixed(2)} s) sebelum scene sebelumnya; digeser.`);
+    start = prev.start + MIN_SCENE;
+  }
+  if (end < start + MIN_SCENE) {
+    PERINGATAN_WAKTU.push(`Scene ${s.id}: selesai (${(end / FPS).toFixed(2)} s) sebelum atau terlalu dekat dengan awalnya (${(start / FPS).toFixed(2)} s); diperpanjang. Periksa cues dan voDuration di src/data/video.json.`);
+    end = start + MIN_SCENE;
+  }
+  base.push({s, start, end});
 });
+if (PERINGATAN_WAKTU.length) console.warn('[timing] Data waktu di src/data/video.json tidak wajar:\n' + PERINGATAN_WAKTU.join('\n'));
 
 const leads = base.map((b, i) => {
   if (i === 0) return 0;
@@ -58,7 +74,7 @@ export const SLOTS: Slot[] = base.map((b, i) => {
     lead,
     position,
     overlapIn: i > 0 && b.s.kind !== 'cut' ? TRANS : 0,
-    length,
+    length: Math.max(1, length),
   };
 });
 
