@@ -2,8 +2,9 @@
 import raw from './data/video.json';
 
 // iris = iris wipe, push = geser, fade = memudar,
-// cut = transisi dibuat sebagai animasi di dalam scene (zoom-through, match cut, pan, dst)
-export type TransKind = 'fade' | 'push' | 'iris' | 'cut';
+// banjir = lingkaran warna aksen memenuhi layar, tirai = blok bertangga warna ink, lesat = geser cepat dengan kabur gerak,
+// cut = transisi dibuat sebagai animasi di dalam scene (zoom-through lewat Kamera tembus/datang, match cut, pan, dst)
+export type TransKind = 'fade' | 'push' | 'iris' | 'banjir' | 'tirai' | 'lesat' | 'cut';
 export type Cue = {scene: number; from: number; to: number; text: string};
 
 export type SceneData = {

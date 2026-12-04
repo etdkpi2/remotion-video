@@ -43,7 +43,7 @@ export const Overlay: React.FC<{offset?: number}> = ({offset = 0}) => {
           style={{position: 'absolute', right: 60, top: 60, height: 78, width: 'auto', maxWidth: 300, objectFit: 'contain'}}
         />
       )}
-      {!SELARAS && getRemotionEnvironment().isStudio && (
+      {ENABLE_SUBTITLE && !SELARAS && getRemotionEnvironment().isStudio && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 0, padding: '10px 20px', background: '#C62828', color: '#fff', fontFamily: 'sans-serif', fontSize: 26, textAlign: 'center'}}>
           Waktu subtitle dan scene belum diselaraskan dengan suara VO. Jalankan: npm run srt
         </div>

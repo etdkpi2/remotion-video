@@ -15,6 +15,12 @@ Untuk setiap kalimat narasi, tanyakan: apakah kalimat ini membawa angka, urutan,
 | benar dan salah, cara lama dan baru | `Bandingkan` | maks 3 poin per kolom; kolom kanan masuk pada kata kuncinya |
 | langkah atau syarat berurutan | `Ceklis` | maks 5 butir; tiap butir tercentang saat diucapkan |
 | tahapan waktu, jadwal, perjalanan program | `Linimasa` | maks 6 titik |
+| perhitungan (a × b × c = total) | `Rumus` | maks 5 suku; tiap kotak masuk saat angkanya disebut, hasil berhitung naik |
+| proses atau alur barang/dokumen dari A ke B | `JalurTitik` | maks 6 perhentian; titik tiba pada kata kuncinya |
+| hal-hal yang terkait satu topik (tugas, dokumen, alat) | `KartuMelayang` di sekitar `JudulEditorial` atau `Teks` | maks 6 kartu, teks pendek |
+| konsep yang berubah wujud atau tahap abstrak | `BentukBerubah` | maks 4 bentuk; label opsional |
+| kalimat kunci dengan satu kata penting | `JudulEditorial` dengan `stabilo` | stabilo sekali, pada kata yang diucapkan |
+| 2-6 poin atau istilah yang setara (mis. tiga reaksi, dua konsep) | `KotakSejajar` | kotak sama besar, lurus, teks di tengah; jangan pakai beberapa `Teks` berlatar terpisah |
 
 ## 2. Prinsip
 - **Label menempel pada bendanya.** Keterangan bagian benda selalu lewat `LabelPenunjuk` dari titik di benda itu. Bila benda bergerak atau kamera pindah, titiknya ikut dipindah.

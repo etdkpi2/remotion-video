@@ -2,6 +2,8 @@
 // Teks subtitle TETAP dari src/data/video.json (script); Whisper hanya dipakai untuk mencari waktu tiap kata.
 // Jalankan:  npm run srt          (paksa selaraskan ulang)
 //            npm run srt -- --pastikan   (lewati bila sudah selaras dengan vo.mp3 yang sama; dipakai npm run dev/render)
+// Video TANPA subtitle (ENABLE_SUBTITLE = false di src/flags.ts): langkah ini dilewati (waktu perkiraan dari Claude dipakai).
+//            Paksa tetap menyelaraskan: npm run srt -- --paksa
 // Waktu kata diambil dari stempel DTW Whisper (lebih tepat daripada offset segmen), potongan token digabung jadi kata utuh.
 // Sekali pertama: memasang whisper.cpp (~1-2 menit) dan mengunduh model "small" (~470 MB).
 // Hasil: src/data/video.json (waktu cue diperbarui) dan subtitle.srt, plus laporan kalimat yang perlu dicek.
@@ -233,6 +235,11 @@ const ukuranVo = (video) => {
 
 const main = async () => {
   const video = JSON.parse(fs.readFileSync(VIDEO, 'utf8'));
+  const flags = fs.existsSync(path.join(ROOT, 'src/flags.ts')) ? fs.readFileSync(path.join(ROOT, 'src/flags.ts'), 'utf8') : '';
+  if (/ENABLE_SUBTITLE\s*:\s*boolean\s*=\s*false/.test(flags) && !process.argv.includes('--paksa') && !process.argv.includes('--uji')) {
+    console.log('Video tanpa subtitle: penyelarasan Whisper dilewati. Lanjut.');
+    return;
+  }
   if (process.argv.includes('--pastikan') && video.selaras && video.selaras.voBytes === ukuranVo(video)) {
     console.log(`Subtitle sudah selaras dengan ${video.voFile} (${video.selaras.tanggal}). Lanjut.`);
     return;

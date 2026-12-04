@@ -51,17 +51,72 @@ Arah hadap bawaan gambar ada di `src/data/gambar.json` (`hadap`: `kiri` atau `ka
 Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih dari PNG:
 - **Lengan berganti pose** dengan peralihan halus 0,8 detik: `turun`, `menunjuk`, `melambai` (melambai pelan, siklus 1,6 detik, ±12°), `menjelaskan` (kedua tangan terbuka), `berpikir` (tangan ke dagu), `setuju` (tangan di depan dada).
 - **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
-- **Mulut bergerak** saat narasi berbicara (otomatis dari waktu subtitle), tersenyum saat jeda. Kepala mengangguk sangat pelan saat bicara. Matikan dengan `bicara={false}` untuk tokoh yang bukan pembicara.
+- **Mulut bergerak** hanya bila diberi `bicara` (bawaan MATI): `bicara` = sepanjang scene, atau `bicara={[[0.2, 3.1], [6.0, 8.4]]}` = hanya pada kalimat itu (detik scene). Beri hanya pada karakter yang suaranya cocok dengan VO (pria/wanita); satu pembicara per waktu. Kepala mengangguk sangat pelan saat bicara.
+- **Aksesori menempel di karakter** (ikut angguk, berbalik, dan gerak badan): `topi="satpam"`, `topi="pet"`, `topi="helm"` (helm proyek/gudang), warna lewat `warnaTopi`; `kacamata`. Aksesori lain (masker, rompi, sarung tangan, tas) ditambahkan sebagai varian di dalam `KarakterVektor.tsx`: aksesori kepala di grup kepala (setelah `rambutDepan`), aksesori badan di grup badan, supaya selalu menempel. JANGAN memasang aksesori sebagai `Objek` atau gambar terpisah di atas karakter (pasti mengambang saat karakter bergerak).
+- **Logo di karakter** lewat file dari pengguna: `logoBaju="logo_x.png"` (dada, seragam `biasa`/`satpam`) dan `logoTopi="logo_x.png"` (depan topi atau helm), file di `public/`. Logo tidak terbalik saat karakter berbalik. Jangan menggambar tiruan logo dengan kode; minta filenya dulu.
 - **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
 - Rambut: `pendek` (bawaan), `panjang`, `cepol` (rambut diikat cepol), `kerudung`. Karakter netral secara bawaan: `kerudung` HANYA bila pengguna memintanya. Warna lewat `warna={{baju, celana, aksen, tali, kulit, rambut, sepatu}}`; tali kartu pengenal bawaan biru.
 - **Pakaian** (`seragam`):
   - `biasa` (bawaan): kemeja polos, kerah aksen, tali kartu biru.
   - `toko`: seragam toko Indomaret. Kemeja biru lengan pendek, pita kuning dan panel merah diagonal, lengan merah di sisi pita, logo di dada (`logo_indomaret_karakter.png`), pin CINTA (`pin_cinta_karakter.png`), kartu jepit, celana biru tua.
+  - `satpam`: seragam satpam biru tua dengan epolet, lencana emas, papan nama, sabuk; pasangkan `topi="satpam"`.
   - `blazer`: pakaian kantor formal. Blazer biru tua, kemeja biru muda berkerah putih, manset putih, celana hitam, lanyard biru dengan kartu ID, pin CINTA. Cocok dengan `rambut="cepol"`.
   - `sweater`: pakaian kantor kasual. Sweater ungu, kerah kemeja gelap, celana gelap, lanyard biru dengan kartu ID, pin CINTA.
   - Warna seragam sudah terkunci (tidak mengikuti palet gaya), kecuali bila pengguna meminta lain.
   - **Posisi atribut terkunci**: pita, logo, dan pin TIDAK ikut berpindah saat karakter berbalik atau berganti pose. Seragam toko: pita dan lengan merah selalu di kanan layar, logo di kiri. Karakter kantor: pin selalu di dada kiri layar. Logo dan pin tidak pernah tampil terbalik.
   - Seragam `toko`, `blazer`, dan `sweater` butuh aset di `public/` (salin dari `assets/karakter/`): toko memakai `logo_indomaret_karakter.png` dan `pin_cinta_karakter.png`; blazer dan sweater memakai `pin_cinta_karakter.png`.
+
+## Balon dan dialog (`Balon`, `BalonDialog`)
+- **Satu tokoh bicara atau berpikir**: `Balon`, ekornya tepat di atas kepala tokoh.
+- **Percakapan dua tokoh atau lebih**: SATU `BalonDialog` untuk seluruh percakapan, bukan beberapa `Balon`. Badan balon diam di satu tempat (biasanya tengah atas, di antara kepala tokoh), isinya berganti cepat tiap kalimat (pudar-ganti sekitar 0,15 detik), dan ekornya meluncur ke tokoh yang sedang bicara (sekitar 0,2 detik).
+```tsx
+<BalonDialog name="Dialog chiller" x={460} y={60} lebar={1000} tinggi={130} bentuk="pil" kalimat={[
+  {teks: 'Suhu chillernya berapa?', at: 0.3, ke: {x: 520, y: 300}},   // ke = titik di atas kepala pembicara
+  {teks: 'Enam derajat, Bu.',       at: 2.4, ke: {x: 1400, y: 285}},
+]} />
+<KarakterVektor name="Bu Rina"  x={520}  ... bicara={[[0.3, 2.2]]} />   // rentang bicara = kalimat miliknya
+<KarakterVektor name="Mas Dodi" x={1400} ... bicara={[[2.4, 4.1]]} />
+```
+- `at` setiap kalimat = detik kalimat itu mulai diucapkan di VO (dari cue). Rentang `bicara` tokoh yang ditunjuk ekor harus memuat `at` itu. `cek_tata_letak.py` memeriksa ini (SINKRON), juga isi yang tidak muat (TERPOTONG), kalimat yang terlalu cepat berganti (CEPAT), dan dialog yang masih memakai beberapa `Balon` (DIALOG).
+- Isi tiap kalimat maks 8-10 kata. Ringkas ucapan VO bila perlu; subtitle tetap memuat kalimat utuh.
+- Badan balon tidak menutupi kepala tokoh mana pun; `tinggi` tetap supaya balon tidak berubah ukuran saat isi berganti.
+
+### Balon per gaya (`bentuk` sama untuk `Balon` dan `BalonDialog`)
+Bentuk: `bulat` (sudut membulat), `pil` (lonjong penuh), `kotak` (sudut tajam), `komik` (garis tebal + bayangan keras), `awan` (tepi bergelombang), `catatan` (kertas tanpa garis, bayangan lembut), `kaca` (tembus pandang, garis tipis).
+Warna: `latar` = warna terang dari palet gaya (atau gelap untuk gaya berlatar papan), `garis` = warna tinta/teks gaya, teks = warna tinta. Jangan memakai putih polos bila palet gaya punya warna kertas.
+
+| Gaya | Bentuk | Catatan warna |
+|---|---|---|
+| A Kota Malam Flat | bulat | latar krem terang, garis biru malam |
+| B Isometrik Toko | kotak | latar terang, garis tinta gelap |
+| C Diagram Penampang Kertas | kotak | latar kertas, garis tinta tipis |
+| D Stiker Kawaii Skala | pil | latar putih, garis tinta tebal |
+| E Infografis Korporat Bersih | kotak | latar putih, garis biru korporat |
+| F Buku Catatan Coretan | catatan | latar kertas bergaris |
+| G Neon Teknologi Gelap | kaca | latar gelap tembus, garis neon, teks terang |
+| H Kertas Potong Berlapis | catatan | latar kertas warna palet |
+| I Poster Retro Tebal | komik | latar krem, garis biru tua |
+| J Layar Aplikasi | pil | latar putih, garis abu tipis (gaya chat) |
+| K Dunia Pixel Art | kotak | latar terang, garis hitam tebal |
+| L Arena Olahraga | komik | latar putih, garis gelap |
+| M Cairan Gradien | kaca | latar putih tembus |
+| N Komik Halftone | komik | latar putih, garis hitam |
+| O Papan Kapur | kotak | latar papan gelap, garis dan teks kapur putih |
+| P Memphis 80-an | komik | latar warna palet cerah |
+| Q Misi Luar Angkasa | kaca | latar gelap tembus, teks terang |
+| R Ledakan Promo | komik | latar kuning/putih, garis gelap |
+| S Diorama Tanah Liat | bulat | latar krem lembut |
+| T Papan Permainan | pil | latar putih, garis warna papan |
+| U Papan Tulis Spidol | bulat | latar putih, garis spidol hitam |
+| V Catatan Visual | catatan | latar kertas |
+| W Piktogram Bergerak | pil | latar warna padat palet, teks putih |
+| X Gambar Buku Panduan | kotak | latar kertas, garis tinta tipis |
+| Y Peta Jalur Kereta | pil | latar putih, garis warna jalur |
+| Z Buku Pop-up Kertas | awan | latar kertas warna palet |
+| AA Editorial Studio | pil | latar putih gading, garis tinta tipis |
+| Konsep baru | pilih yang paling dekat dengan karakter gaya | catat di `RINGKASAN_GAYA.md` |
+
+Balon pikiran (`Balon jenis="pikiran"`) memakai bentuk gaya dengan ekor bulatan; `awan` cocok untuk pikiran di semua gaya.
 
 ## Latar perkantoran (`LatarKantor`)
 Setiap scene yang menampilkan karakter `blazer` atau `sweater` berlatar perkantoran (kecuali pengguna meminta lain). Karakter bawaan dan kapan munculnya: `references/karakter-bawaan.md`. Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
@@ -81,3 +136,17 @@ const BOTOL = {x: 1250, y: 440};
 />
 ```
 Aturan: ganti pose lengan hanya saat makna kalimat berubah, selang minimal 2 detik. Pose `menunjuk` dan `menjelaskan` mengarah ke objek yang sedang dibahas.
+
+## Kamera (`Kamera`, berlaku untuk semua gaya)
+
+Kamera membuat gambar terasa sinematik, tetapi HALUS: pengguna tidak ingin gerak berlebihan.
+- Bungkus seluruh isi scene: `<AbsoluteFill style={{background: ...}}><Kamera dorong={0.05}> ... </Kamera></AbsoluteFill>`. Latar polos boleh di luar Kamera; latar bergambar di dalam (pakai `Lapisan` untuk paralaks).
+- SATU gerak utama per scene:
+  - `dorong` 0,03-0,06 (sampai 0,08 untuk momen inti) ke `pusatX/pusatY` = area yang dibahas. Ini gerak bawaan yang paling aman.
+  - `geserX/geserY` ≤ 80 px untuk adegan lebar (deretan kartu, jalur proses).
+  - `miring` 5-8° (dan/atau `miringX` 3-5°) untuk tumpukan kartu atau layar aplikasi yang tampak 3D, perlahan lurus.
+- Tambahan opsional: `fokus="masuk"` untuk pembuka scene (kabur → tajam 0,6 s); `datang` membuka scene dari dekat; `tembus={{at, x, y}}` menutup scene dengan masuk menembus satu titik (scene berikutnya `kind: "cut"` + `datang`).
+- `mulai`/`selesai` menjatuhkan gerak pada kalimat yang tepat; tanpa itu gerak berlangsung sepanjang narasi scene.
+- `<Lapisan kedalaman>` di dalam Kamera: 0,5-0,8 untuk latar atau judul jauh, 1,2-1,5 untuk kartu di depan. Maksimal 3 lapisan.
+- Jangan: dorong + geser + miring sekaligus; tembus di dua scene berturut-turut; gerak kamera saat teks panjang sedang dibaca (dorong saja, ≤ 0,04); kamera pada scene yang karakternya sedang mode `hadap` (pilih salah satu).
+- Periksa gambar diam di awal dan akhir gerak: wajah, teks, dan label tidak terpotong tepi layar, tidak masuk zona logo atau jalur subtitle.

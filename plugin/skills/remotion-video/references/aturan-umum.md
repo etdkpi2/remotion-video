@@ -6,11 +6,12 @@ Baca seluruhnya sebelum membangun scene.
 - Pengguna hanya mengirim script dan mp3; SRT dibuat Claude dengan `scripts/buat_srt.py` (script diselaraskan ke jeda di mp3). Teks subtitle = narasi script yang diucapkan. VO adalah patokan isi dan durasi: kalimat script yang tidak ada di VO tidak dipakai, dan bila pengguna mengatakan VO menyimpang dari script, ikuti VO (koreksi pengguna). Bila pengguna kebetulan mengirim SRT sendiri, pakai waktunya, dan gabungkan potongan yang terpotong-potong menjadi per frasa.
 - Tabel waktu hasil `buat_srt.py` (dengan tanda CEK) ditunjukkan ke pengguna sebelum membangun scene. Itu PERKIRAAN untuk merancang scene. VO dan subtitle wajib akurat: waktu final selalu dari `npm run srt` (Whisper) di Codespace, yang wajib dijalankan di baris pemasangan; render ditolak sebelum itu.
 - Teks subtitle harus sama dengan yang diucapkan di VO. Bila `npm run srt` melaporkan PERLU DICEK, perbaiki `text` cue sesuai ucapan VO (ejaan tetap mengikuti script dan aturan bagian 6).
-- Subtitle boleh dimatikan atas pilihan pengguna (`ENABLE_SUBTITLE = false`); waktu tetap wajib diselaraskan.
+- Subtitle boleh dimatikan atas pilihan pengguna (`ENABLE_SUBTITLE = false`). Tanpa subtitle, penyelarasan Whisper tidak wajib (dilewati otomatis); waktu scene memakai perkiraan `buat_srt.py`, jadi tabel waktu tetap ditunjukkan dan dikoreksi bersama pengguna.
 - Tiap scene dimulai pada kata pertamanya di SRT hasil penyelarasan dan selesai pada kata terakhirnya. Total video = akhir suara + ekor 0,5 detik. Semua dihitung dari data (`src/data/video.json`), tanpa angka mati.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.
 - Teks di layar: kata sebelum ":" di script (Pita, Pill, Kartu, Sumber, Lencana, dan sejenisnya) adalah JENIS komponen, bukan teks. Tampilkan hanya teks setelah ":".
-- Transisi fade, push, dan iris memakai TransitionSeries lewat `kind` di video.json. Transisi lain (zoom-through, match cut, pan, mundur kamera) dibuat sebagai animasi di dalam scene dengan `kind: "cut"`.
+- Transisi fade, push, iris, banjir, tirai, dan lesat memakai TransitionSeries lewat `kind` di video.json. Transisi lain (tembus titik lewat `Kamera tembus`/`datang`, match cut, pan, mundur kamera) dibuat di dalam scene dengan `kind: "cut"`. Transisi besar (banjir, tirai, tembus) maksimal satu tiap 3 scene.
+- Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Logo dan subtitle tidak ikut kamera.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
 - Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
 - Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py`.
@@ -30,7 +31,11 @@ Baca seluruhnya sebelum membangun scene.
   Satu fokus pada satu waktu, tidak berulang-ulang, tidak berdenyut. Jangan meredupkan elemen lain. Maksimal 3 warna aksen per scene.
 - Kontras: objek berwarna di depan latar ramai diberi garis tepi putih 5 px; grafik diletakkan di atas kartu putih.
 - Panah dan diagram SELALU berlabel (label singkat di pangkal atau di samping panah, lewat `Teks`). Panah tidak boleh melewati atau menimpa label lain; belokkan dengan `lengkung` atau pindahkan labelnya.
-- Balon ucapan atau pikiran lewat komponen `Balon`, menempel ke tokoh (ujung ekor tepat di atas kepala), isi maks 8 kata.
+- Balon ucapan atau pikiran lewat komponen `Balon`, menempel ke tokoh (ujung ekor tepat di atas kepala), isi maks 8 kata. Percakapan dua tokoh atau lebih WAJIB lewat satu `BalonDialog` (isi berganti, ekor pindah ke pembicara), bukan beberapa `Balon`. Bentuk balon mengikuti gaya (tabel "Balon per gaya" di `references/panduan-gerak.md`). MAKSIMAL SATU balon di layar pada satu waktu (balon berikutnya masuk setelah yang sebelumnya keluar). Badan balon tidak boleh menutupi kepala atau badan karakter mana pun, dan tidak menimpa teks atau kotak lain.
+- Kotak, kartu, pita, dan judul berlatar TIDAK dimiringkan (`putar` 0), walau detail gaya menyebut "pita miring". Poin-poin yang setara (2-6 kotak) memakai `KotakSejajar`: ukuran sama, lurus, teks di tengah, jarak rata dalam grid. Elemen tidak boleh saling menimpa; beri jarak minimal 24 px.
+- Mulut karakter hanya bergerak pada karakter yang suaranya sesuai dengan VO (jenis kelamin sama; lihat `scripts/cek_suara.py` dan jawaban pengguna). Hanya SATU karakter bicara pada satu waktu; dalam dialog, `bicara={[[dari, sampai]]}` bergantian per kalimat. Karakter lain diam (tersenyum).
+- Benda di atas meja (monitor, laptop, berkas) berdiri TEPAT di permukaan meja. Layar komputer di depan memakai `MejaMonitor`, bukan objek monitor lepas. Meja dan monitor tidak berada di depan atau di belakang kepala karakter.
+- Aksesori karakter (topi, helm) adalah bagian karakter (`topi` pada `KarakterVektor`), bukan objek terpisah yang ditaruh di atas kepala.
 - Istilah asing (training, update, briefing, KPI) dicetak miring, termasuk di subtitle (lewat `istilahAsing` di video.json). Nama merek dan singkatan unit kerja tetap tegak.
 - Jangan pakai glyph di luar subset latin (misalnya panah): gambar sebagai SVG.
 - Jangan pakai Math.random (pakai `random("seed")` dari remotion) dan jangan pakai animasi CSS. Animasi hanya lewat useCurrentFrame, spring, interpolate.
@@ -38,7 +43,7 @@ Baca seluruhnya sebelum membangun scene.
 ## 2b. Elemen yang bisa diedit di Studio (WAJIB)
 - Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
 - Semua teks di layar (judul, pita, pill, kartu, label, angka) lewat komponen `Teks`. Jangan menulis teks langsung di `<div>` atau `<text>` SVG, kecuali teks dekoratif latar (mis. nomor bab samar).
-- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; balon ucapan atau pikiran lewat `Balon`; angka, grafik, label bagian benda, perbandingan, langkah, linimasa, dan jumlah ikon lewat komponen lapisan informatif (`references/panduan-informatif.md`).
+- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; balon ucapan atau pikiran lewat `Balon`, dialog lewat `BalonDialog`; angka, grafik, label bagian benda, perbandingan, langkah, linimasa, dan jumlah ikon lewat komponen lapisan informatif (`references/panduan-informatif.md`).
 - Setiap elemen ditulis sebagai elemen JSX TERPISAH langsung di scene, dengan `name` yang jelas dalam bahasa Indonesia (mis. `name="Judul scene 2"`, `name="Botol"`). Jangan membungkus beberapa elemen dalam satu komponen kelompok; jangan membuat elemen lewat `.map()` bila pengguna mungkin ingin menggesernya satu per satu.
 - Nilai yang bisa diedit (teks, x, y, ukuran, lebar, tinggi, masuk, keluar, warna) ditulis sebagai angka atau teks langsung (literal), bukan konstanta atau hasil hitungan, supaya Studio bisa menyimpannya. Konstanta boleh untuk `target` mode hadap dan titik Penunjuk.
 - Dekorasi latar (pola, gradasi, bentuk samar) boleh digabung dalam satu komponen latar.
@@ -82,6 +87,7 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 
 ## 9. Pemeriksaan sebelum mengirim
 - `tsc` sampai bersih.
+- `python3 scripts/cek_semua.py <folder proyek>` sampai HASIL bersih. Ini menjalankan `cek_waktu_baca.py` dan `cek_tata_letak.py` sekaligus, lalu memeriksa bahan (jumlah scene, cue, VO, logo, aset seragam, file gambar) dan kesalahan yang pernah terjadi (daftar di bawah). Jangan mengirim zip sebelum bersih.
 - Tabel awal tiap scene (detik) dan durasi total.
 - `python3 scripts/cek_waktu_baca.py <folder proyek>` tanpa KURANG; teks bertanda MANUAL (isi atau waktu berupa hitungan) diperiksa sendiri dengan aturan bagian 1.
 - Gambar diam hanya untuk 3-4 frame paling berisiko (scene paling ramai, scene dengan karakter menghadap objek, kartu foto, teks terpanjang, satu frame di tengah transisi). Periksa: zona logo, jalur subtitle y 960-1010 bersih, wajah karakter tidak tertutup, panah berlabel dan tidak menimpa label, zona aman karakter, karakter menghadap ke objek yang benar, penunjuk mengenai objeknya, teks bertumpuk, teks muat di kotaknya, keterangan kartu foto terbaca, kontras cukup, latar penuh. Perbaiki semua temuan dalam satu putaran.
@@ -91,7 +97,23 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Subtitle atau teks lain menutupi subjek, wajah, atau objek yang sedang ditunjuk.
   - Frame kosong atau latar polos sesaat di tengah transisi.
   - Balon atau label penunjuk yang tidak lagi mengenai sasarannya setelah kamera atau objek bergerak.
+  - Temuan `scripts/cek_tata_letak.py` (bertumpuk, menutupi karakter, miring, ukuran beda, dua balon, dua pembicara, monitor melayang): semua harus nol sebelum zip dikirim.
   - Ada lingkaran sorot, panah penunjuk, atau gerak fokus yang berulang dan berlebihan (hapus; fokus cukup satu gerak halus).
   - Kejadian penting (contoh salah, kejutan, angka kunci) lewat terlalu cepat untuk dipahami.
+- **Kesalahan yang pernah terjadi di video pengguna** (cegah sejak menulis scene, jangan menunggu pemeriksa):
+  - Subtitle terlambat atau tidak cocok dengan suara: waktu selalu dari VO (Whisper lewat `npm run srt`); Claude tidak mengisi `selaras`.
+  - Video lebih pendek atau lebih panjang dari VO: VO adalah patokan isi dan durasi.
+  - Teks terlalu cepat hilang: ikuti rumus waktu baca bagian 1.
+  - Lingkaran sorot dan panah penunjuk yang berlebihan: tidak dipakai lagi; fokus lewat satu gerak halus.
+  - Kotak teks atau balon miring: semua lurus (`putar` 0).
+  - Kotak sejajar beda ukuran: pakai `KotakSejajar` atau `lebarTetap` + `tinggi`.
+  - Teks atau balon menutupi wajah atau badan karakter.
+  - Dua balon tampil bersamaan, atau dialog memakai beberapa balon: pakai satu `BalonDialog`.
+  - Mulut karakter bergerak padahal suaranya bukan suaranya (pria vs wanita), atau dua karakter bicara bersamaan: `bicara` hanya pada rentang kalimat miliknya (cek dengan `scripts/cek_suara.py`).
+  - Monitor atau benda melayang: monitor selalu lewat `MejaMonitor`.
+  - Topi atau aksesori terpisah dari karakter: pakai prop `topi`/`kacamata` atau varian di `KarakterVektor.tsx`, jangan `Objek`.
+  - Logo di baju karakter digambar tiruan: minta file logo pengguna, pasang lewat `logoBaju`/`logoTopi`.
+  - Karakter baru dari gambar referensi dengan baju kedodoran atau proporsi berbeda: pakai badan bawaan yang pas, ubah warna dan detail saja.
+  - Logo tertimpa atau hilang; subtitle menimpa teks penting.
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.

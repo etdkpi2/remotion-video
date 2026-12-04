@@ -26,7 +26,8 @@ HURUF_PER_DETIK = 15
 JEDA = 1.5
 MIN_JUDUL = 4.0
 MIN_INFO = 3.0
-INFO = ('Angka', 'Grafik', 'LabelPenunjuk', 'Bandingkan', 'Ceklis', 'Linimasa', 'BarisanIkon')
+INFO = ('Angka', 'Grafik', 'LabelPenunjuk', 'Bandingkan', 'Ceklis', 'Linimasa', 'BarisanIkon',
+        'Rumus', 'KartuMelayang', 'JalurTitik', 'BentukBerubah', 'JudulEditorial')
 UKURAN_JUDUL = 72
 
 
@@ -118,6 +119,23 @@ def cek_info(jenis, attr, slot):
         return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', 'ok' if tahan >= perlu - 1e-6 else 'KURANG')
 
     mentah = attr['_mentah']
+    if jenis == 'JudulEditorial':
+        teks = (attr.get('tegas', '') + ' ' + attr.get('miring', '')).replace("'", '').replace('"', '')
+        return [baris(label, masuk + 0.95, max(MIN_JUDUL if (angka(attr.get('ukuran', '72')) or 72) >= UKURAN_JUDUL else 0, huruf(teks) / HURUF_PER_DETIK + JEDA))]
+    if jenis == 'Rumus':
+        ha = angka(attr.get('hasilAt')) if attr.get('hasilAt') else None
+        if ha is None:
+            return [(slot['id'], label, '-', '-', 'MANUAL')]
+        return [baris(label + ' (hasil)', ha + 1.2, MIN_INFO)]
+    if jenis in ('KartuMelayang', 'JalurTitik'):
+        kunci = 'teks' if jenis == 'KartuMelayang' else 'label'
+        hasil = []
+        for i, b in enumerate(re.finditer(r'\{([^{}]*?\bat:\s*([\d.]+)[^{}]*)\}', mentah)):
+            isi = ' '.join(re.findall(r"(?:%s|sub):\s*['\"]([^'\"]*)['\"]" % kunci, b.group(1)))
+            if not isi:
+                continue
+            hasil.append(baris(f'{label} #{i + 1}', float(b.group(2)) + 0.4, max(1.5, huruf(isi) / HURUF_PER_DETIK + JEDA)))
+        return hasil or [baris(label, masuk + 1.0, MIN_INFO)]
     if jenis in ('Ceklis', 'Linimasa'):
         kunci = 'teks' if jenis == 'Ceklis' else 'label'
         hasil = []

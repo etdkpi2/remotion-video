@@ -30,6 +30,7 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | X | Gambar Buku Panduan | teknis, tenang, terang | cara memakai alat, perakitan rak/display, langkah teknis | draf |
 | Y | Peta Jalur Kereta | terstruktur, informatif | alur barang, proses lintas bagian, tahapan bercabang | draf |
 | Z | Buku Pop-up Kertas | hangat, ceria, bercerita | budaya kerja, nilai perusahaan, karyawan baru | draf |
+| AA | Editorial Studio | modern, premium, tenang, terang | perhitungan biaya/target, proses kerja, peluncuran program | draf |
 
 Pedoman memilih:
 - Materi serius atau sanksi: hindari D (versi berwajah) dan I.

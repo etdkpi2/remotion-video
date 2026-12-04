@@ -1,6 +1,6 @@
 // Karakter vektor buatan Claude (SVG flat), dipakai bila pengguna TIDAK mengirim gambar karakter.
 // Bagian tubuh terpisah sehingga lengan bisa berganti pose dengan halus, mata berkedip, dan mulut bergerak
-// saat narasi berbicara (mengikuti waktu subtitle). Semua gerak tubuh tetap LAMBAT (panduan-gerak.md).
+// saat karakter ini diberi giliran bicara (`bicara`). Tanpa blush di pipi. Semua gerak tubuh tetap LAMBAT (panduan-gerak.md).
 import React, {forwardRef, useEffect, useState} from 'react';
 import {KotakEdit, angka} from './KotakEdit';
 import {Interactive, continueRender, delayRender, random, staticFile} from 'remotion';
@@ -14,7 +14,9 @@ export type PoseVektor = 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'be
 export type ModeVektor = 'diam' | 'goyang' | 'hadap';
 export type RambutVektor = 'pendek' | 'panjang' | 'kerudung' | 'cepol';
 /** 'biasa' = kemeja polos + tali kartu; 'toko' = seragam toko (lengan pendek, pita kuning-merah diagonal, badge nama, kartu jepit). */
-export type SeragamVektor = 'biasa' | 'toko' | 'blazer' | 'sweater';
+export type SeragamVektor = 'biasa' | 'toko' | 'blazer' | 'sweater' | 'satpam';
+/** Topi yang MENEMPEL di kepala (ikut angguk, balik, dan gerak badan). Jangan menggambar topi sebagai objek terpisah. */
+export type TopiVektor = 'tidak' | 'satpam' | 'pet' | 'helm';
 
 export type WarnaVektor = {
   kulit: string;
@@ -42,6 +44,7 @@ const WARNA_BAWAAN: WarnaVektor = {
 
 const WARNA_BLAZER: Partial<WarnaVektor> = {baju: '#26396F', celana: '#1D1D22', sepatu: '#2A2026', rambut: '#6B3A2A', tali: '#2F7FD8'};
 const WARNA_SWEATER: Partial<WarnaVektor> = {baju: '#4A3A7C', celana: '#2A2033', sepatu: '#231C26', rambut: '#1C1A1A', tali: '#2F7FD8'};
+const WARNA_SATPAM: Partial<WarnaVektor> = {baju: '#22304F', celana: '#1A2238', sepatu: '#111216', rambut: '#1C1A1A', aksen: '#E2B33C'};
 /** Aset khusus karakter berseragam (salin dari assets/karakter/ ke public/). */
 export const PIN_FILE = 'pin_cinta_karakter.png';
 export const LOGO_KARAKTER_FILE = 'logo_indomaret_karakter.png';
@@ -118,8 +121,25 @@ export type KarakterVektorProps = {
   mode?: {at: number; mode: ModeVektor; target?: Titik}[];
   /** Arah hadap saat tidak dalam mode hadap. Lengan "menunjuk" mengarah ke sisi ini. */
   hadap?: 'kiri' | 'kanan';
-  /** Mulut bergerak saat narasi berbicara (dari waktu subtitle). Matikan bila karakter ini bukan pembicara. */
-  bicara?: boolean;
+  /**
+   * Mulut bergerak mengikuti suara VO. Bawaan MATI (false): hanya karakter yang SUARANYA cocok dengan VO
+   * (jenis kelamin sama) yang diberi `bicara`. true = sepanjang scene; [[dari, sampai], ...] (detik scene) = hanya
+   * pada kalimat itu, untuk dialog bergantian. Dua karakter tidak pernah bicara pada detik yang sama.
+   */
+  bicara?: boolean | [number, number][];
+  /** Topi yang menempel di kepala: 'satpam' (topi pet satpam dengan lencana) atau 'pet'. */
+  topi?: TopiVektor;
+  /** Warna topi atau helm (bawaan: biru tua untuk satpam, warna baju untuk pet, kuning untuk helm). */
+  warnaTopi?: string;
+  /** Kacamata yang menempel di wajah (ikut angguk dan berbalik). */
+  kacamata?: boolean;
+  /**
+   * Logo di dada baju (seragam 'biasa' atau 'satpam'): nama file di public/, dari pengguna. JANGAN menggambar tiruan logo;
+   * minta file logonya ke pengguna. Logo tidak terbalik saat karakter berbalik.
+   */
+  logoBaju?: string;
+  /** Logo di depan topi atau helm: nama file di public/, dari pengguna. */
+  logoTopi?: string;
   masuk?: number;
   keluar?: number | null;
   garis?: boolean;
@@ -142,7 +162,7 @@ export const posisiTanganVektor = (x: number, y: number, tinggi: number, arah: '
   return {x: x + s * lx * k, y: y + ly * k};
 };
 
-const BADAN_TOKO = 'M -60 -772 Q -128 -760 -134 -730 Q -146 -560 -140 -380 Q 0 -364 140 -380 Q 146 -560 134 -730 Q 128 -760 60 -772 Q 0 -790 -60 -772 Z';
+const BADAN_TOKO = 'M -60 -772 Q -128 -760 -134 -730 Q -136 -560 -116 -390 Q 0 -378 116 -390 Q 136 -560 134 -730 Q 128 -760 60 -772 Q 0 -790 -60 -772 Z';
 
 const campurLengan = (a: Lengan, b: Lengan, k: number): Lengan => ({a1: lerp(a.a1, b.a1, k), a2: lerp(a.a2, b.a2, k)});
 
@@ -174,10 +194,10 @@ const LenganSvg: React.FC<{sisi: 1 | -1; l: Lengan; warna: WarnaVektor; ayun: nu
   }
   return (
     <g transform={`translate(${sisi * BAHU_X} ${BAHU_Y}) rotate(${r1})`}>
-      <rect x={-30} y={-10} width={60} height={LENGAN_ATAS + 20} rx={30} fill={warna.baju} />
+      <rect x={-27} y={-10} width={54} height={LENGAN_ATAS + 20} rx={27} fill={warna.baju} />
       <g transform={`translate(0 ${LENGAN_ATAS}) rotate(${r2})`}>
-        <rect x={-26} y={-8} width={52} height={LENGAN_BAWAH} rx={26} fill={warna.baju} />
-        {manset && <rect x={-27} y={LENGAN_BAWAH - 26} width={54} height={20} rx={8} fill={manset} />}
+        <rect x={-23} y={-8} width={46} height={LENGAN_BAWAH} rx={23} fill={warna.baju} />
+        {manset && <rect x={-24} y={LENGAN_BAWAH - 26} width={48} height={20} rx={8} fill={manset} />}
         <circle cx={0} cy={LENGAN_BAWAH + 10} r={28} fill={warna.kulit} />
       </g>
     </g>
@@ -211,7 +231,7 @@ const BadanKantor: React.FC<{jenis: 'blazer' | 'sweater'; warna: WarnaVektor; ce
     </g>
   );
   if (jenis === 'blazer') {
-    const badan = 'M -60 -772 Q -126 -762 -132 -728 Q -144 -560 -136 -372 Q 0 -360 136 -372 Q 144 -560 132 -728 Q 126 -762 60 -772 Q 0 -790 -60 -772 Z';
+    const badan = 'M -60 -772 Q -126 -762 -132 -728 Q -134 -560 -114 -380 Q 0 -368 114 -380 Q 134 -560 132 -728 Q 126 -762 60 -772 Q 0 -790 -60 -772 Z';
     return (
       <>
         <rect x={-30} y={-812} width={60} height={70} rx={20} fill={warna.kulit} />
@@ -229,17 +249,17 @@ const BadanKantor: React.FC<{jenis: 'blazer' | 'sweater'; warna: WarnaVektor; ce
         <path d="M -58 -772 L -46 -452 L -64 -452 L -96 -640 L -76 -664 L -92 -700 Z" fill={warna.baju} stroke={gelap} strokeWidth={4} strokeLinejoin="round" />
         <path d="M 58 -772 L 46 -452 L 64 -452 L 96 -640 L 76 -664 L 92 -700 Z" fill={warna.baju} stroke={gelap} strokeWidth={4} strokeLinejoin="round" />
         {/* saku */}
-        <path d="M -122 -470 L -72 -470 M 72 -470 L 122 -470" stroke={gelap} strokeWidth={4} strokeLinecap="round" />
+        <path d="M -112 -470 L -72 -470 M 72 -470 L 112 -470" stroke={gelap} strokeWidth={4} strokeLinecap="round" />
         {pin}
       </>
     );
   }
-  const badan = 'M -60 -770 Q -126 -762 -132 -728 Q -144 -560 -130 -400 Q 0 -388 130 -400 Q 144 -560 132 -728 Q 126 -762 60 -770 Q 0 -788 -60 -770 Z';
+  const badan = 'M -60 -770 Q -126 -762 -132 -728 Q -134 -560 -110 -404 Q 0 -392 110 -404 Q 134 -560 132 -728 Q 126 -762 60 -770 Q 0 -788 -60 -770 Z';
   return (
     <>
       <path d={badan} fill={warna.baju} />
       {/* karet bawah sweater */}
-      <path d="M -131 -428 Q 0 -416 131 -428 L 130 -400 Q 0 -388 -130 -400 Z" fill="rgba(0,0,0,0.16)" />
+      <path d="M -113 -430 Q 0 -418 113 -430 L 110 -404 Q 0 -392 -110 -404 Z" fill="rgba(0,0,0,0.16)" />
       {/* kemeja gelap di dalam leher sweater (di belakang leher) */}
       <path d="M -56 -774 Q 0 -732 56 -774 L 40 -796 L -40 -796 Z" fill="#3A3550" />
       <rect x={-30} y={-812} width={60} height={62} rx={20} fill={warna.kulit} />
@@ -264,7 +284,12 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   pose = [{at: -10, pose: 'turun'}],
   mode = [{at: -10, mode: 'goyang'}],
   hadap = 'kanan',
-  bicara = true,
+  bicara = false,
+  topi = 'tidak',
+  warnaTopi,
+  kacamata = false,
+  logoBaju,
+  logoTopi,
   masuk = 0,
   keluar,
   garis = false,
@@ -273,11 +298,15 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   seragam = 'biasa',
 }) => {
   const {t, slot} = useT();
-  useAsetSeragam(seragam === 'toko' ? [LOGO_KARAKTER_FILE, PIN_FILE] : seragam === 'blazer' || seragam === 'sweater' ? [PIN_FILE] : []);
+  useAsetSeragam([
+    ...(seragam === 'toko' ? [LOGO_KARAKTER_FILE, PIN_FILE] : seragam === 'blazer' || seragam === 'sweater' ? [PIN_FILE] : []),
+    ...(logoBaju ? [logoBaju] : []),
+    ...(logoTopi && topi !== 'tidak' ? [logoTopi] : []),
+  ]);
   const toko = seragam === 'toko';
   const kantor = seragam === 'blazer' || seragam === 'sweater';
-  const lebarKaki = seragam !== 'biasa';
-  const warna: WarnaVektor = {...WARNA_BAWAAN, ...(toko ? WARNA_TOKO : seragam === 'blazer' ? WARNA_BLAZER : seragam === 'sweater' ? WARNA_SWEATER : {}), ...(rambut === 'kerudung' ? {rambut: '#6B4E9B'} : {}), ...warnaProp};
+  const satpam = seragam === 'satpam';
+  const warna: WarnaVektor = {...WARNA_BAWAAN, ...(toko ? WARNA_TOKO : seragam === 'blazer' ? WARNA_BLAZER : seragam === 'sweater' ? WARNA_SWEATER : satpam ? WARNA_SATPAM : {}), ...(rambut === 'kerudung' ? {rambut: '#6B4E9B'} : {}), ...warnaProp};
 
   // --- pose lengan (peralihan halus) ---
   const urutPose = [...pose].sort((a, b) => a.at - b.at);
@@ -341,7 +370,8 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   }
 
   // --- mulut bicara: buka-tutup ±3 kali per detik, mengikuti subtitle ---
-  const kBicara = bicara ? sedangBicara(abs) : 0;
+  const dalamGiliran = bicara === true || (Array.isArray(bicara) && bicara.some(([a, b]) => t >= a && t <= b));
+  const kBicara = dalamGiliran ? sedangBicara(abs) : 0;
   const buka = kBicara * (0.35 + 0.65 * Math.abs(Math.sin(abs * Math.PI * 3.1)) * (0.7 + 0.3 * Math.sin(abs * 5.3)));
   // anggukan kepala pelan saat bicara
   const angguk = kBicara * Math.sin((2 * Math.PI * t) / 2.4) * 1.5;
@@ -423,10 +453,9 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
           <g transform={`scale(${cermin} 1)`}>
             {rambutBelakang}
             {/* kaki */}
-            <rect x={lebarKaki ? -88 : -80} y={-440} width={lebarKaki ? 80 : 70} height={420} rx={lebarKaki ? 18 : 30} fill={warna.celana} />
-            <rect x={lebarKaki ? 8 : 10} y={-440} width={lebarKaki ? 80 : 70} height={420} rx={lebarKaki ? 18 : 30} fill={warna.celana} />
-            <ellipse cx={-50} cy={-14} rx={58} ry={22} fill={warna.sepatu} />
-            <ellipse cx={50} cy={-14} rx={58} ry={22} fill={warna.sepatu} />
+            <path d="M -100 -430 L 100 -430 Q 102 -320 88 -36 L 14 -36 Q 10 -250 0 -322 Q -10 -250 -14 -36 L -88 -36 Q -102 -320 -100 -430 Z" fill={warna.celana} />
+            <path d="M -102 -4 Q -104 -40 -62 -42 L -22 -42 Q -10 -42 -10 -28 L -10 -4 Z" fill={warna.sepatu} />
+            <path d="M 102 -4 Q 104 -40 62 -42 L 22 -42 Q 10 -42 10 -28 L 10 -4 Z" fill={warna.sepatu} />
             {/* lengan kiri (di belakang badan) */}
             <LenganSvg sisi={-1} l={kiri} warna={warna} ayun={0} pendek={toko ? (cermin === -1 ? warna.pita2 : warna.baju) : undefined} manset={seragam === 'blazer' ? '#EEF3FA' : seragam === 'sweater' ? '#3B2D66' : undefined} />
             {/* badan + atribut (pin, logo, pita) tidak ikut dicerminkan: posisinya tetap di layar saat karakter berbalik.
@@ -475,15 +504,40 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
             ) : (
               <>
               {/* badan */}
-              <path d="M -125 -740 Q -135 -560 -110 -410 L 110 -410 Q 135 -560 125 -740 Q 0 -790 -125 -740 Z" fill={warna.baju} />
-              <rect x={-110} y={-440} width={220} height={34} rx={12} fill={warna.celana} />
+              <path d="M -125 -740 Q -128 -560 -104 -410 L 104 -410 Q 128 -560 125 -740 Q 0 -790 -125 -740 Z" fill={warna.baju} />
+              <rect x={-106} y={-440} width={212} height={32} rx={12} fill={satpam ? '#151515' : warna.celana} />
+              {satpam && <rect x={-20} y={-442} width={40} height={36} rx={5} fill={warna.aksen} />}
               {/* leher dan kerah */}
               <rect x={-30} y={-805} width={60} height={70} rx={20} fill={warna.kulit} />
-              <path d="M -48 -752 L 0 -700 L 48 -752" fill="none" stroke={warna.aksen} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
-              {/* tali dan kartu pengenal */}
-              <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.tali} strokeWidth={9} />
-              <rect x={-26} y={-602} width={52} height={66} rx={6} fill="#FFFFFF" />
-              <rect x={-16} y={-590} width={32} height={22} rx={3} fill={warna.baju} opacity={0.5} />
+              <path d="M -48 -752 L 0 -700 L 48 -752" fill="none" stroke={satpam ? '#151B2C' : warna.aksen} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+              {satpam ? (
+                <>
+                  {/* seragam satpam: kancing, epolet, lencana emas di dada kiri, papan nama di dada kanan */}
+                  <path d="M 0 -700 L 0 -425" stroke="#000" strokeOpacity={0.25} strokeWidth={5} />
+                  {[-650, -590, -530, -470].map((cy) => <circle key={cy} cx={8} cy={cy} r={5} fill={warna.aksen} />)}
+                  <rect x={-124} y={-756} width={56} height={16} rx={6} fill="#151B2C" transform="rotate(10 -96 -748)" />
+                  <rect x={68} y={-756} width={56} height={16} rx={6} fill="#151B2C" transform="rotate(-10 96 -748)" />
+                  <path d="M -88 -676 L -70 -686 L -52 -676 L -56 -642 Q -70 -630 -84 -642 Z" fill={warna.aksen} />
+                  <rect x={40} y={-670} width={60} height={18} rx={3} fill="#E9EDF3" />
+                  {logoBaju && (
+                    <g>
+                      <image href={staticFile(logoBaju)} x={38} y={-720} width={64} height={40} preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                  )}
+                </>
+              ) : (
+                <>
+                  {/* tali dan kartu pengenal */}
+                  <path d="M -30 -745 L 0 -600 L 30 -745" fill="none" stroke={warna.tali} strokeWidth={9} />
+                  <rect x={-26} y={-602} width={52} height={66} rx={6} fill="#FFFFFF" />
+                  <rect x={-16} y={-590} width={32} height={22} rx={3} fill={warna.baju} opacity={0.5} />
+                  {logoBaju && (
+                    <g>
+                      <image href={staticFile(logoBaju)} x={-108} y={-706} width={64} height={44} preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                  )}
+                </>
+              )}
               </>
             )}
             </g>
@@ -497,15 +551,51 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
               {rambut !== 'kerudung' && <circle cx={-110} cy={kepalaY + 10} r={20} fill={warna.kulit} />}
               {rambut !== 'kerudung' && <circle cx={110} cy={kepalaY + 10} r={20} fill={warna.kulit} />}
               {rambutDepan}
+              {topi === 'helm' && (
+                <>
+                  {/* helm proyek/gudang: kubah menutup ubun-ubun sampai pelipis, tulang tengah, dan pinggiran keliling */}
+                  <path d="M -124 -968 Q -132 -1082 0 -1086 Q 132 -1082 124 -968 Z" fill={warnaTopi ?? '#F2B705'} />
+                  <path d="M -18 -1084 Q 0 -1088 18 -1084 L 16 -972 L -16 -972 Z" fill="#000" opacity={0.12} />
+                  <path d="M -142 -970 Q 0 -990 142 -970 Q 138 -950 0 -948 Q -138 -950 -142 -970 Z" fill={warnaTopi ?? '#F2B705'} />
+                  <path d="M -142 -970 Q 0 -990 142 -970 Q 138 -950 0 -948 Q -138 -950 -142 -970 Z" fill="#000" opacity={0.15} />
+                  {logoTopi && (
+                    <g transform={`scale(${cermin} 1)`}>
+                      <image href={staticFile(logoTopi)} x={-44} y={-1044} width={88} height={48} preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                  )}
+                </>
+              )}
+              {topi !== 'tidak' && topi !== 'helm' && rambut !== 'kerudung' && (
+                <>
+                  {/* topi pet: mahkota menutup ubun-ubun, pita, dan pet (visor) di atas alis */}
+                  <path d="M -112 -980 Q -118 -1058 0 -1062 Q 118 -1058 112 -980 Z" fill={warnaTopi ?? (topi === 'satpam' ? '#22304F' : warna.baju)} />
+                  <rect x={-114} y={-994} width={228} height={18} rx={6} fill={topi === 'satpam' ? '#151B2C' : 'rgba(0,0,0,0.25)'} />
+                  <path d="M -104 -978 Q 0 -990 104 -978 Q 96 -962 0 -958 Q -96 -962 -104 -978 Z" fill="#111216" />
+                  {logoTopi ? (
+                    <g transform={`scale(${cermin} 1)`}>
+                      <image href={staticFile(logoTopi)} x={-36} y={-1050} width={72} height={44} preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                  ) : (
+                    topi === 'satpam' && <path d="M 0 -1046 L 15 -1034 L 12 -1012 L 0 -1005 L -12 -1012 L -15 -1034 Z" fill="#E2B33C" />
+                  )}
+                </>
+              )}
               {/* alis */}
               <path d="M -62 -950 Q -42 -962 -22 -952" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
               <path d="M 22 -952 Q 42 -962 62 -950" fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
               {/* mata (kedip = tinggi elips mengecil) */}
               <ellipse cx={-42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
               <ellipse cx={42} cy={-912} rx={11} ry={Math.max(1.5, 15 * (1 - kedip))} fill="#2A2224" />
-              {/* pipi */}
-              <ellipse cx={-70} cy={-870} rx={20} ry={11} fill="#F08C8C" opacity={0.45} />
-              <ellipse cx={70} cy={-870} rx={20} ry={11} fill="#F08C8C" opacity={0.45} />
+              {kacamata && (
+                <g fill="rgba(255,255,255,0.18)" stroke="#1E1E24" strokeWidth={7} strokeLinejoin="round">
+                  {/* kacamata menempel di wajah: dua lensa, jembatan, dan gagang ke telinga */}
+                  <rect x={-78} y={-940} width={68} height={54} rx={18} />
+                  <rect x={10} y={-940} width={68} height={54} rx={18} />
+                  <path d="M -10 -918 Q 0 -926 10 -918" fill="none" />
+                  <path d="M -78 -920 L -108 -926" fill="none" />
+                  <path d="M 78 -920 L 108 -926" fill="none" />
+                </g>
+              )}
               {/* mulut: senyum saat diam, terbuka saat bicara */}
               {buka > 0.05 ? (
                 <ellipse cx={0} cy={-848} rx={24 - 4 * buka} ry={4 + 16 * buka} fill="#7A2E2E" />

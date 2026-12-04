@@ -7,6 +7,18 @@ import {pop, ramp} from '../anim';
 import {C, FONT_JUDUL} from '../theme';
 import {angka, tulisan, warnaBidang} from './KotakEdit';
 import {denganMiring} from './miring';
+import type {BentukBalon} from './BalonDialog';
+
+/** Tampilan badan balon per bentuk (dipilih mengikuti gaya video, lihat panduan-gerak.md "Balon per gaya"). */
+export const RUPA_BALON: Record<BentukBalon, {radius: number | string; garis: number; bayang: string; tembus?: number}> = {
+  bulat: {radius: 28, garis: 5, bayang: '0 8px 20px rgba(0,0,0,0.15)'},
+  pil: {radius: 999, garis: 5, bayang: '0 8px 20px rgba(0,0,0,0.15)'},
+  kotak: {radius: 6, garis: 5, bayang: '0 6px 0 rgba(0,0,0,0.18)'},
+  komik: {radius: 14, garis: 7, bayang: '8px 8px 0 #111111'},
+  awan: {radius: 60, garis: 5, bayang: '0 8px 20px rgba(0,0,0,0.12)'},
+  catatan: {radius: 4, garis: 0, bayang: '0 10px 24px rgba(0,0,0,0.18)'},
+  kaca: {radius: 26, garis: 2, bayang: '0 12px 30px rgba(0,0,0,0.20)', tembus: 0.86},
+};
 
 export type BalonProps = {
   /** Isi balon (singkat, santai). Istilah asing ditandai *kata*. */
@@ -15,6 +27,8 @@ export type BalonProps = {
   x: number;
   y: number;
   jenis?: 'ucapan' | 'pikiran';
+  /** Bentuk badan balon, mengikuti gaya video. Default 'bulat'. */
+  bentuk?: BentukBalon;
   /** Letak badan balon terhadap ujung ekor. */
   sisi?: 'kiri' | 'kanan' | 'tengah';
   lebar?: number;
@@ -31,7 +45,7 @@ const TINGGI_EKOR = 46;
 
 const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
   (
-    {teks, x, y, jenis = 'ucapan', sisi = 'kanan', lebar = 420, ukuran = 32, warna = C.ink, latar = '#FFFFFF', garis = '#1B2430', masuk = 0, keluar, style},
+    {teks, x, y, jenis = 'ucapan', bentuk = 'bulat', sisi = 'kanan', lebar = 420, ukuran = 32, warna = C.ink, latar = '#FFFFFF', garis = '#1B2430', masuk = 0, keluar, style},
     ref,
   ) => {
     const {t} = useT();
@@ -42,6 +56,8 @@ const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
     // badan balon: geser horizontal relatif ujung ekor
     const geserX = sisi === 'kanan' ? -lebar * 0.22 : sisi === 'kiri' ? -lebar * 0.78 : -lebar / 2;
     const asalX = -geserX; // titik ekor di dalam kotak
+    const rupa = RUPA_BALON[bentuk];
+    const tebal = rupa.garis;
     return (
       <div
         ref={ref}
@@ -50,7 +66,7 @@ const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
           left: x + geserX,
           bottom: 1080 - y + TINGGI_EKOR,
           width: lebar,
-          opacity: vis,
+          opacity: vis * (rupa.tembus ?? 1),
           transform: `translateY(${ay}px) scale(${0.6 + 0.4 * inK})`,
           transformOrigin: `${asalX}px calc(100% + ${TINGGI_EKOR}px)`,
           ...style,
@@ -59,8 +75,8 @@ const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
         <div
           style={{
             background: latar,
-            border: `5px solid ${garis}`,
-            borderRadius: jenis === 'pikiran' ? 60 : 28,
+            border: tebal > 0 ? `${tebal}px solid ${garis}` : 'none',
+            borderRadius: jenis === 'pikiran' ? Math.max(60, typeof rupa.radius === 'number' ? rupa.radius : 60) : rupa.radius,
             padding: `${Math.round(ukuran * 0.55)}px ${Math.round(ukuran * 0.75)}px`,
             fontFamily: FONT_JUDUL,
             fontWeight: 700,
@@ -68,7 +84,7 @@ const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
             lineHeight: 1.25,
             color: warna,
             textAlign: 'center',
-            boxShadow: '0 8px 20px rgba(0,0,0,0.15)',
+            boxShadow: rupa.bayang,
           }}
         >
           {denganMiring(teks)}
@@ -78,8 +94,8 @@ const BalonInner = forwardRef<HTMLDivElement, BalonProps>(
             <path
               d={`M ${60 - 18} -6 L ${60} ${TINGGI_EKOR} L ${60 + 18} -6`}
               fill={latar}
-              stroke={garis}
-              strokeWidth={5}
+              stroke={tebal > 0 ? garis : latar}
+              strokeWidth={Math.max(tebal, 1)}
               strokeLinejoin="round"
             />
           ) : (

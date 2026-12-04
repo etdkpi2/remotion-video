@@ -33,8 +33,12 @@ export type TeksProps = {
   /** Garis aksen di kiri kotak atau di bawah teks. */
   garisKiri?: string;
   garisBawah?: string;
-  /** Putaran kotak (derajat), mis. -3 untuk pita miring. */
+  /** Putaran kotak (derajat). Bawaan 0. Kotak, kartu, dan pita TIDAK dimiringkan (keputusan pengguna 1.6.3). */
   putar?: number;
+  /** Kotak selebar `lebar` persis (bukan menyesuaikan isi). Pakai untuk kotak yang sejajar supaya ukurannya sama. */
+  lebarTetap?: boolean;
+  /** Tinggi kotak tetap (px); teks di tengah tegak. Pakai bersama lebarTetap untuk deretan kotak yang sama besar. */
+  tinggi?: number;
   masuk?: number;
   keluar?: number | null;
   animasi?: MasukTeks;
@@ -63,6 +67,8 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
       garisKiri,
       garisBawah,
       putar = 0,
+      lebarTetap = false,
+      tinggi,
       masuk = 0,
       keluar,
       animasi = 'geser',
@@ -91,6 +97,7 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
           left: x,
           top: y,
           maxWidth: lebar,
+          width: lebarTetap ? lebar : undefined,
           opacity: vis,
           transform: `translate(${geser}px, ${ay}px) rotate(${putar}deg) scale(${skala})`,
           transformOrigin: rata === 'center' ? '50% 50%' : '0% 50%',
@@ -112,6 +119,9 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
             padding: pad ? `${pad * 0.6}px ${pad}px` : 0,
             boxShadow: bayangan ? '0 10px 28px rgba(0,0,0,0.18)' : undefined,
             borderLeft: garisKiri ? `10px solid ${garisKiri}` : undefined,
+            ...(tinggi
+              ? {height: tinggi, boxSizing: 'border-box' as const, display: 'flex', alignItems: 'center', justifyContent: rata === 'center' ? 'center' : rata === 'right' ? 'flex-end' : 'flex-start'}
+              : {}),
           }}
         >
           {tampil}
@@ -133,7 +143,8 @@ export const Teks = Interactive.create({
     lebar: angka(800, 'Lebar maksimal (px)', 1, 40, 1700),
     ukuran: angka(48, 'Ukuran huruf (px)', 1, 16, 220),
     warna: warnaBidang('#FFFFFF', 'Warna huruf'),
-    putar: angka(0, 'Putar (derajat)', 0.5, -45, 45),
+    putar: angka(0, 'Putar (derajat, sebaiknya 0)', 0.5, -45, 45),
+    tinggi: angka(null, 'Tinggi kotak tetap (kosong = otomatis)', 1, 40, 900),
     masuk: angka(0, 'Detik muncul', 0.05),
     keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
   },
