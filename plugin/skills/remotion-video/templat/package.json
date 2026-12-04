@@ -3,8 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Main out/video.mp4",
+    "dev": "node scripts/srt-presisi.mjs --pastikan && remotion studio src/index.ts --force-new",
+    "render": "node scripts/srt-presisi.mjs --pastikan && remotion render src/index.ts Main out/video.mp4",
     "typecheck": "tsc --noEmit",
     "srt": "node scripts/srt-presisi.mjs"
   },

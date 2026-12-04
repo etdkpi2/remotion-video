@@ -1,6 +1,6 @@
 # Templat proyek Remotion (kode dasar)
 
-Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 4 rambut, 4 pakaian termasuk seragam toko dan kantor, bicara, hadap), LatarKantor (10 varian), Objek, Penunjuk, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 4 rambut, 4 pakaian termasuk seragam toko dan kantor, bicara, hadap), LatarKantor (10 varian), Objek, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
 
 ## Boleh / harus diganti per video
 - `src/data/video.json`: data video. WAJIB diisi dari hasil `scripts/buat_srt.py` (skema di bawah). SRT tidak diminta dari pengguna.
@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/Penunjuk.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `scripts/srt-presisi.mjs`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -56,15 +56,18 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
   - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
   - `rambut`: `pendek` (bawaan), `panjang`, `cepol`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
-  - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan untuk `dari` pada Penunjuk.
+  - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan (mis. untuk menaruh benda di tangan).
 - `<LatarKantor varian palet />`: latar perkantoran SVG 1920x1080 (10 varian, lihat `VARIAN_KANTOR`), diletakkan paling bawah di scene. Wajib untuk karakter `blazer` dan `sweater`.
-- `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 8%.
+- `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 5% lalu kembali; jaga `sampai - dari` ≤ 1,5 detik. Ini satu-satunya cara menyorot objek (tidak ada lingkaran sorot atau panah).
 - `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.
-- `<Penunjuk jenis ke dari r muncul hilang warna tebal lengkung />`: `panah` (melengkung, dari tangan ke objek), `lingkaran` (sorot di sekitar `ke`, jari-jari `r`), `garis` (putus-putus). Warna default `C.accent`.
 - Aturan lengkap: `references/panduan-aset-gambar.md` dan `references/panduan-gerak.md`.
 
-## Waktu subtitle lebih presisi (opsional, di Codespace)
-`npm run srt` memasang whisper.cpp dan model `small` (sekali, unduhan ±500 MB), mentranskripsi `public/vo.mp3`, lalu menyelaraskan kata-kata script ke waktu kata Whisper. Hasilnya menimpa `cues` di `src/data/video.json` dan menulis `subtitle.srt`. Teks tetap dari script. Model lain: `WHISPER_MODEL=medium npm run srt`. Cue dengan kecocokan rendah dilaporkan untuk dicek.
+## Penyelarasan subtitle dengan VO (WAJIB, di Codespace)
+`npm run srt` memasang whisper.cpp dan model `small` (sekali, unduhan ±500 MB), mentranskripsi `public/vo.mp3`, menggabungkan token menjadi kata dengan waktu DTW, lalu menyelaraskan kata-kata script ke waktu kata Whisper. Hasilnya menimpa `cues` di `src/data/video.json`, menulis `subtitle.srt`, dan mengisi `selaras` (ukuran vo.mp3, model, tanggal). Teks tetap dari script. Model lain: `WHISPER_MODEL=medium npm run srt`.
+- Cue dengan kecocokan < 80% dilaporkan sebagai PERLU DICEK beserta kata yang terdengar (juga di `laporan-subtitle.txt`). Koreksi `text` cue itu agar sama dengan ucapan VO (abaikan salah dengar Whisper yang jelas), lalu jalankan lagi.
+- `npm run dev` dan `npm run render` menjalankan `srt-presisi.mjs --pastikan` dulu (dilewati bila `selaras.voBytes` sama dengan ukuran vo.mp3).
+- Tanpa `selaras`, Studio menampilkan pita merah dan render `Main` ditolak. Claude TIDAK mengisi `selaras` sendiri. Gambar diam untuk pemeriksaan Claude: awali dengan `REMOTION_TANPA_SELARAS=1`.
+- Tanpa subtitle: `ENABLE_SUBTITLE = false` di `src/flags.ts`. Penyelarasan tetap wajib karena waktu scene dihitung dari cue.
 
 ## SFX dan logo
 - SFX: `[{ "at": detik, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3 }]` (durasi opsional), file di `public/sfx/`. Lihat `references/sfx-peta.md`.
@@ -79,6 +82,6 @@ src/     (semua file di templat ini, scene sudah diganti)
 
 ## Catatan uji
 - Bila font Google tidak bisa dimuat di ruang kerja (jaringan diblokir), saat membuat gambar diam pakai salinan proyek sementara dengan `fonts.ts` yang hanya mengekspor nama font sistem (`'Montserrat'`, `'Poppins'`). Jangan mengubah `fonts.ts` di zip.
-- Gambar uji: `npx remotion still src/index.ts Main out/fN.png --frame=N --scale=0.5`. Jangan merender video.
+- Gambar uji: `REMOTION_TANPA_SELARAS=1 npx remotion still src/index.ts Main out/fN.png --frame=N --scale=0.5`. Jangan merender video.
 - Bila unduhan Chrome Headless Shell diblokir, pakai Chrome yang sudah ada: tambahkan `--browser-executable=/usr/bin/google-chrome` (atau jalur Chromium lain).
 - Pada skala 0,5 spasi subtitle tampak hilang karena pengecilan. Itu bukan kesalahan: periksa subtitle dengan potongan frame skala 1.

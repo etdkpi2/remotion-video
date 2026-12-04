@@ -1,6 +1,8 @@
-// Mode presisi (opsional): menyelaraskan ulang waktu subtitle dengan Whisper di Codespace.
+// WAJIB sebelum preview dan render: menyelaraskan waktu subtitle dan scene dengan suara VO (Whisper, di Codespace).
 // Teks subtitle TETAP dari src/data/video.json (script); Whisper hanya dipakai untuk mencari waktu tiap kata.
-// Jalankan:  npm run srt
+// Jalankan:  npm run srt          (paksa selaraskan ulang)
+//            npm run srt -- --pastikan   (lewati bila sudah selaras dengan vo.mp3 yang sama; dipakai npm run dev/render)
+// Waktu kata diambil dari stempel DTW Whisper (lebih tepat daripada offset segmen), potongan token digabung jadi kata utuh.
 // Sekali pertama: memasang whisper.cpp (~1-2 menit) dan mengunduh model "small" (~470 MB).
 // Hasil: src/data/video.json (waktu cue diperbarui) dan subtitle.srt, plus laporan kalimat yang perlu dicek.
 // Sebelum menimpa, video.json lama disimpan sebagai src/data/video.sebelum-srt.json. Bila hasil tidak wajar, video.json tidak diubah.
@@ -13,10 +15,44 @@ const VIDEO = path.join(ROOT, 'src/data/video.json');
 const WHISPER_DIR = path.join(ROOT, 'whisper.cpp');
 const WHISPER_VERSION = '1.5.5';
 const MODEL = process.env.WHISPER_MODEL || 'small';
-const LEAD = 0.05, TAIL = 0.2, MIN_TAMPIL = 1.8, GAP_MIN = 0.07;
+// LEAD: subtitle muncul 0,15 s SEBELUM kata pertama diucapkan (tidak pernah terlambat dari suara).
+const LEAD = 0.15, TAIL = 0.2, MIN_TAMPIL = 1.8, GAP_MIN = 0.07, MAX_CHARS = 70;
 
 const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^0-9a-z]+/g, ' ').trim();
 const kataDari = (s) => norm(s).split(/\s+/).filter(Boolean);
+
+/**
+ * Gabungkan token Whisper menjadi kata utuh. Token yang tidak diawali spasi adalah lanjutan kata sebelumnya
+ * ("ber" + "jalan" = "berjalan"). Awal kata = stempel DTW token pertama (bila ada), akhir = offset token terakhir.
+ * items: transcription dari whisper.cpp (tokenLevelTimestamps), masing-masing {text, offsets:{from,to}, tokens:[{t_dtw}]} dalam ms / 10 ms.
+ */
+export const kataDariToken = (items) => {
+  const kata = [];
+  for (const it of items) {
+    const teks = it.text ?? '';
+    if (!teks.trim() || /^\s*\[_?[A-Z_]+.*\]\s*$/.test(teks)) continue;
+    const dtw = it.tokens?.[0]?.t_dtw;
+    const mulai = dtw !== undefined && dtw >= 0 ? dtw / 100 : it.offsets.from / 1000;
+    const selesai = it.offsets.to / 1000;
+    const baru = kata.length === 0 || /^\s/.test(teks) || !norm(kata[kata.length - 1].raw);
+    if (baru) kata.push({raw: teks.trim(), start: mulai, end: Math.max(selesai, mulai)});
+    else {
+      const k = kata[kata.length - 1];
+      k.raw += teks;
+      k.end = Math.max(k.end, selesai);
+    }
+  }
+  // Pecah lagi bila satu "kata" berisi beberapa kata setelah dinormalkan (mis. "pt.indomaret"); bagi waktunya rata.
+  const hasil = [];
+  kata.forEach((k, i) => {
+    const ws = kataDari(k.raw);
+    if (!ws.length) return;
+    const akhir = i + 1 < kata.length ? Math.min(k.end, Math.max(kata[i + 1].start, k.start + 0.05)) : k.end;
+    const lama = Math.max(0.05, akhir - k.start) / ws.length;
+    ws.forEach((w, j) => hasil.push({w, start: k.start + j * lama, end: k.start + (j + 1) * lama}));
+  });
+  return hasil;
+};
 
 /** Selaraskan kata script dengan kata Whisper (Needleman-Wunsch), kembalikan waktu per cue. */
 export const selaraskan = (cues, kataWhisper) => {
@@ -45,15 +81,71 @@ export const selaraskan = (cues, kataWhisper) => {
     return {
       ...c,
       cocok: idx.length ? cocok.length / idx.length : 0,
+      kataMulai: idx.map((k) => (peta[k] >= 0 ? B[peta[k]].start : null)),
       from: cocok.length ? B[Math.min(...cocok)].start : null,
       to: cocok.length ? B[Math.max(...cocok)].end : null,
     };
   });
 };
 
-/** Aturan tampil: muncul 0,05 s sebelum, hilang 0,2 s sesudah, minimal 1,8 s, celah < 0,4 s disambung. */
-export const aturTampil = (cues, durasi) => {
-  // isi cue yang tidak cocok dengan interpolasi dari tetangga
+const SAMBUNG = ['yang', 'dan', 'karena', 'untuk', 'dengan', 'atau', 'tetapi', 'tapi', 'saat', 'jika', 'ketika', 'agar', 'sehingga', 'bahwa', 'sampai'];
+
+/** Titik potong (indeks kata) untuk teks > MAX_CHARS: sebelum kata sambung terdekat dari tengah, atau spasi terdekat. Sama dengan subtitles.ts. */
+const titikPotong = (words) => {
+  const text = words.join(' ');
+  const mid = text.length / 2;
+  let best = -1, bestDist = Infinity, pos = 0;
+  words.forEach((w, i) => {
+    if (i > 0 && SAMBUNG.includes(w.toLowerCase().replace(/[^a-z]/g, '')) && Math.abs(pos - mid) < bestDist) {
+      best = i;
+      bestDist = Math.abs(pos - mid);
+    }
+    pos += w.length + 1;
+  });
+  if (best < 0) {
+    pos = 0;
+    words.forEach((w, i) => {
+      if (i > 0 && Math.abs(pos - mid) < bestDist) {
+        best = i;
+        bestDist = Math.abs(pos - mid);
+      }
+      pos += w.length + 1;
+    });
+  }
+  return best;
+};
+
+/**
+ * Pecah cue yang terlalu panjang untuk satu baris MEMAKAI WAKTU KATA dari Whisper, supaya potongan kedua muncul
+ * tepat saat kata pertamanya diucapkan (bukan dibagi rata menurut jumlah huruf, yang bisa membuatnya terlambat).
+ */
+export const pecahPanjang = (cues) =>
+  cues.flatMap((c) => {
+    const words = c.text.split(' ').filter(Boolean);
+    if (c.text.length <= MAX_CHARS || words.length < 2 || c.from === null) return [c];
+    // waktu tiap kata teks = waktu kata ternormalisasi pertamanya
+    const mulai = [];
+    let k = 0;
+    words.forEach((w) => {
+      const n = kataDari(w).length;
+      mulai.push(n ? c.kataMulai?.[k] ?? null : null);
+      k += n;
+    });
+    const pecah = (ws, ms, from, to) => {
+      const text = ws.join(' ');
+      if (text.length <= MAX_CHARS || ws.length < 2) return [{...c, text, from, to}];
+      const i = titikPotong(ws);
+      const total = text.length;
+      const kira = from + ((ws.slice(0, i).join(' ').length + 1) / total) * (to - from);
+      const t = ms[i] !== null && ms[i] > from && ms[i] < to ? ms[i] : kira;
+      return [...pecah(ws.slice(0, i), ms.slice(0, i), from, t), ...pecah(ws.slice(i), ms.slice(i), t, to)];
+    };
+    return pecah(words, mulai, c.from, c.to);
+  });
+
+/** Aturan tampil: muncul 0,15 s sebelum, hilang 0,2 s sesudah, minimal 1,8 s, celah < 0,4 s disambung. */
+/** Isi cue yang tidak ditemukan di suara dengan interpolasi dari tetangga. */
+export const isiKosong = (cues, durasi) => {
   cues.forEach((c, i) => {
     if (c.from === null) {
       const prev = cues.slice(0, i).reverse().find((x) => x.to !== null);
@@ -62,6 +154,10 @@ export const aturTampil = (cues, durasi) => {
       c.to = next ? Math.max(c.from + 0.5, next.from - 0.1) : Math.min(durasi, c.from + 2);
     }
   });
+  return cues;
+};
+
+export const aturTampil = (cues, durasi) => {
   cues.forEach((c, i) => {
     const nxt = i + 1 < cues.length ? cues[i + 1].from - LEAD : durasi;
     c.from = Math.max(0, c.from - LEAD);
@@ -127,15 +223,27 @@ const tulisSrt = (cues, istilah, file) => {
   fs.writeFileSync(file, isi);
 };
 
+const ukuranVo = (video) => {
+  try {
+    return fs.statSync(path.join(ROOT, 'public', video.voFile)).size;
+  } catch {
+    return null;
+  }
+};
+
 const main = async () => {
   const video = JSON.parse(fs.readFileSync(VIDEO, 'utf8'));
+  if (process.argv.includes('--pastikan') && video.selaras && video.selaras.voBytes === ukuranVo(video)) {
+    console.log(`Subtitle sudah selaras dengan ${video.voFile} (${video.selaras.tanggal}). Lanjut.`);
+    return;
+  }
   let kata;
   const uji = process.argv.indexOf('--uji');
   if (uji > 0) {
     // uji tanpa Whisper: file JSON [{w, start, end}] (detik)
     kata = JSON.parse(fs.readFileSync(process.argv[uji + 1], 'utf8')).map((k) => ({...k, w: norm(k.w)}));
   } else {
-    const {installWhisperCpp, downloadWhisperModel, transcribe, toCaptions} = await import('@remotion/install-whisper-cpp');
+    const {installWhisperCpp, downloadWhisperModel, transcribe} = await import('@remotion/install-whisper-cpp');
     console.log('1/4 Memasang whisper.cpp (sekali saja)...');
     await installWhisperCpp({to: WHISPER_DIR, version: WHISPER_VERSION});
     console.log(`2/4 Mengunduh model ${MODEL} (sekali saja)...`);
@@ -152,10 +260,7 @@ const main = async () => {
       tokenLevelTimestamps: true,
       language: 'id',
     });
-    const {captions} = toCaptions({whisperCppOutput: out});
-    kata = captions
-      .flatMap((c) => kataDari(c.text).map((w) => ({w, start: c.startMs / 1000, end: c.endMs / 1000})))
-      .filter((k) => k.w);
+    kata = kataDariToken(out.transcription);
   }
   // Durasi suara yang sebenarnya (mp3 bisa sudah diganti setelah proyek dibuat).
   if (uji < 0) {
@@ -168,8 +273,9 @@ const main = async () => {
   }
   // Kata Whisper di luar durasi suara (halusinasi di akhir) dibuang.
   kata = kata.filter((k) => k.start < video.voDuration && k.end > 0);
-  const hasil = rapikan(aturTampil(selaraskan(video.cues, kata), video.voDuration), video.voDuration);
-  const cek = hasil.filter((c) => c.cocok < 0.5);
+  const selaras = selaraskan(video.cues, kata);
+  const hasil = rapikan(aturTampil(pecahPanjang(isiKosong(selaras, video.voDuration)), video.voDuration), video.voDuration);
+  const cek = hasil.filter((c) => c.cocok < 0.8);
   const salah = periksaScene(video.scenes, hasil);
   // Script lebih panjang dari suara: cue-cue terakhir tidak ditemukan sama sekali di suara.
   let akhirCocok = -1;
@@ -194,12 +300,25 @@ const main = async () => {
   const cadangan = path.join(ROOT, 'src/data/video.sebelum-srt.json');
   if (!fs.existsSync(cadangan)) fs.copyFileSync(VIDEO, cadangan);
   video.cues = hasil.map(({scene, from, to, text}) => ({scene, from: +from.toFixed(3), to: +to.toFixed(3), text}));
+  if (uji < 0) video.selaras = {voBytes: ukuranVo(video), model: MODEL, tanggal: new Date().toISOString().slice(0, 16).replace('T', ' ')};
   fs.writeFileSync(VIDEO, JSON.stringify(video, null, 1) + '\n');
   tulisSrt(video.cues, video.istilahAsing || [], path.join(ROOT, 'subtitle.srt'));
   console.log(`Selesai: ${video.cues.length} subtitle diselaraskan -> src/data/video.json dan subtitle.srt`);
   if (cek.length) {
-    console.log('PERLU DICEK (suara mungkin berbeda dari script):');
-    cek.forEach((c) => console.log(`  scene ${c.scene}: "${c.text}" (cocok ${Math.round(c.cocok * 100)}%)`));
+    // Teks subtitle harus sama dengan yang diucapkan. Tampilkan yang terdengar agar teks bisa dikoreksi.
+    const laporan = ['PERLU DICEK: teks subtitle mungkin berbeda dari yang diucapkan di VO.'];
+    cek.forEach((c) => {
+      const dengar = kata.filter((k) => k.start >= c.from - 0.1 && k.start < c.to).map((k) => k.w).join(' ');
+      laporan.push(`  scene ${c.scene} ${c.from.toFixed(1)}-${c.to.toFixed(1)} s (cocok ${Math.round(c.cocok * 100)}%)`);
+      laporan.push(`    subtitle : ${c.text}`);
+      laporan.push(`    terdengar: ${dengar || '(tidak terdengar)'}`);
+    });
+    laporan.push('Kirim daftar ini ke Claude untuk dikoreksi (Whisper bisa salah dengar; yang benar adalah suara VO).');
+    console.log(laporan.join('\n'));
+    fs.writeFileSync(path.join(ROOT, 'laporan-subtitle.txt'), laporan.join('\n') + '\n');
+  } else {
+    console.log('Semua subtitle cocok dengan suara VO.');
+    fs.rmSync(path.join(ROOT, 'laporan-subtitle.txt'), {force: true});
   }
 };
 

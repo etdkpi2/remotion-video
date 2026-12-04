@@ -4,7 +4,9 @@ Baca seluruhnya sebelum membangun scene.
 
 ## 1. Waktu dan teks
 - Pengguna hanya mengirim script dan mp3; SRT dibuat Claude dengan `scripts/buat_srt.py` (script diselaraskan ke jeda di mp3). Teks subtitle = narasi script yang diucapkan. VO adalah patokan isi dan durasi: kalimat script yang tidak ada di VO tidak dipakai, dan bila pengguna mengatakan VO menyimpang dari script, ikuti VO (koreksi pengguna). Bila pengguna kebetulan mengirim SRT sendiri, pakai waktunya, dan gabungkan potongan yang terpotong-potong menjadi per frasa.
-- Tabel waktu hasil `buat_srt.py` (dengan tanda CEK) ditunjukkan ke pengguna sebelum membangun scene. Untuk waktu per kata yang lebih presisi, pengguna boleh menjalankan `npm run srt` (Whisper) di Codespace.
+- Tabel waktu hasil `buat_srt.py` (dengan tanda CEK) ditunjukkan ke pengguna sebelum membangun scene. Itu PERKIRAAN untuk merancang scene. VO dan subtitle wajib akurat: waktu final selalu dari `npm run srt` (Whisper) di Codespace, yang wajib dijalankan di baris pemasangan; render ditolak sebelum itu.
+- Teks subtitle harus sama dengan yang diucapkan di VO. Bila `npm run srt` melaporkan PERLU DICEK, perbaiki `text` cue sesuai ucapan VO (ejaan tetap mengikuti script dan aturan bagian 6).
+- Subtitle boleh dimatikan atas pilihan pengguna (`ENABLE_SUBTITLE = false`); waktu tetap wajib diselaraskan.
 - Tiap scene dimulai pada kata pertamanya di SRT hasil penyelarasan dan selesai pada kata terakhirnya. Total video = akhir suara + ekor 0,5 detik. Semua dihitung dari data (`src/data/video.json`), tanpa angka mati.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.
 - Teks di layar: kata sebelum ":" di script (Pita, Pill, Kartu, Sumber, Lencana, dan sejenisnya) adalah JENIS komponen, bukan teks. Tampilkan hanya teks setelah ":".
@@ -15,12 +17,17 @@ Baca seluruhnya sebelum membangun scene.
 
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
-- Tidak ada jeda visual: selama suara bicara, maksimal 2 detik tanpa kejadian visual baru (elemen masuk, berubah, disorot, penunjuk muncul, atau kamera pindah).
+- Tidak ada jeda visual: selama suara bicara, maksimal 2 detik tanpa kejadian visual baru (elemen masuk, berubah, bergerak menandai fokus, atau kamera pindah).
 - Label muncul 0 sampai 0,3 detik sebelum katanya diucapkan.
 - Setiap elemen punya animasi masuk, gerak halus saat diam, dan animasi keluar. Elemen dalam satu kelompok masuk bergantian (selisih 0,08-0,15 s).
 - Semua gerak diam (idle) LAMBAT: siklus 4 detik atau lebih, simpangan kecil, easing sinus. Tidak ada goyang cepat. Rincian untuk karakter di `panduan-gerak.md`.
 - Minimal 3 jenis transisi per video; jenis yang sama tidak dipakai dua kali berturut-turut.
-- Fokus lewat pop-up ±8% atau penunjuk (panah, lingkaran sorot) pada elemen yang sedang dibahas. Jangan meredupkan elemen lain. Maksimal 3 warna aksen per scene.
+- Fokus HANYA lewat gerak, halus dan singkat. TIDAK ADA lingkaran sorot, panah penunjuk, garis tunjuk, atau tanda yang menempel terus pada elemen (keputusan pengguna: terasa mengganggu). Pilihan gerak fokus:
+  - elemen yang dibahas membesar sedikit (4-5%) lalu kembali, total ≤ 1,5 detik (`Objek` prop `sorot`);
+  - karakter menghadap, condong, atau bergeser ke elemen itu (`mode` hadap) dan/atau ganti pose `menunjuk`/`menjelaskan`;
+  - elemen masuk tepat saat disebut (masuk itu sendiri sudah menjadi fokus);
+  - kamera mendorong pelan ke area itu (push 3-6%).
+  Satu fokus pada satu waktu, tidak berulang-ulang, tidak berdenyut. Jangan meredupkan elemen lain. Maksimal 3 warna aksen per scene.
 - Kontras: objek berwarna di depan latar ramai diberi garis tepi putih 5 px; grafik diletakkan di atas kartu putih.
 - Panah dan diagram SELALU berlabel (label singkat di pangkal atau di samping panah, lewat `Teks`). Panah tidak boleh melewati atau menimpa label lain; belokkan dengan `lengkung` atau pindahkan labelnya.
 - Balon ucapan atau pikiran lewat komponen `Balon`, menempel ke tokoh (ujung ekor tepat di atas kepala), isi maks 8 kata.
@@ -31,7 +38,7 @@ Baca seluruhnya sebelum membangun scene.
 ## 2b. Elemen yang bisa diedit di Studio (WAJIB)
 - Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
 - Semua teks di layar (judul, pita, pill, kartu, label, angka) lewat komponen `Teks`. Jangan menulis teks langsung di `<div>` atau `<text>` SVG, kecuali teks dekoratif latar (mis. nomor bab samar).
-- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; panah dan sorot lewat `Penunjuk`; balon ucapan atau pikiran lewat `Balon`; angka, grafik, label bagian benda, perbandingan, langkah, linimasa, dan jumlah ikon lewat komponen lapisan informatif (`references/panduan-informatif.md`).
+- Gambar pengguna lewat `Karakter`, `Objek`, `KartuFoto`; karakter vektor lewat `KarakterVektor`; balon ucapan atau pikiran lewat `Balon`; angka, grafik, label bagian benda, perbandingan, langkah, linimasa, dan jumlah ikon lewat komponen lapisan informatif (`references/panduan-informatif.md`).
 - Setiap elemen ditulis sebagai elemen JSX TERPISAH langsung di scene, dengan `name` yang jelas dalam bahasa Indonesia (mis. `name="Judul scene 2"`, `name="Botol"`). Jangan membungkus beberapa elemen dalam satu komponen kelompok; jangan membuat elemen lewat `.map()` bila pengguna mungkin ingin menggesernya satu per satu.
 - Nilai yang bisa diedit (teks, x, y, ukuran, lebar, tinggi, masuk, keluar, warna) ditulis sebagai angka atau teks langsung (literal), bukan konstanta atau hasil hitungan, supaya Studio bisa menyimpannya. Konstanta boleh untuk `target` mode hadap dan titik Penunjuk.
 - Dekorasi latar (pola, gradasi, bentuk samar) boleh digabung dalam satu komponen latar.
@@ -60,6 +67,7 @@ Baca seluruhnya sebelum membangun scene.
 ## 6. Subtitle
 - Diatur oleh Overlay di templat: Poppins SemiBold 600, 34 px, putih, garis tepi hitam 3 px, tanpa kotak atau pita, satu baris, baseline y=1000, rata tengah.
 - Tugasmu: isi `cues[].text` di video.json dengan narasi yang diucapkan, penulisan dirapikan: potongan yang memulai kalimat baru diawali huruf kapital, titik hanya di akhir kalimat, ejaan baku. Potongan yang terlalu panjang dibagi otomatis oleh kode.
+- Subtitle muncul 0,15 detik SEBELUM kata pertamanya diucapkan, tidak pernah sesudahnya. Potongan kalimat panjang dipecah pada waktu kata dari Whisper (`npm run srt`), bukan dibagi rata.
 - Waktu tampil minimal 1,8 detik per potongan (dijaga oleh `buat_srt.py` dan `subtitles.ts`). Potongan per frasa, bukan per beberapa kata.
 - "Bapak/Ibu" selalu kapital dan diikuti koma bila menjadi sapaan ("Bapak/Ibu, coba perhatikan").
 - Angka: tahun, persen, dan data ditulis angka (2025, 30%, 12 toko). Bilangan satu sampai sembilan yang berdiri sendiri ditulis huruf ("tiga langkah").
@@ -82,7 +90,8 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Warna di atas warna sejenis (merah di atas merah, teks biru tua di atas latar biru tua) atau scene terlalu gelap untuk dibaca.
   - Subtitle atau teks lain menutupi subjek, wajah, atau objek yang sedang ditunjuk.
   - Frame kosong atau latar polos sesaat di tengah transisi.
-  - Penunjuk, sorot, atau balon yang tidak lagi mengenai sasarannya setelah kamera atau objek bergerak.
+  - Balon atau label penunjuk yang tidak lagi mengenai sasarannya setelah kamera atau objek bergerak.
+  - Ada lingkaran sorot, panah penunjuk, atau gerak fokus yang berulang dan berlebihan (hapus; fokus cukup satu gerak halus).
   - Kejadian penting (contoh salah, kejutan, angka kunci) lewat terlalu cepat untuk dipahami.
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.

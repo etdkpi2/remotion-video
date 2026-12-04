@@ -39,11 +39,9 @@ const LabelGambar: React.FC<LabelPenunjukProps> = ({titik, label, teks, subteks,
   const sikuX = titik.x + (label.x - titik.x) * 0.35;
   const d = `M ${titik.x} ${titik.y} L ${sikuX} ${ujungY} L ${label.x} ${ujungY}`;
   const panjang = Math.hypot(sikuX - titik.x, ujungY - titik.y) + Math.abs(label.x - sikuX);
-  const denyut = 1 + 0.25 * ((t - masuk) % 2 < 1 ? (t - masuk) % 1 : 0);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: vis}}>
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-        <circle cx={titik.x} cy={titik.y} r={14 * denyut} fill={warna} opacity={0.25 * kTitik} />
         <circle cx={titik.x} cy={titik.y} r={9 * kTitik} fill={warna} stroke="#fff" strokeWidth={3} />
         <path d={d} fill="none" stroke={warna} strokeWidth={4} strokeLinejoin="round" strokeDasharray={panjang} strokeDashoffset={panjang * (1 - kGaris)} />
       </svg>

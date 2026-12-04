@@ -14,12 +14,13 @@ Tulis panduan di pesan YANG SAMA dengan zip. Pengguna pemula di GitHub Codespace
 
 **2. Pasang dan buka Studio (satu baris).** Contoh untuk zip `video_feedforward_lengkap.zip` dengan gambar pengguna:
 
-    rm -rf src public && unzip -o video_feedforward_lengkap.zip && rm video_feedforward_lengkap.zip && npm install && ls public public/gambar && npx remotion studio src/index.ts --force-new
+    rm -rf src public && unzip -o video_feedforward_lengkap.zip && rm video_feedforward_lengkap.zip && npm install && ls public public/gambar && npm run srt && npx remotion studio src/index.ts --force-new
 
 Tanpa gambar pengguna, ganti `ls public public/gambar` dengan `ls public`.
 Jelaskan singkat di bawah blok kode:
 - `rm -rf src public` menghapus video lama di Codespace. Bila video lama belum di-push dan masih dibutuhkan, simpan dulu.
 - Hasil `ls public` harus memuat `vo.mp3` dan file logo (bawaan `Logo_Indomaret.png`). Voice over, logo, gambar, dan SFX sudah ada di dalam zip; tidak ada yang perlu disalin.
+- `npm run srt` WAJIB: menyelaraskan waktu subtitle dan scene dengan suara VO memakai Whisper. Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit); berikutnya hanya transkripsi. Di akhir muncul "Semua subtitle cocok dengan suara VO" atau daftar PERLU DICEK (subtitle vs yang terdengar): minta pengguna mengirim daftar itu (juga tersimpan di `laporan-subtitle.txt`). Bila langkah ini gagal, Studio tidak terbuka: minta pesan errornya.
 - Setelah Studio jalan, buka tautan port 3000 di panel Ports, lalu pilih "Main" di panel kiri Studio.
 
 **2b. Membuka Studio lagi (WAJIB ditulis).** Jika sudah pernah dibuka dan ditutup, pengguna tinggal memanggil kembali:
@@ -30,7 +31,7 @@ atau, bila muncul pesan Studio masih berjalan:
 
     pkill -f remotion; npx remotion studio src/index.ts --force-new
 
-Tidak perlu unzip atau `npm install` lagi.
+Tidak perlu unzip, `npm install`, atau `npm run srt` lagi (kecuali `public/vo.mp3` diganti; lalu jalankan `npm run srt` lagi). Pita merah "belum diselaraskan" di atas pratinjau berarti `npm run srt` belum berhasil.
 
 **3. Periksa video.** Klik di area video, tekan spasi. Perhatikan: gambar pas dengan kata, karakter bergerak pelan dan menghadap objek yang dibahas, subtitle benar, tidak ada teks bertumpuk, logo di kanan atas, suara terdengar. Suara bisa putus di pratinjau karena berat; itu normal dan tidak terbawa ke hasil render. Bila ada masalah, kirim nomor scene dan detiknya.
 
@@ -40,17 +41,17 @@ Tidak perlu unzip atau `npm install` lagi.
 - Perubahan langsung tersimpan ke file scene di folder `src/scenes/`. Batalkan dengan Ctrl+Z.
 - Subtitle tidak diedit di Studio, tetapi di `src/data/video.json`.
 
-**3c. Waktu subtitle lebih presisi (opsional, hanya bila ada subtitle yang meleset).** Hentikan Studio dengan Ctrl+C, lalu satu baris:
+**3c. Menyelaraskan ulang (bila VO diganti atau subtitle masih terasa meleset).** Hentikan Studio dengan Ctrl+C, lalu satu baris:
 
     npm run srt && npx remotion studio src/index.ts --force-new
 
-Pertama kali memasang whisper.cpp dan mengunduh model (±500 MB, beberapa menit). Teks subtitle tetap dari script; hanya waktunya yang diperbarui di `src/data/video.json` dan `subtitle.srt` (cadangan lama: `src/data/video.sebelum-srt.json`). Animasi scene ikut bergeser karena dihitung dari waktu kata. Cue yang dilaporkan "cocok rendah" perlu dicek di Studio.
+Teks subtitle tetap dari script; waktunya diperbarui di `src/data/video.json` dan `subtitle.srt` (cadangan lama: `src/data/video.sebelum-srt.json`). Animasi scene ikut bergeser karena dihitung dari waktu kata. Bila masih ada yang meleset, minta nomor scene dan detiknya; model lebih besar: `WHISPER_MODEL=medium npm run srt` (±1,5 GB, lebih lama).
 
 **4. Render (satu baris, setelah video dicek).** Hentikan Studio dulu dengan Ctrl+C di terminal, lalu:
 
-    npx remotion render src/index.ts Main out/video.mp4
+    npm run render
 
-Alternatif di Studio: Render, pilih Main, codec H.264. Video 2-3 menit bisa puluhan menit; jangan tutup tab. Hasil ada di folder `out/`; putar, lalu unduh (klik kanan, Download).
+`npm run render` memastikan waktu sudah selaras dengan VO lalu merender ke `out/video.mp4`; render ditolak bila belum diselaraskan. Alternatif di Studio: Render, pilih Main, codec H.264. Video 2-3 menit bisa puluhan menit; jangan tutup tab. Hasil ada di folder `out/`; putar, lalu unduh (klik kanan, Download).
 
 **5. Simpan ke GitHub (satu baris, hanya setelah hasil baik).**
 
@@ -68,7 +69,9 @@ PENTING tentang revisi: baris pemasangan diawali `rm -rf src public`, jadi edit 
 - "Already running ... --force-new": jalankan satu baris `pkill -f remotion; npx remotion studio src/index.ts --force-new`.
 - Studio mati sendiri: Codespace tertidur. Muat ulang halaman, lalu `npx remotion studio src/index.ts --force-new`.
 - Peringatan `npm warn install-scripts` tentang esbuild boleh diabaikan.
-- `npm run srt` gagal saat mengunduh atau memasang whisper.cpp: ulangi sekali; bila tetap gagal, lewati langkah ini (subtitle dari Claude sudah bisa dipakai) dan kirim pesan errornya.
+- `npm run srt` gagal saat mengunduh atau memasang whisper.cpp: ulangi sekali (`npm run srt && npx remotion studio src/index.ts --force-new`). Bila tetap gagal, minta pesan errornya; jangan melewati langkah ini karena waktu subtitle dari Claude hanya perkiraan. Studio bisa dibuka sementara dengan `npx remotion studio src/index.ts --force-new` (ada pita merah), tetapi render ditolak.
+- Subtitle terlambat atau mendahului suara: pastikan `npm run srt` sudah berhasil (tidak ada pita merah di Studio). Bila sudah dan masih meleset, minta nomor scene dan detiknya, lalu coba `WHISPER_MODEL=medium npm run srt`.
+- "Subtitle dan waktu scene belum diselaraskan" saat render: jalankan `npm run srt` dulu, lalu `npm run render`.
 - `npm run srt` berhenti dengan "SUARA LEBIH PENDEK DARI SCRIPT": mp3 di `public/` tidak memuat seluruh narasi (sering karena VO terbagi beberapa file). Minta mp3 lengkap; bila VO memang beberapa file, gabungkan dulu: `npx remotion ffmpeg -i bagian1.mp3 -i bagian2.mp3 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" public/vo.mp3 -y`, lalu `npm run srt` lagi.
 - `npm run srt` berhenti dengan "DIBATALKAN: hasil penyelarasan tidak wajar": `video.json` tidak diubah, Studio tetap bisa dibuka. Minta pengguna mengirim pesan itu; biasanya isi VO berbeda dari script atau mp3 sudah diganti.
 - `durationInFrames ... must be positive` di Studio (proyek dari plugin sebelum 1.5.7, biasanya setelah `npm run srt`): waktu cue di `src/data/video.json` rusak. Pulihkan dengan `cp src/data/video.sebelum-srt.json src/data/video.json` (versi 1.5.7 ke atas) atau `git checkout -- src/data/video.json` (bila sudah pernah di-push), lalu buka Studio lagi. Untuk versi lama, kirim zip proyek baru yang sudah memakai pengaman 1.5.7.

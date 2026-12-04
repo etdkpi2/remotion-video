@@ -17,7 +17,7 @@ export type ObjekProps = {
   keluar?: number | null;
   /** Melayang pelan (siklus 5 detik, 4 px). Default true. */
   melayang?: boolean;
-  /** Sorot: membesar 8% selama [dari, sampai] detik. */
+  /** Fokus lewat gerak: membesar 5% pada [dari], kembali pada [sampai]. Jaga sampai - dari ≤ 1,5 detik. */
   sorot?: [number, number];
   garis?: boolean;
   miring?: number;
@@ -32,7 +32,7 @@ const ObjekGambar: React.FC<ObjekProps> = ({file, x, y, lebar, masuk = 0, keluar
   if (vis <= 0.001) return null;
 
   const k = Math.min(lebar, g.isi.w * MAX_UPSCALE) / g.isi.w;
-  const sk = sorot ? 1 + 0.08 * ramp(t, sorot[0], sorot[0] + 0.5) * (1 - ramp(t, sorot[1], sorot[1] + 0.5)) : 1;
+  const sk = sorot ? 1 + 0.05 * ramp(t, sorot[0], sorot[0] + 0.4) * (1 - ramp(t, Math.min(sorot[1], sorot[0] + 1.5), Math.min(sorot[1], sorot[0] + 1.5) + 0.5)) : 1;
   const ay = melayang ? Math.sin((2 * Math.PI * (t - masuk)) / 5) * 4 : 0;
   const cx = (g.isi.x + g.isi.w / 2) * k;
   const cy = (g.isi.y + g.isi.h / 2) * k;

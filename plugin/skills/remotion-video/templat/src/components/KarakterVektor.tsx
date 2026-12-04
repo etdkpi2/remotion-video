@@ -130,7 +130,7 @@ export type KarakterVektorProps = {
   seragam?: SeragamVektor;
 };
 
-/** Titik ujung tangan kanan (sisi hadap) di kanvas untuk pose tertentu, untuk `dari` pada Penunjuk. */
+/** Titik ujung tangan kanan (sisi hadap) di kanvas untuk pose tertentu (mis. untuk menaruh benda di tangan). */
 export const posisiTanganVektor = (x: number, y: number, tinggi: number, arah: 'kiri' | 'kanan', pose: PoseVektor = 'menunjuk'): Titik => {
   const k = tinggi / TINGGI_LOKAL;
   const l = POSE[pose].kanan;

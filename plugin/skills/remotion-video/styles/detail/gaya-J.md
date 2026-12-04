@@ -12,5 +12,5 @@
 **Gerak dan transisi.** Layar berganti seperti navigasi aplikasi (push horizontal di dalam ponsel). Transisi antar scene: ponsel mundur lalu maju ke layar berikutnya, fade, push.
 **Kamera.** Zoom ke bagian layar yang dibahas, lalu mundur.
 
-**Gambar pengguna.** Karakter di sisi kiri menghadap ponsel di kanan (mode hadap), Penunjuk lingkaran di tombol yang dibahas. Kartu foto tampil di dalam layar ponsel sebagai gambar unggahan. Tangkapan layar asli dari pengguna (JPG/PNG) dipasang di dalam bingkai ponsel.
+**Gambar pengguna.** Karakter di sisi kiri menghadap ponsel di kanan (mode hadap), tombol yang dibahas "ditekan" (skala 0,95 lalu kembali) saat disebut. Kartu foto tampil di dalam layar ponsel sebagai gambar unggahan. Tangkapan layar asli dari pengguna (JPG/PNG) dipasang di dalam bingkai ponsel.
 **Risiko.** Jangan meniru tampilan aplikasi pihak lain secara persis; pakai tangkapan layar dari pengguna bila ada.

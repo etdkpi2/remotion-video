@@ -1,9 +1,9 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, getRemotionEnvironment, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
-import {SCENES, VO} from './script';
+import {SCENES, SELARAS, VO} from './script';
 import {ENABLE_MUSIC, ENABLE_OUTRO, ENABLE_SFX, ENABLE_VO, MUSIC_FILE, MUSIC_VOLUME, OUTRO_FILE} from './flags';
 import {FPS, OUTRO_FRAMES, SLOTS, TOTAL_FRAMES, TRANS} from './timing';
 import {C} from './theme';
@@ -47,6 +47,10 @@ const Outro: React.FC = () => {
 };
 
 export const Video: React.FC = () => {
+  // Render video wajib setelah waktu diselaraskan dengan suara (npm run srt). Gambar diam untuk pemeriksaan Claude memakai REMOTION_TANPA_SELARAS=1.
+  if (getRemotionEnvironment().isRendering && !SELARAS && process.env.REMOTION_TANPA_SELARAS !== '1') {
+    throw new Error('Subtitle dan waktu scene belum diselaraskan dengan suara VO. Jalankan dulu: npm run srt');
+  }
   const kids: React.ReactElement[] = [];
   SLOTS.forEach((slot, i) => {
     const kind = SCENES[i].kind;

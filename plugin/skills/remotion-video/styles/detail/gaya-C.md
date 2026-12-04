@@ -12,5 +12,5 @@
 **Gerak dan transisi.** Diagram baru masuk dari ukuran besar lalu menyusut, atau berputar 3D seperti kartu.
 **Kamera.** Mengalir di dalam satu bagian, tenang saat informasi dibacakan.
 
-**Gambar pengguna.** Karakter kecil (560-640 px) sebagai pemandu di tepi, sering dalam mode hadap ke diagram, dengan Penunjuk garis putus. Kartu foto seperti foto tempel dengan selotip krem di sudut. Objek PNG diberi label penunjuk bergaya anotasi.
+**Gambar pengguna.** Karakter kecil (560-640 px) sebagai pemandu di tepi, sering dalam mode hadap ke diagram, dengan `LabelPenunjuk` pada bagian diagram yang dibahas. Kartu foto seperti foto tempel dengan selotip krem di sudut. Objek PNG diberi label penunjuk bergaya anotasi.
 **Risiko.** Bisa terasa kaku untuk materi emosional atau cerita.

@@ -18,6 +18,9 @@ export const META = {
   istilahAsing: raw.istilahAsing as string[],
 };
 
+/** true setelah `npm run srt` menyelaraskan waktu dengan suara VO (diisi otomatis oleh scripts/srt-presisi.mjs). */
+export const SELARAS: boolean = Boolean((raw as {selaras?: unknown}).selaras);
+
 export const VO = {file: raw.voFile, duration: raw.voDuration, cues: raw.cues as Cue[]};
 
 export const SCENES: SceneData[] = raw.scenes.map((s) => {

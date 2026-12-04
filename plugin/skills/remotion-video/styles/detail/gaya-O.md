@@ -7,7 +7,7 @@
 
 **Font.** Caveat Bold atau Patrick Hand (judul tulisan tangan), Nunito Bold (isi dan angka panjang).
 
-**Elemen khas.** Garis kapur bertekstur (stroke dengan `filter` turbulensi halus, hanya di lapisan gambar), animasi tulis lewat `strokeDashoffset`, coretan lingkaran dan garis bawah, bingkai kayu di tepi, penghapus dan kapur di ambang bawah (di bawah jalur subtitle).
+**Elemen khas.** Garis kapur bertekstur (stroke dengan `filter` turbulensi halus, hanya di lapisan gambar), animasi tulis lewat `strokeDashoffset`, garis bawah kapur pada kata kunci, bingkai kayu di tepi, penghapus dan kapur di ambang bawah (di bawah jalur subtitle).
 
 **Gerak dan transisi.** Garis "tergambar" mengikuti kata yang diucapkan, teks muncul per kata. Transisi: dihapus penghapus (sapuan kiri ke kanan), geser ke papan sebelah, fade.
 **Kamera.** Diam; sesekali zoom pelan ke bagian papan.

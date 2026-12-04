@@ -21,7 +21,7 @@ Karakter, vektor, ilustrasi, dan foto dari pengguna adalah SATU jenis: aset gamb
 ## 3. Mencocokkan gambar dengan script
 - Cocokkan tiap gambar dengan scene yang narasinya paling sesuai. Satu gambar boleh dipakai di beberapa scene.
 - Karakter: pilih pose yang paling sesuai kalimat (menyapa, menjelaskan, menunjuk, berpikir, setuju, menolak, dan seterusnya) bila ada beberapa pose. Satu tokoh dipakai konsisten untuk satu peran sepanjang video.
-- Hanya satu gambar karakter: pakai di semua scene yang butuh orang. Variasi datang dari mode gerak (diam, goyang pelan, menghadap objek), posisi kiri atau kanan, ukuran, dan penunjuk, bukan dari mengubah gambar.
+- Hanya satu gambar karakter: pakai di semua scene yang butuh orang. Variasi datang dari mode gerak (diam, goyang pelan, menghadap objek), posisi kiri atau kanan, dan ukuran, bukan dari mengubah gambar.
 - Gambar yang tidak cocok dengan scene mana pun: jangan dipaksakan; sebutkan di ringkasan sebagai tidak terpakai.
 - Bagian tanpa gambar pengguna: digambar dengan kode sesuai gaya. Sebutkan di ringkasan.
 - Pengguna tidak mengirim gambar karakter sama sekali: tawarkan karakter vektor (`KarakterVektor`, lihat `panduan-gerak.md`). Boleh juga dipakai berdampingan dengan karakter PNG bila pengguna memintanya, tetapi satu peran tetap satu tokoh.
@@ -34,7 +34,7 @@ Karakter, vektor, ilustrasi, dan foto dari pengguna adalah SATU jenis: aset gamb
 ## 5. Kartu foto (JPG)
 - Tiga ukuran: `kecil` (lebar ±480 px), `sedang` (±760 px), `besar` (±1100 px). Pilih sesuai peran gambar di scene: besar untuk contoh kasus utama, kecil untuk pendamping.
 - Bingkai putih dengan sudut membulat dan bayangan lembut. Keterangan di bawah gambar, singkat (maksimal 8 kata), diambil dari narasi atau teks di layar, tidak dikarang.
-- Masuk dengan memudar dan naik sedikit, lalu melayang pelan (siklus ≥ 4 detik). Boleh diberi lingkaran sorot atau panah bila narasi menunjuk bagian tertentu.
+- Masuk dengan memudar dan naik sedikit, lalu melayang pelan (siklus ≥ 4 detik). Bila narasi membahas bagian tertentu, pakai `LabelPenunjuk` (label menempel ke bagian itu), bukan lingkaran sorot atau panah.
 - Kartu foto tidak boleh masuk zona logo atau jalur subtitle (y 960-1010); keterangan di atas y 940.
 
 ## 6. Ukuran dan zona aman

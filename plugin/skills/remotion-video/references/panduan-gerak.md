@@ -1,6 +1,6 @@
 # PANDUAN GERAK KARAKTER
 
-Karakter adalah satu gambar PNG utuh. Lengan, kepala, atau mulut tidak bisa bergerak sendiri. Kesan hidup dan "menunjukkan yang dijelaskan" dibuat dari gerak seluruh gambar yang LAMBAT dan kecil, ditambah penunjuk.
+Karakter adalah satu gambar PNG utuh. Lengan, kepala, atau mulut tidak bisa bergerak sendiri. Kesan hidup dan "menunjukkan yang dijelaskan" dibuat dari gerak seluruh gambar yang LAMBAT dan kecil. Tidak memakai lingkaran sorot atau panah penunjuk.
 
 ## Prinsip
 - Lambat dan halus, tidak patah. Umpan balik pengguna: gerak cepat dan kecil terlihat aneh.
@@ -21,9 +21,7 @@ Digabung sesuai kebutuhan, semuanya lambat:
 2. **Bergeser mendekat**: geser ke arah objek 30 sampai 60 px selama 0,8 sampai 1,2 detik.
 3. **Condong**: putar 2 sampai 3° ke arah objek, titik putar di kaki.
 4. **Membesar sedikit saat bicara**: skala 1,03 saat kalimat tentang objek itu diucapkan, kembali 1,00 setelahnya.
-5. **Penunjuk**: panah, lingkaran sorot, atau garis putus dari tangan atau badan karakter ke objek. Penunjuk muncul 0 sampai 0,3 detik sebelum nama objek diucapkan dan hilang setelah kalimat selesai. Warna penunjuk dari aksen gaya.
-
-`dari` pada Penunjuk adalah titik tangan SETELAH karakter bergeser dan condong (posisi akhir mode hadap), bukan posisi awal. Cek dengan gambar diam 1,5 detik setelah mode hadap dimulai.
+5. **Objek ikut bergerak**: objek yang dibahas membesar 4-5% sekali lalu kembali (`sorot` pada `Objek`, total ≤ 1,5 detik), jatuh pada kata kuncinya. Tidak ada panah, lingkaran, atau garis dari karakter ke objek.
 
 Arah hadap bawaan gambar ada di `src/data/gambar.json` (`hadap`: `kiri` atau `kanan`). Komponen memakai data itu untuk menentukan perlu `flip` atau tidak.
 
@@ -39,7 +37,7 @@ Arah hadap bawaan gambar ada di `src/data/gambar.json` (`hadap`: `kiri` atau `ka
   ]}
   garis                                  // garis tepi putih untuk latar ramai
 />
-<Penunjuk dari="karakter" ke="kartu-harga" jenis="panah" muncul={3.0} hilang={6.5} />
+<Objek name="Kartu harga" file="kartu_harga.png" x={1250} y={470} lebar={420} masuk={1.0} sorot={[3.2, 4.4]} />
 ```
 
 ## Larangan
@@ -81,7 +79,5 @@ const BOTOL = {x: 1250, y: 440};
   pose={[{at: -10, pose: 'turun'}, {at: 0.8, pose: 'menunjuk'}]}   // pose jatuh pada kata kuncinya
   mode={[{at: -1, mode: 'goyang'}, {at: 0.8, mode: 'hadap', target: BOTOL}]}
 />
-// titik tangan untuk Penunjuk: hitung dari posisi SETELAH bergeser (x + 45) dan skala 1,03
-<Penunjuk jenis="panah" dari={posisiTanganVektor(565, 920, 760 * 1.03, 'kanan')} ke={{x: 1110, y: 420}} muncul={1.2} hilang={5} />
 ```
 Aturan: ganti pose lengan hanya saat makna kalimat berubah, selang minimal 2 detik. Pose `menunjuk` dan `menjelaskan` mengarah ke objek yang sedang dibahas.

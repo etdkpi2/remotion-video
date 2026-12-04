@@ -11,6 +11,7 @@ Komponen informatif (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa,
 untuk Ceklis dan Linimasa tiap butir atau titik diperiksa sejak `at`-nya.
 Hasil: tabel per teks, KURANG untuk yang terlalu cepat. Kode keluar 1 bila ada yang KURANG.
 Teks yang tidak bisa dibaca otomatis (isi atau waktu berupa hitungan) ditandai MANUAL: periksa sendiri.
+Juga memeriksa aturan fokus: tidak boleh ada <Penunjuk> (lingkaran sorot/panah) dan `sorot` pada Objek maksimal 1,5 detik.
 """
 import json
 import os
@@ -148,6 +149,7 @@ def main():
         slots = slot_scene(json.load(f))
     folder = os.path.join(root, 'src/scenes')
     baris, kurang, manual = [], 0, 0
+    fokus = []
     for nama in sorted(os.listdir(folder), key=lambda n: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', n)]):
         if not nama.endswith('.tsx'):
             continue
@@ -156,6 +158,11 @@ def main():
         if not m or int(m.group(1)) >= len(slots):
             continue
         slot = slots[int(m.group(1))]
+        if re.search(r'<Penunjuk\b|components/Penunjuk', src):
+            fokus.append(f'{nama}: masih memakai Penunjuk (lingkaran sorot/panah). Hapus; fokus cukup lewat gerak.')
+        for a, b in re.findall(r'sorot=\{\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]\}', src):
+            if float(b) - float(a) > 1.5 + 1e-6:
+                fokus.append(f'{nama}: sorot=[{a}, {b}] lebih dari 1,5 detik. Persingkat.')
         for jenis, attr in elemen(src):
             if jenis in INFO:
                 for b in cek_info(jenis, attr, slot):
@@ -192,7 +199,9 @@ def main():
     for b in baris:
         print(f'{b[0]:<6}{b[1][:33]:<34}{b[2]:>10}{b[3]:>10}  {b[4]}')
     print(f'\n{len(baris)} teks, {kurang} KURANG, {manual} MANUAL.')
-    sys.exit(1 if kurang else 0)
+    for f in fokus:
+        print('FOKUS ' + f)
+    sys.exit(1 if kurang or fokus else 0)
 
 
 if __name__ == '__main__':

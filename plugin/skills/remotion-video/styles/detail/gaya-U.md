@@ -1,6 +1,6 @@
 # GAYA U: PAPAN TULIS SPIDOL (draf baru, acuan: genre *whiteboard explainer*)
 
-**Konsep.** Penjelasan yang "ditulis tangan" langsung di papan tulis putih: huruf kapital spidol tipis yang muncul goresan demi goresan, garis bawah oranye, panah dan lingkaran coretan. Terasa seperti fasilitator yang menjelaskan sambil menulis.
+**Konsep.** Penjelasan yang "ditulis tangan" langsung di papan tulis putih: huruf kapital spidol tipis yang muncul goresan demi goresan, garis bawah oranye, panah coretan sebagai bagian diagram. Terasa seperti fasilitator yang menjelaskan sambil menulis.
 **Bukan gaya ini.** Bukan papan kapur (gaya O, latar gelap dan kapur), bukan catatan visual penuh ikon (gaya V). Isinya sedikit dan besar: satu gagasan per papan.
 **Cocok untuk.** Penjelasan konsep, SOP singkat, definisi istilah, rumus sederhana, "kenapa" di balik aturan.
 
@@ -10,7 +10,7 @@
 
 **Font.** Kalam Bold (judul, kapital, 80-140 px), Patrick Hand (catatan dan label, ≥ 34 px). Angka besar memakai Kalam.
 
-**Elemen khas.** Huruf yang tergambar (path SVG dengan `strokeDashoffset`, atau `Teks` animasi `ketik` untuk teks panjang), garis bawah yang tertarik dari kiri, lingkaran coretan tidak sempurna di sekitar kata kunci, panah tangan melengkung, kotak coretan, centang dan silang, sisa hapusan setelah papan "dihapus".
+**Elemen khas.** Huruf yang tergambar (path SVG dengan `strokeDashoffset`, atau `Teks` animasi `ketik` untuk teks panjang), garis bawah yang tertarik dari kiri pada kata kunci (sekali, tidak berdenyut), panah tangan melengkung sebagai bagian diagram (bukan penunjuk ke tokoh), kotak coretan, centang dan silang, sisa hapusan setelah papan "dihapus".
 
 **Gerak.** Goresan muncul dengan kecepatan tangan (0,4-0,9 s per kata judul), ada jeda kecil antar kata. Elemen tidak meluncur; semuanya digambar. Gerak diam: tinta tidak bergerak, hanya pantulan cahaya bergeser sangat pelan.
 **Transisi.** Penghapus menyapu papan (wipe miring dengan jejak hapusan), geser ke bagian papan berikutnya (pan horizontal panjang, seolah papannya lebar), atau zoom ke satu kata lalu kata itu menjadi judul papan baru.

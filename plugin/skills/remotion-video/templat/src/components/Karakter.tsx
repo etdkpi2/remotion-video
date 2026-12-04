@@ -1,6 +1,6 @@
 // Karakter dari satu PNG utuh. Gerak LAMBAT dan kecil, tiga mode: diam, goyang, hadap.
 // Lihat references/panduan-gerak.md. Lengan tidak bisa bergerak sendiri; "menunjukkan" dibuat dengan
-// balik arah, geser mendekat, condong, sedikit membesar, ditambah komponen Penunjuk.
+// balik arah, geser mendekat, condong, dan sedikit membesar (tanpa lingkaran sorot atau panah).
 import React, {forwardRef} from 'react';
 import {KotakEdit, angka} from './KotakEdit';
 import {Img, Interactive} from 'remotion';

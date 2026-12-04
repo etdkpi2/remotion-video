@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, getRemotionEnvironment, staticFile, useCurrentFrame} from 'remotion';
 import {CUES} from '../subtitles';
-import {META} from '../script';
+import {META, SELARAS} from '../script';
+import {ENABLE_SUBTITLE} from '../flags';
 import {ENABLE_LOGO, FONT_SUB, LOGO_FILE} from '../theme';
 import {clamp01} from '../anim';
 
@@ -32,7 +33,7 @@ const parts = (text: string): {t: string; it: boolean}[] => {
  */
 export const Overlay: React.FC<{offset?: number}> = ({offset = 0}) => {
   const abs = useCurrentFrame() + offset;
-  const cue = CUES.find((c) => abs >= c.from && abs < c.to);
+  const cue = ENABLE_SUBTITLE ? CUES.find((c) => abs >= c.from && abs < c.to) : undefined;
   const fade = cue ? clamp01(Math.min((abs - cue.from) / 5 + 0.3, (cue.to - abs) / 5 + 0.3)) : 0;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -41,6 +42,11 @@ export const Overlay: React.FC<{offset?: number}> = ({offset = 0}) => {
           src={staticFile(LOGO_FILE)}
           style={{position: 'absolute', right: 60, top: 60, height: 78, width: 'auto', maxWidth: 300, objectFit: 'contain'}}
         />
+      )}
+      {!SELARAS && getRemotionEnvironment().isStudio && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, padding: '10px 20px', background: '#C62828', color: '#fff', fontFamily: 'sans-serif', fontSize: 26, textAlign: 'center'}}>
+          Waktu subtitle dan scene belum diselaraskan dengan suara VO. Jalankan: npm run srt
+        </div>
       )}
       {cue && (
         <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0, opacity: fade}}>
