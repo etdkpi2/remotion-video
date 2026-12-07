@@ -20,6 +20,8 @@ narasi.txt: narasi yang DIUCAPKAN, satu kalimat per baris, urut. Baris `#scene N
 DIALOG: awali kalimat dengan penanda suara `[pria]` atau `[wanita]` (penanda tidak masuk subtitle). Bila dua kalimat
 berurutan beda suara, batas kalimatnya dicari di titik pergantian nada pria/wanita (bukan hanya di jeda hening), dan jeda
 pendek dideteksi lebih peka (-30 dB, 0,12 s). Kalimat yang suaranya tidak cocok dengan penandanya diberi tanda CEK.
+Sejak 1.7.1 batas nada pria/wanita diambil dari VO itu sendiri (cek_suara.ambang_dialog), bukan angka tetap 160-165 Hz,
+sehingga suara pria bernada agak tinggi tidak lagi memecah kalimatnya sendiri.
 Istilah asing ditandai `*kata*` (dicetak miring di SRT; dikumpulkan ke istilahAsing).
 Baris kosong dan baris yang diawali `//` diabaikan.
 
@@ -95,13 +97,22 @@ def bobot(teks):
     return max(1, len(re.sub(r'[^0-9A-Za-zÀ-ÿ]', '', teks)) + 3 * teks.count(','))
 
 
+BATAS_NADA = [162.0]  # batas pria/wanita (Hz); diganti batas dari VO itu sendiri bila dialognya jelas
+
+
 def jejak_nada(mp3):
-    """(waktu, Hz) bingkai bersuara, memakai cek_suara.py. None bila numpy tidak ada."""
+    """(waktu, Hz) bingkai bersuara, memakai cek_suara.py. None bila numpy tidak ada.
+    Sejak 1.7.1 batas pria/wanita diambil dari VO (cek_suara.ambang_dialog) bila ada dua kelompok nada yang jelas."""
     try:
         import os
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import cek_suara
-        return cek_suara.nada_bingkai(cek_suara.baca(mp3))
+        nada = cek_suara.nada_bingkai(cek_suara.baca(mp3))
+        amb = cek_suara.ambang_dialog(nada[1], nada[0])
+        if amb:
+            BATAS_NADA[0] = amb[0]
+            print(f'Batas nada pria/wanita dari VO: {amb[0]:.0f} Hz (kelompok {amb[1]:.0f} dan {amb[2]:.0f} Hz).')
+        return nada
     except Exception as e:  # noqa: BLE001
         print(f'Jejak nada tidak bisa dibuat ({e}); batas dialog hanya dari jeda.')
         return None
@@ -117,7 +128,7 @@ def kelas_nada(nada, a, b):
         return None
     import numpy as np
     hz = float(np.median(f[m]))
-    return 'P' if hz < 160 else 'W' if hz > 165 else None
+    return 'P' if hz < BATAS_NADA[0] / 1.03 else 'W' if hz > BATAS_NADA[0] * 1.03 else None
 
 
 def titik_ganti(nada, t0, t1):
@@ -128,7 +139,7 @@ def titik_ganti(nada, t0, t1):
     w, f = nada
     m = (w >= t0) & (w <= t1)
     w, f = w[m], f[m]
-    kls = (f > 162).astype(float)  # 1 = wanita
+    kls = (f > BATAS_NADA[0]).astype(float)  # 1 = wanita
     r = 7  # haluskan ±7 bingkai bersuara (sekitar 0,3 detik)
     halus = np.array([np.median(kls[max(0, i - r):i + r + 1]) for i in range(len(kls))])
     hasil = []

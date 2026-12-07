@@ -57,6 +57,25 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 - [ ] Wajah karakter berekspresi sesuai kalimat (mis. Bu Rina khawatir saat suhu 6 °C, Mas Dodi serius saat "Siap, Bu!").
 - [ ] Bu Rina (kantor) tampil di toko sebagai penyelia tanpa dipaksa ke latar kantor.
 
+### Versi 1.7.0
+- [ ] Di chat baru, pertanyaan pertama Claude adalah pilihan mode (A motion grafis atau B video host); bila naskah + mp3 uji sudah dilampirkan, Claude menganggap A dan cukup mengonfirmasi.
+- [ ] Mode A berjalan sama seperti 1.6.6 (semua butir di atas tetap lolos), ditambah: setiap scene punya gerak kamera halus, setiap transisi bersuara bila SFX ya, dan pembagian bab diusulkan di langkah 1b.
+- [ ] Mode B (uji dengan video host pendek ±30-60 detik): Claude mengirim `pratinjau.mp4` hasil potong jeda sebelum merancang scene; bibir tetap sinkron dengan suara.
+- [ ] Mode B: host berwarna asli sepanjang video; saat digeser tidak ada tepi hitam; punch-in 3-5 kali dan halus (tidak melompat).
+- [ ] Mode B: logo IDM Group kanan atas tidak tertutup; teks di atas host terbaca (bayangan/kotak lokal); wajah host tidak tertutup grafis.
+- [ ] Mode B: di jeda bab tidak ada layar hitam kosong (penanda bab tampil).
+
+### Versi 1.7.1 (perbaikan dari uji 1.7.0, naskah "berangkat kerja saat hujan")
+- [ ] Dialog dengan penanda `[pria]`/`[wanita]`: tabel waktu `buat_srt.py` tidak bergeser (tiap kalimat dialog jatuh di suaranya sendiri), dan baris "Batas nada pria/wanita dari VO" muncul.
+- [ ] `cek_suara.py` membaca suara pria bernada agak tinggi (150-175 Hz) sebagai PRIA, bukan RAGU.
+- [ ] Judul berpita dengan pill di bawahnya (rata kiri) tidak lagi ditandai UKURAN BEDA.
+- [ ] Scene dengan `Kamera kunci`: tidak ada teks yang terpotong tepi layar (pemeriksa KAMERA).
+- [ ] `teks="BARIS 1\nBARIS 2"` tampil dua baris, bukan tulisan `\n`.
+- [ ] Setelah `git push`, file `public/sfx/*.wav` ada di repo GitHub.
+- [ ] Tokoh kantor boleh tampil di halte atau jalan bila script membahas perjalanan.
+- [ ] Bila diminta "video host dan motion grafis" sekaligus, Claude mengerjakan satu proyek per mode dan menanyakan urutannya; mode B menunggu video host asli.
+- Mode B tetap diuji dengan video host pendek milik Anda sendiri (folder `uji/` tidak menyertakan video host).
+
 ### Pemeriksa otomatis (dijalankan Claude sebelum mengirim zip)
 - [ ] Claude menyebut hasil `scripts/cek_semua.py`: bersih (0 temuan).
 

@@ -1,4 +1,5 @@
 node_modules
 whisper.cpp
-*.wav
 out
+# hanya wav sementara di akar proyek; SFX di public/sfx/*.wav WAJIB ikut ter-push (1.7.1)
+/*.wav

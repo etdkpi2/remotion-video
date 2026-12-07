@@ -31,6 +31,7 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | Y | Peta Jalur Kereta | terstruktur, informatif | alur barang, proses lintas bagian, tahapan bercabang | draf |
 | Z | Buku Pop-up Kertas | hangat, ceria, bercerita | budaya kerja, nilai perusahaan, karyawan baru | draf |
 | AA | Editorial Studio | modern, premium, tenang, terang | perhitungan biaya/target, proses kerja, peluncuran program | draf |
+| DG | Dokumenter Gelap | serius, sinematik, investigasi | video host/presenter (mode B), studi kasus, kepemimpinan, analisis masalah, materi reflektif | draf |
 
 Pedoman memilih:
 - Materi serius atau sanksi: hindari D (versi berwajah) dan I.
@@ -44,6 +45,8 @@ Pedoman memilih:
 - Gaya U, V, dan X berlatar terang: tunjukkan lapisan latarnya di gambar contoh (pengguna pernah menolak latar pucat yang polos).
 - Banyak langkah di aplikasi: J, G.
 - Banyak foto JPG dari pengguna: E, F, C (latar terang membuat foto lebih terbaca).
+- Mode B (video host): gaya apa pun boleh asal mengikuti `references/mode-video-host.md`; DG cocok untuk materi serius. Gaya berlatar ramai di sekitar host butuh kontras lokal untuk teks.
+- Studi kasus, kepemimpinan, keputusan, pertanyaan reflektif: DG.
 
 ## Selera pengguna (wajib dipertimbangkan untuk opsi dan konsep baru)
 Disukai:
@@ -53,6 +56,7 @@ Disukai:
 - bentuk cair bergradasi (*gradient fluid shapes*)
 - poster promo dengan pita yang "meledak" keluar
 - poster olahraga dengan tipografi miring
+- dokumenter gelap ala video investigasi untuk video host (kalimat kunci kapital dengan kotak merah, stabilo kuning, flash kamera, punch-in), dengan host tetap berwarna asli
 - prinsip: latar tidak pernah polos, tekstur hanya di lapisan latar, grafis dinamis, tipografi ala poster
 
 Ditolak (jangan diusulkan lagi):

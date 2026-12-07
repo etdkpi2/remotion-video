@@ -11,7 +11,7 @@ Baca seluruhnya sebelum membangun scene.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.
 - Teks di layar: kata sebelum ":" di script (Pita, Pill, Kartu, Sumber, Lencana, dan sejenisnya) adalah JENIS komponen, bukan teks. Tampilkan hanya teks setelah ":".
 - Transisi fade, push, iris, banjir, tirai, dan lesat memakai TransitionSeries lewat `kind` di video.json. Transisi lain (tembus titik lewat `Kamera tembus`/`datang`, match cut, pan, mundur kamera) dibuat di dalam scene dengan `kind: "cut"`. Transisi besar (banjir, tirai, tembus) maksimal satu tiap 3 scene.
-- Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Logo dan subtitle tidak ikut kamera.
+- Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Scene yang berpindah dari elemen ke elemen (grafis penuh di mode B, papan atau diagram lebar) boleh memakai titik kunci `kunci` (maks 4 titik, jarak antartitik ≥ 0,35 detik) sebagai pengganti gerak utama. Logo dan subtitle tidak ikut kamera.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
 - Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
 - Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py` (yang dihitung hanya huruf dan angka; tanda baca dan simbol seperti ° tidak). Pengecualian `Angka` di scene pendek: angka tetap muncul tepat saat diucapkan; bila waktu tidak cukup untuk hitungan penuh, persingkat hitungannya (mis. `lamaHitung` 0,3 detik) atau biarkan angka tetap sampai akhir scene, jangan memunculkan angka jauh sebelum diucapkan.
@@ -19,7 +19,7 @@ Baca seluruhnya sebelum membangun scene.
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
 - Tidak ada jeda visual: selama suara bicara, maksimal 2 detik tanpa kejadian visual baru (elemen masuk, berubah, bergerak menandai fokus, atau kamera pindah).
-- Label muncul 0 sampai 0,3 detik sebelum katanya diucapkan.
+- Label muncul 0 sampai 0,3 detik sebelum katanya diucapkan. Pengecualian (1.7.1): label yang katanya jatuh di akhir scene dan tidak akan cukup waktu baca boleh muncul paling awal 0,8 detik sebelum katanya; bila masih kurang, persingkat teksnya. Waktu baca tetap lebih penting daripada ketepatan 0,3 detik.
 - Setiap elemen punya animasi masuk, gerak halus saat diam, dan animasi keluar. Elemen dalam satu kelompok masuk bergantian (selisih 0,08-0,15 s).
 - Semua gerak diam (idle) LAMBAT: siklus 4 detik atau lebih, simpangan kecil, easing sinus. Tidak ada goyang cepat. Rincian untuk karakter di `panduan-gerak.md`.
 - Minimal 3 jenis transisi per video; jenis yang sama tidak dipakai dua kali berturut-turut.
@@ -39,6 +39,17 @@ Baca seluruhnya sebelum membangun scene.
 - Istilah asing (training, update, briefing, KPI) dicetak miring, termasuk di subtitle (lewat `istilahAsing` di video.json). Nama merek dan singkatan unit kerja tetap tegak.
 - Jangan pakai glyph di luar subset latin (misalnya panah): gambar sebagai SVG.
 - Jangan pakai Math.random (pakai `random("seed")` dari remotion) dan jangan pakai animasi CSS. Animasi hanya lewat useCurrentFrame, spring, interpolate.
+
+## 2c. Standar visual umum (kedua mode, dengan atau tanpa host)
+Prinsip di bawah berlaku untuk gaya apa pun. Bentuk eksekusinya (warna, bentuk transisi, gaya gambar, desain penanda bab) SELALU mengikuti gaya visual terpilih; jangan menyalin eksekusi khas video acuan ke video lain (mis. kartu kertas, papan dart, pixel art) kecuali gayanya memang itu.
+1. **Kamera tidak pernah statis, dan selalu halus.** Setiap scene, termasuk grafis penuh, punya gerak `Kamera` (dorong, geser, miring, atau titik kunci `kunci`) yang mengikuti isi narasi: kamera mendekat atau berpindah ke elemen yang sedang dibicarakan. Semua perubahan skala, posisi, atau bingkai memakai peralihan ber-easing (minimal 0,35 detik); tidak ada lompatan seketika selain pergantian scene. Batas kehalusan di bagian 1 dan `panduan-gerak.md` tetap berlaku.
+2. **Transisi berkarakter dan selalu bersuara.** Setiap perpindahan scene punya transisi yang jelas dan SFX-nya (bila SFX dipilih). Bentuknya mengikuti gaya (flash kamera, sapuan, kilatan, sobekan kertas, dll).
+3. **Setiap kemunculan bersuara.** Teks, gambar, angka, label, dan perubahan bingkai diberi SFX yang sesuai jenis geraknya (bila SFX dipilih). Elemen satu kelompok yang muncul dalam 1 detik berbagi satu SFX. Volume di bawah suara narasi; 1-2 detik hening sebelum momen paling penting.
+4. **Visual pendukung, bukan hanya teks.** Tiap poin penting didukung gambar yang menggambarkan maknanya (ilustrasi kode, ikon, diagram, angka besar, grafik, karakter, atau gambar pengguna). Gaya gambarnya mengikuti gaya video.
+5. **Bukti dan dokumen disorot mengikuti ucapan.** Bila menampilkan dokumen, SOP, data, atau kutipan, bagian yang sedang dibacakan disorot bertahap, sinkron dengan suara. Bentuk sorotannya mengikuti gaya (stabilo, garis bawah, kotak, warna). Bukan lingkaran sorot atau panah (dilarang sejak 1.6.0).
+6. **Dibagi per bab.** Di langkah 1b, tentukan dari script titik pergantian topik dan usulkan pembagian bab (nomor dan judul diambil dari script) untuk disetujui. Mode B: jeda bab ±2-3 detik disisipkan dengan `potong_jeda.py --bab`. Mode A: penanda bab diletakkan di awal scene pertama bab itu (atau di jeda narasi yang ada); VO tidak diubah. Desain penanda bab mengikuti gaya. Video pendek (< 1,5 menit) cukup 1-2 bab atau tanpa bab bila tidak ada pergantian topik.
+7. **Teks proporsional terhadap wadahnya.** Kartu, panel, atau pita dibuat seukuran isinya: teks mengisi ±60-80% lebar wadah, jarak tepi seimbang di keempat sisi, tidak ada ruang kosong besar di satu sisi. Ukur dengan gambar diam.
+8. **Ritme.** Kejadian visual baru tiap ≤ 2 detik; mode B: selang-seling jenis tampilan (host, host + grafis, grafis penuh atau b-roll).
 
 ## 2b. Elemen yang bisa diedit di Studio (WAJIB)
 - Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
@@ -60,7 +71,7 @@ Baca seluruhnya sebelum membangun scene.
 - Dengan gambar karakter dari pengguna: tanyakan dulu, karakter bawaan atau karakter pengguna yang diubah menjadi karakter kode (`references/karakter-bawaan.md`).
 - Tanpa gambar karakter dari pengguna: pakai karakter bawaan (komponen `KarakterVektor`) TANPA bertanya, ikuti `references/karakter-bawaan.md`. Wanita kantor dan pria kantor wajib ada; pria toko hanya bila script membahas toko, jangan dipaksakan. Orang di video HANYA lewat komponen itu (jangan menggambar orang dengan cara lain).
 - Karakter vektor NETRAL secara bawaan: tanpa atribut agama atau identitas (kerudung, peci, simbol). `rambut="kerudung"` HANYA bila pengguna memintanya.
-- Karakter berseragam (`seragam="toko" | "blazer" | "sweater"`) memakai warna seragamnya sendiri dan atribut yang posisinya terkunci (lihat `references/panduan-gerak.md`). Karakter `blazer` dan `sweater` selalu berada di latar perkantoran (`LatarKantor`).
+- Karakter berseragam (`seragam="toko" | "blazer" | "sweater"`) memakai warna seragamnya sendiri dan atribut yang posisinya terkunci (lihat `references/panduan-gerak.md`). Karakter `blazer` dan `sweater` berada di latar perkantoran (`LatarKantor`) saat adegannya di kantor. Bila script menempatkan adegan di luar kantor (toko, perjalanan ke kantor, halte, jalan, parkir), latar mengikuti tempat itu, digambar dengan kode sesuai gaya, dan tokoh tetap berpakaian kantor (sejak 1.7.1).
 - Warna `KarakterVektor` pakaian `biasa` (baju, celana, aksen, kerudung bila diminta) mengikuti palet gaya terpilih, kecuali tali kartu pengenal yang selalu biru (bawaan); kulit dan rambut boleh bervariasi antar tokoh. Satu tokoh, satu kombinasi warna sepanjang video.
 - Jangan mengubah file gambar pengguna (ukuran, warna, potongan). Salin apa adanya ke `public/gambar/`. Pengecualian: WebP berekstensi .png disimpan ulang sebagai PNG asli.
 
@@ -83,6 +94,7 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 
 ## 8. Efek suara (SFX)
 - Hanya bila pengguna menjawab ya. Ikuti `sfx-peta.md`.
+- Bila ya: SETIAP transisi antar scene dan SETIAP kemunculan elemen atau perubahan bingkai (termasuk punch-in host) punya SFX (standar 2c nomor 2-3). Periksa daftar `sfx.json` terhadap semua momen `masuk` dan semua transisi sebelum mengirim.
 - Bila tidak: `sfx.json` berisi `[]` dan `ENABLE_SFX = false`.
 
 ## 9. Pemeriksaan sebelum mengirim

@@ -54,10 +54,10 @@ Semua file WAV stereo 48 kHz, sudah dinormalkan ke puncak -1 dB, jadi jauh lebih
 
 ## Aturan memakai SFX
 - Efek glitch DILARANG (tidak ada di pustaka; jangan pula memakai SFX glitch dari pengguna). Untuk gangguan atau error, pakai `28_glass_shatter` kecil atau tanpa efek.
-- Satu efek per kejadian visual; jangan lebih dari satu efek per detik; jangan menumpuk dua efek pada detik yang sama.
+- Satu efek per kejadian visual; elemen satu kelompok yang muncul dalam 1 detik berbagi satu efek; jangan menumpuk dua efek pada detik yang sama.
 - Letakkan efek 0 sampai 0,05 detik sebelum kejadian visualnya (`at` dalam detik absolut video = awal scene + `t` momen animasi; hitung dari tabel waktu).
 - Jangan menaruh efek saat kata penting sedang diucapkan bila efeknya panjang atau berfrekuensi tinggi (whoosh panjang, beep). Geser ke jeda antar kalimat.
-- Transisi antar scene: `fade` tanpa efek, `07_fade_in`, atau `40_soft_transition`; `push`: `05_slide`, `45_swoosh`, atau `42_woosh_soft`; `iris`: `27_transition` (potong `durasi` 1,2) atau `26_rm_whoosh`; zoom-through: `09_whoosh_fast` atau `37_anime_swing`.
+- Transisi antar scene SELALU diberi efek (standar `aturan-umum.md` 2c): `fade`: `07_fade_in` atau `40_soft_transition`; `push`: `05_slide`, `45_swoosh`, atau `42_woosh_soft`; `iris`: `27_transition` (potong `durasi` 1,2) atau `26_rm_whoosh`; zoom-through: `09_whoosh_fast` atau `37_anime_swing`; flash kamera ("cekrek"): `01_camera_flash` atau `35_camera_flash_2`; potong langsung (`cut`) dengan animasi di dalam scene: efek sesuai animasinya. Mode B: punch-in host `09_whoosh_fast` atau `41_punch` (pelan). Pakai hanya file yang ada di `assets/sfx/`.
 - Efek panjang (`10_loading`, `24_rewind`, `27_transition`, `07_fade_in`, `32_metal_impact`, `34_logo_reveal`, `36_ese`, `39_tense_hit`, `40_soft_transition`, `46_wrong_place`) dipotong dengan `durasi` agar tidak melewati scene.
 - Format di `src/data/sfx.json`: `{"at": 12.4, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3}`; file ada di `public/sfx/`. Salin hanya file yang dipakai.
 - Beri tahu di ringkasan: daftar efek yang dipakai beserta detiknya, supaya mudah disesuaikan.

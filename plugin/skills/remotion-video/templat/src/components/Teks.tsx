@@ -12,7 +12,7 @@ import {denganMiring} from './miring';
 export type MasukTeks = 'pudar' | 'geser' | 'pop' | 'ketik';
 
 export type TeksProps = {
-  /** Isi teks. Bisa diedit di Studio. Baris baru dengan \n. Istilah asing ditandai *kata* (dicetak miring). */
+  /** Isi teks. Bisa diedit di Studio. Baris baru dengan \n, boleh ditulis langsung di atribut: teks="BARIS 1\nBARIS 2" (sejak 1.7.1). Istilah asing ditandai *kata* (dicetak miring). */
   teks: string;
   /** Pojok kiri atas kotak teks di kanvas. */
   x: number;
@@ -84,7 +84,7 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
     const geser = animasi === 'geser' ? (1 - inK) * -40 : 0;
     const skala = animasi === 'pop' ? 0.7 + 0.3 * inK : 1;
     const ay = melayang ? Math.sin((2 * Math.PI * (t - masuk)) / 5) * 3 : 0;
-    const polos = teks.replace(/\*/g, '');
+    const polos = teks.replace(/\\n/g, '\n').replace(/\*/g, '');
     const tampil = animasi === 'ketik' ? polos.slice(0, Math.max(0, Math.round((t - masuk) * 28))) : denganMiring(teks);
     const pad = padding ?? (latar ? Math.round(ukuran * 0.45) : 0);
     const garis = garisBawah ? ramp(t, masuk + 0.3, masuk + 0.9) : 0;

@@ -14,7 +14,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 - `package.json`: boleh ganti `name`.
 
 ## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
-`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/BalonDialog.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `components/Kamera.tsx`, `components/Rumus.tsx`, `components/KartuMelayang.tsx`, `components/JalurTitik.tsx`, `components/BentukBerubah.tsx`, `components/JudulEditorial.tsx`, `components/KotakSejajar.tsx`, `components/MejaMonitor.tsx`, `components/LayarNilai.tsx`, `scripts/srt-presisi.mjs`.
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/BalonDialog.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `components/Kamera.tsx`, `components/Rumus.tsx`, `components/KartuMelayang.tsx`, `components/JalurTitik.tsx`, `components/BentukBerubah.tsx`, `components/JudulEditorial.tsx`, `components/KotakSejajar.tsx`, `components/MejaMonitor.tsx`, `components/LayarNilai.tsx`, `components/Host.tsx`, `scripts/srt-presisi.mjs`.
 
 ## Skema `src/data/video.json`
 - `judul`: judul video.
@@ -31,6 +31,7 @@ Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), Karakte
 ## Bisa diedit di Studio
 Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): setiap elemen muncul sebagai baris sendiri di timeline Studio, bisa dipilih dan diubah (teks, x, y, ukuran, waktu, warna, serta Offset/Scale/Rotation) tanpa elemen lain ikut bergerak, dan Studio menyimpan perubahannya ke file scene. Syarat: elemen ditulis terpisah di scene, diberi `name`, dan nilainya literal. Pembungkus kotak seleksi ada di `components/KotakEdit.tsx`.
 
+- Baris baru di semua komponen teks: tulis `\n` langsung di atribut, mis. `teks="BERANGKAT KERJA\nSAAT HUJAN"` (sejak 1.7.1; sebelumnya tampil sebagai `\n`).
 - `<Teks name teks x y lebar ukuran warna tebal font rata miring latar radius padding bayangan garisKiri garisBawah putar lebarTetap tinggi masuk keluar animasi melayang />`: SEMUA teks di layar. `x, y` = pojok kiri atas. `animasi`: `pudar`, `geser`, `pop`, `ketik`. Pita: `latar` (lurus, `putar` 0); kotak sama besar: `lebarTetap` + `tinggi`; kartu: `latar="#fff"` + `garisKiri` + `bayangan`; judul: `garisBawah`. Istilah asing ditulis `*kata*` agar miring.
 - `<Balon name teks x y jenis bentuk sisi lebar ukuran warna latar garis masuk keluar />`: balon ucapan (`jenis="ucapan"`) atau balon pikiran (`"pikiran"`) yang menempel ke tokoh. `x, y` = ujung ekor, letakkan tepat di atas kepala tokoh. `sisi`: `kanan`, `kiri`, `tengah` (letak badan balon). `bentuk`: `bulat` (bawaan), `pil`, `kotak`, `komik`, `awan`, `catatan`, `kaca`, mengikuti gaya (tabel "Balon per gaya" di `references/panduan-gerak.md`). Isi singkat (maks 8 kata).
 - `<LayarNilai name teks x y lebar tinggi ukuran latar warna garis tebalGaris radius font masuk keluar />`: layar atau kotak nilai (layar suhu, timbangan, papan harga). Kotak dan teks digambar bersama; teks selalu tepat di tengah. `x, y` = pojok kiri atas kotak.
@@ -67,13 +68,14 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
   - `seragam="satpam"` + `topi="satpam"` (atau `topi="pet"`): topi menempel di kepala.
   - `rambut`: `pendek` (bawaan), `panjang`, `cepol`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
   - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan (mis. untuk menaruh benda di tangan).
-- `<LatarKantor varian palet />`: latar perkantoran SVG 1920x1080 (10 varian, lihat `VARIAN_KANTOR`), diletakkan paling bawah di scene. Wajib untuk karakter `blazer` dan `sweater`.
+- `<LatarKantor varian palet />`: latar perkantoran SVG 1920x1080 (10 varian, lihat `VARIAN_KANTOR`), diletakkan paling bawah di scene. Dipakai untuk karakter `blazer` dan `sweater` saat adegannya di kantor; adegan luar kantor dari script (toko, perjalanan, jalan) memakai latar tempat itu buatan kode.
 - `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 5% lalu kembali; jaga `sampai - dari` ≤ 1,5 detik. Ini satu-satunya cara menyorot objek (tidak ada lingkaran sorot atau panah).
 - `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.
 - Aturan lengkap: `references/panduan-aset-gambar.md` dan `references/panduan-gerak.md`.
 
 ## Kamera dan transisi
-- `<Kamera dorong pusatX pusatY geserX geserY miring miringX mulai selesai fokus datang tembus>…isi scene…</Kamera>`: bungkus seluruh isi scene (di dalam `AbsoluteFill` latar). Batas otomatis: dorong ≤ 0,12, geser ≤ 120 px, miring ≤ 10°. `tembus={{at, x, y, warna?}}` untuk transisi tembus titik (scene berikut `kind: "cut"` + `<Kamera datang>`). `<Lapisan kedalaman={0.6}>` di dalam Kamera untuk paralaks. Logo dan subtitle tidak ikut kamera.
+- `<Kamera dorong pusatX pusatY geserX geserY miring miringX mulai selesai fokus datang tembus kunci>…isi scene…</Kamera>`: `kunci={[{at, x, y, skala, putar, kabur}]}` = titik kunci (titik kanvas dibawa ke tengah, berpindah halus; menggantikan dorong/geser/miring; jangan bersama `tembus`). bungkus seluruh isi scene (di dalam `AbsoluteFill` latar). Batas otomatis: dorong ≤ 0,12, geser ≤ 120 px, miring ≤ 10°. `tembus={{at, x, y, warna?}}` untuk transisi tembus titik (scene berikut `kind: "cut"` + `<Kamera datang>`). `<Lapisan kedalaman={0.6}>` di dalam Kamera untuk paralaks. Logo dan subtitle tidak ikut kamera.
+- `<Host bingkai={[{at, x, y, skala, abu, lama, potong}]} tutup={[detik]} hanyut file />`: mode B. Video host dari `public/host.mp4` (hasil `potong_jeda.py`), warna asli, tanpa suara (suara dari `vo.mp3`), sinkron dengan waktu komposisi. Skala minimum dihitung otomatis supaya tidak ada tepi kosong saat digeser. `lama` = lama peralihan (punch-in 0,35-0,45 dengan ease-out otomatis; kembali 0,6-0,8). `potong: true` = lompat seketika, jangan untuk punch-in. `tutup` = detik ABSOLUT lompatan gambar (`lompatan.json`) yang ditutup gelap singkat. `abu: true` = hitam putih sesaat.
 - `kind` transisi di video.json: `fade`, `push`, `iris`, `banjir` (lingkaran warna aksen), `tirai` (blok bertangga warna `C.ink`), `lesat` (geser cepat dengan kabur), `cut`.
 
 ## Penyelarasan subtitle dengan VO (WAJIB, di Codespace)
@@ -86,6 +88,9 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
 ## SFX dan logo
 - SFX: `[{ "at": detik, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3 }]` (durasi opsional), file di `public/sfx/`. Lihat `references/sfx-peta.md`.
 - Logo: `public/<LOGO_FILE>` (PNG asli) tampil otomatis di kanan atas, tinggi 78 px.
+
+## Git
+`.gitignore` hanya membuang `/*.wav` di akar proyek. SFX di `public/sfx/*.wav` harus ikut ter-push (sebelum 1.7.1 `*.wav` membuangnya).
 
 ## Struktur zip hasil
 ```

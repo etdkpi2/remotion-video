@@ -1,6 +1,9 @@
 # remotion-video
 
-Plugin Claude untuk membuat proyek video motion grafis pembelajaran dengan Remotion.
+Plugin Claude untuk membuat proyek video pembelajaran dengan Remotion, dalam dua mode:
+- **Mode A, Motion grafis**: video grafis penuh dari script + voice over mp3.
+- **Mode B, Video host**: grafis, teks, b-roll, dan penanda bab di atas video presenter (mp4); jeda panjang dipotong otomatis.
+Claude menanyakan mode di awal (atau menebaknya dari bahan yang dikirim, lalu mengonfirmasi).
 Claude membuat proyeknya (zip). Anda yang memasang, memeriksa, dan merender sendiri di GitHub Codespaces.
 Khusus pengguna Claude. Versi untuk Gemini dan GPT menyusul secara terpisah.
 
@@ -17,6 +20,10 @@ Repo privat: akun GitHub yang dipakai harus punya akses ke repo ini.
 Plugin lama `video-remotion-pld` boleh tetap terpasang; keduanya terpisah. Supaya Claude tidak bingung memilih, sebut "remotion-video" di permintaan, atau lepas plugin lama.
 
 ## Pakai
+
+Mode B (video host): lampirkan video host (mp4), script (untuk ejaan), SRT bila ada, dan b-roll/dokumen pendukung (opsional), lalu tulis "Buatkan video host dari bahan ini." Claude memotong jeda panjang (video dan suara di titik yang sama), mengirim `pratinjau.mp4` untuk dicek, mengusulkan pembagian bab dan bingkai host per scene, lalu melanjutkan langkah 4-6 di bawah seperti mode A. Host selalu berwarna asli; punch-in 3-5 kali, halus.
+
+Mode A (motion grafis):
 
 1. Buka chat baru. Lampirkan:
    - script (teks) dan voice over (mp3): wajib. Subtitle (SRT) tidak perlu; Claude membuatnya dari script dan mp3.
@@ -37,9 +44,10 @@ Bila sudah mengedit lalu ingin revisi dari Claude, push dulu dan kirim folder `s
 
 - `plugin/skills/remotion-video/SKILL.md`: alur kerja
 - `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan informatif, panduan pendampingan, peta SFX
-- `.../styles/`: daftar singkat 27 gaya (A sampai Z, AA) dan detail tiap gaya
-- `.../templat/`: kerangka proyek Remotion (Teks, LayarNilai, Balon dan BalonDialog (satu balon untuk dialog, bentuk mengikuti gaya), Karakter, KarakterVektor dengan seragam dan ekspresi wajah, LatarKantor, Objek, KartuFoto, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon, Rumus, KartuMelayang, JalurTitik, BentukBerubah, JudulEditorial, KotakSejajar, MejaMonitor), Kamera dan transisi banjir/tirai/lesat, subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
-- `.../scripts/`: pembuat subtitle otomatis (script + mp3), gambar kontak, data gambar, dan pemeriksa waktu baca teks, pemeriksa tata letak, pemeriksa suara VO, dan pemeriksa gabungan `cek_semua.py`
+- `.../references/mode-video-host.md`: alur dan standar mode B (video host)
+- `.../styles/`: daftar singkat 28 gaya (A sampai Z, AA, DG Dokumenter Gelap) dan detail tiap gaya; komponen gaya DG di `.../assets/gaya-dokumenter/`
+- `.../templat/`: kerangka proyek Remotion (Teks, LayarNilai, Balon dan BalonDialog (satu balon untuk dialog, bentuk mengikuti gaya), Karakter, KarakterVektor dengan seragam dan ekspresi wajah, LatarKantor, Objek, KartuFoto, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon, Rumus, KartuMelayang, JalurTitik, BentukBerubah, JudulEditorial, KotakSejajar, MejaMonitor), Kamera (dorong/geser/miring atau titik kunci) dan transisi banjir/tirai/lesat, Host untuk video presenter (mode B), subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
+- `.../scripts/`: pembuat subtitle otomatis (script + mp3), pemotong jeda video host `potong_jeda.py` (butuh ffmpeg), gambar kontak, data gambar, dan pemeriksa waktu baca teks, pemeriksa tata letak, pemeriksa suara VO, dan pemeriksa gabungan `cek_semua.py`
 - `.../uji/`: naskah uji 30 detik dan `CARA-UJI.md` (daftar periksa tiap versi). Tulis "uji plugin" di chat baru bersama naskah dan VO uji.
 - `CHANGELOG.md`: catatan perubahan semua versi
 - `.../assets/`: logo IDM Group untuk pojok kanan atas (PNG 1007x537, tulisan GROUP putih dengan bayangan tipis), aset seragam karakter (logo dada dan pin CINTA), dan 45 SFX (WAV, ±19 MB)

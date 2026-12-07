@@ -7,11 +7,37 @@
 //   <Kamera miring={7} miringX={-4}>  kartu bertumpuk tampak 3D, perlahan lurus  </Kamera>
 //   <Kamera tembus={{at: 7.2, x: 960, y: 540}}>...</Kamera>   lalu scene berikut kind "cut" dengan <Kamera datang>
 // Lapisan paralaks di dalam Kamera: <Lapisan kedalaman={0.6}> latar jauh </Lapisan>, <Lapisan kedalaman={1.3}> benda dekat </Lapisan>.
+//
+// Titik kunci (sejak 1.7.0, terutama mode video host dan grafis penuh yang berpindah dari elemen ke elemen):
+//   <Kamera kunci={[{at: 0, x: 960, y: 540, skala: 1}, {at: 2.4, x: 1300, y: 480, skala: 1.15}, {at: 5.0, x: 700, y: 600, skala: 1.1, kabur: 0}]}>
+//   x, y = titik kanvas yang dibawa ke tengah layar; skala 1 = normal (maks 1,6); putar derajat (maks ±4); kabur px (pindah fokus 8 -> 0).
+//   Di antara titik bergerak halus (ease in-out). Jarak antartitik minimal 0,35 detik. Bila `kunci` diisi, dorong/geser/miring diabaikan;
+//   fokus dan datang tetap berlaku;
+//   jangan memakai tembus bersama kunci (untuk transisi tembus, pakai mode dorong/geser).
 import React, {createContext, useContext} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Easing} from 'remotion';
 import {useT} from '../sceneTime';
-import {ramp, rampOut} from '../anim';
+import {lerp, ramp, rampOut} from '../anim';
 import {C} from '../theme';
+
+export type TitikKamera = {at: number; x?: number; y?: number; skala?: number; putar?: number; kabur?: number};
+
+const easeKunci = Easing.inOut(Easing.cubic);
+
+const nilaiDi = (t: number, kunci: TitikKamera[], ambil: (k: TitikKamera) => number | undefined, bawaan: number): number => {
+  const ada = kunci.filter((k) => ambil(k) !== undefined);
+  if (ada.length === 0) return bawaan;
+  if (t <= ada[0].at) return ambil(ada[0]) as number;
+  for (let i = 0; i < ada.length - 1; i++) {
+    const a = ada[i];
+    const b = ada[i + 1];
+    if (t <= b.at) {
+      const k = easeKunci(Math.min(1, Math.max(0, (t - a.at) / Math.max(0.001, b.at - a.at))));
+      return lerp(ambil(a) as number, ambil(b) as number, k);
+    }
+  }
+  return ambil(ada[ada.length - 1]) as number;
+};
 
 export type KameraProps = {
   children?: React.ReactNode;
@@ -35,6 +61,8 @@ export type KameraProps = {
   datang?: boolean;
   /** Tembus: pada detik `at` kamera masuk menembus titik (x, y) selama 0,7 s dan layar tertutup warna. Untuk transisi kind "cut". */
   tembus?: {at: number; x: number; y: number; warna?: string};
+  /** Titik kunci kamera [{at, x, y, skala, putar, kabur}] dalam detik scene. Menggantikan dorong/geser/miring. */
+  kunci?: TitikKamera[];
 };
 
 type Gerak = {x: number; y: number; s: number};
@@ -56,6 +84,7 @@ export const Kamera: React.FC<KameraProps> = ({
   fokus,
   datang,
   tembus,
+  kunci,
 }) => {
   const {t, d, t0} = useT();
   const a = mulai ?? 0;
@@ -68,9 +97,26 @@ export const Kamera: React.FC<KameraProps> = ({
   const rx = batas(miringX, 8) * (1 - k);
 
   let s = 1 + dr * k;
-  if (datang) s *= 1 + 0.25 * (1 - rampOut(t, t0, t0 + 0.8));
   let ox = pusatX;
   let oy = pusatY;
+  let tx = -gx * k;
+  let ty = -gy * k;
+  let putar = 0;
+  let kaburKunci = 0;
+  const pakaiKunci = !!kunci && kunci.length > 0;
+  if (kunci && pakaiKunci) {
+    const kx = nilaiDi(t, kunci, (q) => q.x, 960);
+    const ky = nilaiDi(t, kunci, (q) => q.y, 540);
+    s = Math.min(1.6, Math.max(1, nilaiDi(t, kunci, (q) => q.skala, 1)));
+    putar = batas(nilaiDi(t, kunci, (q) => q.putar, 0), 4);
+    kaburKunci = Math.max(0, nilaiDi(t, kunci, (q) => q.kabur, 0));
+    // titik (kx, ky) dibawa ke tengah layar, diperbesar dari tengah
+    ox = 960;
+    oy = 540;
+    tx = 960 - kx;
+    ty = 540 - ky;
+  }
+  if (datang) s *= 1 + 0.25 * (1 - rampOut(t, t0, t0 + 0.8));
   let tutup = 0;
   if (tembus) {
     const kt = ramp(t, tembus.at, tembus.at + 0.7);
@@ -80,18 +126,22 @@ export const Kamera: React.FC<KameraProps> = ({
     tutup = ramp(t, tembus.at + 0.35, tembus.at + 0.7);
   }
 
-  let blur = 0;
+  let blur = kaburKunci;
   if (fokus === 'masuk' || fokus === 'keduanya') blur = Math.max(blur, 14 * (1 - ramp(t, t0, t0 + 0.6)));
   if (fokus === 'keluar' || fokus === 'keduanya') blur = Math.max(blur, 14 * ramp(t, d - 0.5, d));
 
-  const gerak: Gerak = {x: -gx * k, y: -gy * k, s: s - 1};
+  const gerak: Gerak = {x: tx, y: ty, s: s - 1};
+  const ryAkhir = pakaiKunci ? 0 : ry;
+  const rxAkhir = pakaiKunci ? 0 : rx;
   return (
     <KameraCtx.Provider value={gerak}>
       <AbsoluteFill style={{perspective: 2400, overflow: 'hidden'}}>
         <AbsoluteFill
           style={{
             transformOrigin: `${ox}px ${oy}px`,
-            transform: `translate(${gerak.x}px, ${gerak.y}px) scale(${s}) rotateY(${ry}deg) rotateX(${rx}deg)`,
+            transform: pakaiKunci
+              ? `scale(${s}) rotate(${putar}deg) translate(${tx}px, ${ty}px)`
+              : `translate(${gerak.x}px, ${gerak.y}px) scale(${s}) rotateY(${ryAkhir}deg) rotateX(${rxAkhir}deg)`,
             filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined,
           }}
         >

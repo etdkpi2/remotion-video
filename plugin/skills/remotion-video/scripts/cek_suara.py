@@ -8,6 +8,8 @@ Tanpa vo.json: satu perkiraan untuk seluruh VO.
 Dengan vo.json (hasil buat_srt.py atau src/data/video.json): perkiraan per kalimat (cue), sehingga dialog
 pria-wanita bisa dipetakan ke `bicara={[[dari, sampai], ...]}` tiap karakter.
 Nada dasar median: < 150 Hz = PRIA, > 175 Hz = WANITA, di antaranya = RAGU (tanyakan pengguna).
+Sejak 1.7.1: bila VO berisi dua kelompok nada yang jelas terpisah (dialog), batas pria/wanita diambil dari VO itu
+sendiri (titik tengah kedua kelompok), sehingga suara pria bernada agak tinggi (150-175 Hz) tidak lagi RAGU.
 Ini perkiraan; bila pengguna sudah menyebut suara VO, jawaban pengguna yang dipakai.
 """
 import json
@@ -53,9 +55,53 @@ def nada_bingkai(x):
     return np.array(waktu), np.array(hasil)
 
 
-def label(f0):
+def ambang_dialog(f, w=None):
+    """Batas nada pria/wanita dari VO itu sendiri bila ada dua kelompok nada yang jelas (dialog).
+
+    Bingkai bersuara dikelompokkan per potongan ucapan (terpisah jeda > 0,2 s, butuh waktu `w`), lalu median tiap
+    potongan dibagi dua kelompok (2-means pada log nada, berbobot jumlah bingkai). Dipakai hanya bila kedua pusat
+    berjarak >= 1,3x, kelompok kecil >= 5% bingkai, pusat rendah < 185 Hz dan pusat tinggi > 170 Hz.
+    Kembalikan (batas, pusat_rendah, pusat_tinggi) atau None (satu jenis suara).
+    """
+    if f is None or len(f) < 50:
+        return None
+    f = np.asarray(f, dtype=float)
+    if w is not None and len(w) == len(f):
+        w = np.asarray(w, dtype=float)
+        putus = np.where(np.diff(w) > 0.2)[0] + 1
+        potong = [p for p in np.split(np.arange(len(f)), putus) if len(p) >= 5]
+        nilai = np.log(np.array([np.median(f[p]) for p in potong]))
+        bobot = np.array([len(p) for p in potong], dtype=float)
+    else:
+        nilai, bobot = np.log(f), np.ones(len(f))
+    if len(nilai) < 2:
+        return None
+    a, b = nilai.min(), nilai.max()
+    for _ in range(50):
+        bawah = np.abs(nilai - a) <= np.abs(nilai - b)
+        if bawah.all() or (~bawah).all():
+            return None
+        a2 = np.average(nilai[bawah], weights=bobot[bawah])
+        b2 = np.average(nilai[~bawah], weights=bobot[~bawah])
+        if abs(a2 - a) < 1e-5 and abs(b2 - b) < 1e-5:
+            break
+        a, b = a2, b2
+    lo, hi = float(np.exp(a)), float(np.exp(b))
+    porsi = min(bobot[bawah].sum(), bobot[~bawah].sum()) / bobot.sum()
+    if hi / lo < 1.3 or porsi < 0.05 or lo >= 185 or hi <= 170:
+        return None
+    return float(np.sqrt(lo * hi)), lo, hi
+
+
+def label(f0, batas=None):
     if f0 is None or np.isnan(f0):
         return 'TIDAK TERBACA'
+    if batas:
+        if f0 < batas / 1.06:
+            return 'PRIA'
+        if f0 > batas * 1.06:
+            return 'WANITA'
+        return 'RAGU'
     if f0 < 150:
         return 'PRIA'
     if f0 > 175:
@@ -72,12 +118,16 @@ def main():
     print(f'Seluruh VO: nada median {semua:.0f} Hz -> {label(semua)}')
     if len(sys.argv) > 2:
         cues = json.load(open(sys.argv[2], encoding='utf-8'))['cues']
+        amb = ambang_dialog(f, w)
+        batas = amb[0] if amb else None
+        if amb:
+            print(f'Dua kelompok nada: sekitar {amb[1]:.0f} Hz dan {amb[2]:.0f} Hz. Batas pria/wanita untuk VO ini: {amb[0]:.0f} Hz.')
         print(f'\n{"Cue":<5}{"Scene":<7}{"Detik":<14}{"Hz":>6}  Suara   Teks')
         hitung = {}
         for i, c in enumerate(cues, 1):
             m = (w >= c['from']) & (w <= c['to'])
             hz = float(np.median(f[m])) if m.sum() >= 5 else float('nan')
-            lb = label(hz)
+            lb = label(hz, batas)
             hitung[lb] = hitung.get(lb, 0) + 1
             print(f'{i:<5}{c["scene"]:<7}{c["from"]:>5.1f}-{c["to"]:<7.1f}{hz:>6.0f}  {lb:<7} {c["text"][:50]}')
         print('\nRingkasan: ' + ', '.join(f'{k} {v}' for k, v in hitung.items()))

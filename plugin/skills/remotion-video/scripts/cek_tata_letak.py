@@ -24,7 +24,7 @@ KARAKTER = ('KarakterVektor', 'Karakter')
 
 
 DIKENAL = set(TEKS_LIKE + KARAKTER + ('Objek', 'MejaMonitor', 'KartuFoto', 'LatarKantor', 'Kamera', 'AbsoluteFill', 'Sequence',
-               'BarisanIkon', 'BentukBerubah', 'JalurTitik', 'Img', 'Audio', 'Video', 'OffthreadVideo', 'Series', 'Fragment'))
+               'BarisanIkon', 'BentukBerubah', 'JalurTitik', 'Host', 'Lapisan', 'Img', 'Audio', 'Video', 'OffthreadVideo', 'Series', 'Fragment'))
 
 
 def angka(v):
@@ -230,6 +230,27 @@ def main():
             if m.group(1) not in DIKENAL:
                 nm = re.search(r'name="([^"]*)"', m.group(2))
                 temuan.append((nama, nm.group(1) if nm else m.group(1), 'MANUAL', f'komponen buatan sendiri <{m.group(1)}>: cek tumpukan dengan teks/karakter di gambar diam'))
+        # Kamera titik kunci (1.7.1): teks di dalam Kamera tidak boleh terpotong tepi layar di titik kunci mana pun
+        km = re.search(r'<Kamera\b(.*?)>(.*)</Kamera>', src, re.S)
+        if km and 'kunci=' in km.group(1):
+            isi = km.group(2)
+            lapisan = ''.join(re.findall(r'<Lapisan\b.*?</Lapisan>', isi, re.S))
+            titik = []
+            for obj in re.findall(r'\{([^{}]*)\}', km.group(1).split('kunci=', 1)[1]):
+                kv = dict(re.findall(r'(\w+)\s*:\s*([-\d.]+)', obj))
+                if 'at' in kv:
+                    titik.append((float(kv['at']), float(kv.get('x', 960)), float(kv.get('y', 540)), float(kv.get('skala', 1)) or 1))
+            for jenis, label, k, w, a in el:
+                if jenis not in TEKS_LIKE or a['_mentah'] not in isi or (lapisan and a['_mentah'] in lapisan):
+                    continue
+                for at, x, y, sk in titik:
+                    if not (w[0] <= at <= w[1]):
+                        continue
+                    lihat = (x - 960 / sk, y - 540 / sk, x + 960 / sk, y + 540 / sk)
+                    porsi = iris(k, lihat) / luas(k)
+                    if 0.02 < porsi < 0.97:
+                        temuan.append((nama, label, 'KAMERA', f'terpotong tepi layar di titik kunci detik {at:g} (x {x:g}, skala {sk:g}); geser x titik kunci ke arah 960 atau kecilkan skala'))
+                        break
         # nilai pendek (angka + satuan) di kotak/layar harus tepat di tengah
         for jenis, label, k, w, a in el:
             if jenis != 'Teks':
@@ -311,6 +332,11 @@ def main():
             for j in range(i + 1, len(kotak_latar)):
                 a, b = kotak_latar[i], kotak_latar[j]
                 if not sama_waktu(a[3], b[3]):
+                    continue
+                # hanya kotak yang setara: ukuran huruf sama (±10%) dan warna latar sama. Judul berpita dengan pill
+                # di bawahnya, atau label bab berdampingan dengan warna berbeda, bukan deretan kotak setara (1.7.1).
+                ua, ub = angka(a[4].get('ukuran')) or 48, angka(b[4].get('ukuran')) or 48
+                if abs(ua - ub) / max(ua, ub) > 0.1 or teks_dari(a[4].get('latar')) != teks_dari(b[4].get('latar')):
                     continue
                 sejajar = abs(a[2][1] - b[2][1]) < 12 or abs(a[2][0] - b[2][0]) < 12
                 wa, ha = a[2][2] - a[2][0], a[2][3] - a[2][1]

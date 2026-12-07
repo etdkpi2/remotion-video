@@ -120,7 +120,7 @@ Warna: `latar` = warna terang dari palet gaya (atau gelap untuk gaya berlatar pa
 Balon pikiran (`Balon jenis="pikiran"`) memakai bentuk gaya dengan ekor bulatan; `awan` cocok untuk pikiran di semua gaya.
 
 ## Latar perkantoran (`LatarKantor`)
-Setiap scene yang menampilkan karakter `blazer` atau `sweater` berlatar perkantoran (kecuali pengguna meminta lain). Karakter bawaan dan kapan munculnya: `references/karakter-bawaan.md`. Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
+Setiap scene yang menampilkan karakter `blazer` atau `sweater` di kantor berlatar perkantoran (kecuali pengguna meminta lain). Adegan yang menurut script terjadi di luar kantor (toko, perjalanan, halte, jalan, parkir) memakai latar tempat itu yang digambar dengan kode sesuai gaya. Karakter bawaan dan kapan munculnya: `references/karakter-bawaan.md`. Seragam `toko` boleh memakai latar ini bila adegannya di kantor.
 - `<LatarKantor varian palet />`, diletakkan paling bawah di scene (sebelum karakter dan teks). Gambar SVG penuh 1920x1080, lantai mulai y 700, jadi kaki karakter (y 900-1000) berdiri di lantai.
 - 10 varian: `ruang-kerja`, `kubikel`, `ruang-rapat`, `lobi` (dinding logo dari `LOGO_FILE`), `pantry`, `ruang-manajer`, `ruang-pelatihan`, `lorong`, `ruang-arsip`, `area-santai`. Daftar ada di `VARIAN_KANTOR`.
 - Pilih varian yang cocok dengan isi narasi tiap scene (rapat → `ruang-rapat`, pelatihan → `ruang-pelatihan`, istirahat → `pantry` atau `area-santai`). Variasikan antar scene; varian yang sama boleh berulang bila ceritanya tetap di ruang yang sama.
@@ -147,6 +147,7 @@ Kamera membuat gambar terasa sinematik, tetapi HALUS: pengguna tidak ingin gerak
   - `geserX/geserY` ≤ 80 px untuk adegan lebar (deretan kartu, jalur proses).
   - `miring` 5-8° (dan/atau `miringX` 3-5°) untuk tumpukan kartu atau layar aplikasi yang tampak 3D, perlahan lurus.
 - Tambahan opsional: `fokus="masuk"` untuk pembuka scene (kabur → tajam 0,6 s); `datang` membuka scene dari dekat; `tembus={{at, x, y}}` menutup scene dengan masuk menembus satu titik (scene berikutnya `kind: "cut"` + `datang`).
+- Titik kunci (pengganti gerak utama, sejak 1.7.0): `kunci={[{at, x, y, skala, putar, kabur}]}` membawa titik (x, y) ke tengah layar dan berpindah halus antartitik. Untuk scene yang berpindah dari elemen ke elemen (grafis penuh mode B, papan atau diagram lebar). Maks 4 titik, jarak ≥ 0,35 detik, `skala` 1-1,3 (maks 1,6), `putar` ≤ 2°, `kabur` 6-8 → 0 untuk pindah fokus. Jangan bersama `tembus`. Area yang terlihat di satu titik = x ± 960/skala dan y ± 540/skala; teks yang sedang tampil harus utuh di dalamnya atau sepenuhnya di luar, tidak terpotong tepi. Untuk tata letak selebar layar (deretan kotak 1600 px ke atas), jaga x titik di 880-1040 dengan skala ≤ 1,05, atau taruh judul dan penanda bab di luar `Kamera`. `cek_tata_letak.py` memeriksa ini (KAMERA, sejak 1.7.1).
 - `mulai`/`selesai` menjatuhkan gerak pada kalimat yang tepat; tanpa itu gerak berlangsung sepanjang narasi scene.
 - `<Lapisan kedalaman>` di dalam Kamera: 0,5-0,8 untuk latar atau judul jauh, 1,2-1,5 untuk kartu di depan. Maksimal 3 lapisan.
 - Jangan: dorong + geser + miring sekaligus; tembus di dua scene berturut-turut; gerak kamera saat teks panjang sedang dibaca (dorong saja, ≤ 0,04); kamera pada scene yang karakternya sedang mode `hadap` (pilih salah satu).

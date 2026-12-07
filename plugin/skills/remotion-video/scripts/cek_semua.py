@@ -21,6 +21,11 @@ Menjalankan:
      - aksesori (topi, helm, kacamata, masker) tidak dipasang sebagai Objek terpisah; harus prop karakter
      - logo karakter (logoBaju, logoTopi) memakai file dari pengguna yang ada di public/, bukan tiruan gambar kode
      - topi tidak dipasang bersama rambut kerudung (tidak akan tampil)
+     - (1.7.1) tiap scene punya <Kamera> atau <Host>; transisi tidak sama berturut-turut, minimal 3 jenis, transisi besar
+       (banjir/tirai) maks satu per 3 scene; bila SFX ya: tiap pergantian scene punya SFX, file SFX ada, dan .gitignore
+       tidak membuang public/sfx/*.wav
+     - mode B (ada <Host>): public/host.mp4 ada, < 100 MB, durasinya sama dengan vo.mp3, tidak ada punch-in
+       dengan `potong: true`, host tidak diberi filter gelap, dan video asli tidak ikut di public/
 Kode keluar 1 bila ada temuan. Perbaiki semuanya, lalu jalankan lagi sampai bersih.
 """
 import json
@@ -160,6 +165,43 @@ def main():
             if not os.path.exists(os.path.join(pub, m.group(1))) and not os.path.exists(os.path.join(pub, 'gambar', m.group(1))):
                 tambah(nama, f'file {m.group(1)} tidak ada di public/ maupun public/gambar/')
 
+    # mode B: video host
+    pakai_host = False
+    for nama in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not nama.endswith('.tsx'):
+            continue
+        s = open(os.path.join(folder, nama), encoding='utf-8').read()
+        for m in re.finditer(r'<Host\b(.*?)/>', s, re.S):
+            pakai_host = True
+            isi = m.group(1)
+            for b in re.finditer(r'\{([^{}]*)\}', isi):
+                if re.search(r'potong\s*:\s*true', b.group(1)) and re.search(r'skala\s*:\s*1\.[1-9]', b.group(1)):
+                    tambah(nama, 'punch-in host dengan potong: true (lompat seketika); pakai lama 0,35-0,45 tanpa potong')
+            if re.search(r'brightness|filter', isi):
+                tambah(nama, 'Host diberi filter; host wajib warna asli (hitam putih hanya lewat abu: true sesaat)')
+    if pakai_host:
+        hp = os.path.join(pub, 'host.mp4')
+        if not os.path.exists(hp):
+            tambah('host', 'scene memakai <Host> tetapi public/host.mp4 tidak ada (hasil potong_jeda.py)')
+        else:
+            if os.path.getsize(hp) > 100 * 1024 * 1024:
+                tambah('host', 'public/host.mp4 lebih dari 100 MB (ditolak GitHub); kodekan ulang lewat potong_jeda.py')
+            vp = os.path.join(pub, (video or {}).get('voFile', 'vo.mp3'))
+            if shutil.which('ffprobe') and os.path.exists(vp):
+                def durasi(f):
+                    try:
+                        return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
+                                                    capture_output=True, text=True).stdout.strip())
+                    except ValueError:
+                        return None
+                dh, dv = durasi(hp), durasi(vp)
+                if dh and dv and abs(dh - dv) > 0.3:
+                    tambah('host', f'durasi host.mp4 {dh:.2f}s dan vo.mp3 {dv:.2f}s berbeda; keduanya harus hasil potong_jeda.py yang sama')
+        for f in os.listdir(pub) if os.path.isdir(pub) else []:
+            fp = os.path.join(pub, f)
+            if f.lower().endswith(('.mp4', '.mov')) and f not in ('host.mp4', 'outro.mp4') and os.path.getsize(fp) > 50 * 1024 * 1024:
+                tambah('host', f'public/{f} besar ({os.path.getsize(fp) // (1024 * 1024)} MB); video asli jangan ikut zip')
+
     kvf = os.path.join(src, 'components/KarakterVektor.tsx')
     if os.path.exists(kvf):
         kvs = open(kvf, encoding='utf-8').read()
@@ -167,6 +209,51 @@ def main():
             tambah('KarakterVektor.tsx', 'ada <text> di karakter (tiruan logo atau tulisan?); logo memakai file pengguna lewat logoBaju/logoTopi')
         if re.search(r'blush|pipi', kvs, re.I) and re.search(r'#F[0-9A-F]{2}9[0-9A-F]{2}|pink', kvs, re.I):
             tambah('KarakterVektor.tsx', 'pipi merah muda (blush) kembali muncul; sudah dihapus sejak 1.6.4')
+
+    # standar visual umum 2c (1.7.1): kamera tiap scene, transisi beragam dan bersuara, transisi besar jarang
+    if video and scene_files:
+        try:
+            idx_src = open(os.path.join(src, 'scenes/index.ts'), encoding='utf-8').read()
+        except OSError:
+            idx_src = ''
+        for komp in scene_files:
+            m = re.search(r'import\s*\{\s*' + re.escape(komp) + r'\s*\}\s*from\s*[\'"]\./([^\'"]+)[\'"]', idx_src)
+            fp = os.path.join(src, 'scenes', (m.group(1) if m else komp) + '.tsx')
+            if os.path.exists(fp):
+                isi_scene = open(fp, encoding='utf-8').read()
+                if not re.search(r'<(Kamera|Host)\b', isi_scene):
+                    tambah('kamera', f'{os.path.basename(fp)} tanpa <Kamera> (atau <Host> di mode B); kamera tidak boleh statis (aturan-umum 2c no. 1)')
+        scenes = video.get('scenes', [])
+        jenis = [sc.get('kind', 'cut') for sc in scenes]
+        besar = ['banjir', 'tirai']
+        for i in range(1, len(jenis)):
+            if jenis[i] == jenis[i - 1] and jenis[i] != 'cut':
+                tambah('transisi', f'scene {i} dan {i + 1} memakai transisi {jenis[i]} berturut-turut; ganti salah satu')
+        for i in range(len(jenis) - 2):
+            if sum(1 for k in jenis[i:i + 3] if k in besar) > 1:
+                tambah('transisi', f'scene {i + 1}-{i + 3}: lebih dari satu transisi besar (banjir/tirai) dalam 3 scene')
+        if len(jenis) >= 4 and len({k for k in jenis[1:]}) < 3:
+            tambah('transisi', 'kurang dari 3 jenis transisi; variasikan (fade, push, iris, banjir, tirai, lesat, atau animasi di scene cut)')
+        if re.search(r'ENABLE_SFX:\s*boolean\s*=\s*true', flags):
+            try:
+                sfx = json.load(open(os.path.join(src, 'data/sfx.json'), encoding='utf-8'))
+            except (OSError, ValueError):
+                sfx = []
+            awal = {}
+            for c in video.get('cues', []):
+                awal.setdefault(c.get('scene'), float(c.get('from', 0)))
+            for n, sc in enumerate(scenes[1:], 2):
+                t = awal.get(sc.get('id'))
+                if t is None:
+                    continue
+                if not any(t - 1.0 <= float(e.get('at', -99)) <= t + 0.5 for e in sfx):
+                    tambah('sfx', f'transisi ke scene {n} (detik {t:.2f}) tanpa SFX; transisi selalu bersuara (sfx-peta.md)')
+            for e in sfx:
+                if not os.path.exists(os.path.join(pub, 'sfx', e.get('file', ''))):
+                    tambah('sfx', f'public/sfx/{e.get("file")} tidak ada')
+            gi = os.path.join(root, '.gitignore')
+            if os.path.exists(gi) and re.search(r'^\*\.wav\s*$', open(gi, encoding='utf-8').read(), re.M):
+                tambah('.gitignore', '`*.wav` membuat public/sfx/*.wav tidak ikut ter-push; ganti dengan `/*.wav`')
 
     for s, out in hasil.items():
         print(f'== {s} ==\n{out}\n')
