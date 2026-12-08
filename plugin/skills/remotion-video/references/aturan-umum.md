@@ -126,6 +126,7 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Topi atau aksesori terpisah dari karakter: pakai prop `topi`/`kacamata` atau varian di `KarakterVektor.tsx`, jangan `Objek`.
   - Nilai di layar atau kotak ("6 °C" di layar chiller, harga di papan) condong ke satu sisi: pakai `LayarNilai` (kotak dan teks digambar bersama, teks tepat di tengah), atau `Teks` dengan `rata="center"`, `lebarTetap`, dan `lebar`/`tinggi` sama dengan kotaknya. `cek_tata_letak.py` memeriksa ini (TENGAH).
   - Wajah karakter datar sepanjang video: beri `ekspresi` per kalimat sesuai isi.
+  - Wajah marah atau sedih padahal kalimatnya percakapan atau instruksi biasa (`serius` dan `khawatir` salah pakai, pendengar ikut meniru): ganti ke `netral` atau `senang`. Aturan di `karakter-bawaan.md` (sejak 1.7.2).
   - Istilah asing di dalam kotak tampil dengan bintang (`*chiller*`): semua komponen teks kini mendukung miring; tetap tulis `*kata*`.
   - Dialog salah dibagi (kalimat pria jatuh ke suara wanita): beri penanda `[pria]`/`[wanita]` di `narasi.txt` agar `buat_srt.py` membagi di pergantian suara.
   - Logo di baju karakter digambar tiruan: minta file logo pengguna, pasang lewat `logoBaju`/`logoTopi`.

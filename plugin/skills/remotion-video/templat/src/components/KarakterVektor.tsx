@@ -31,9 +31,9 @@ type Wajah = {
 const WAJAH: Record<EkspresiVektor, Wajah> = {
   senang: {ak: [0, 0, 11], an: [0, 0, 11], mata: 1, lebar: 26, senyum: 22, miring: 0, o: 0},
   netral: {ak: [0, 2, 6], an: [0, 2, 6], mata: 1, lebar: 20, senyum: 6, miring: 0, o: 0},
-  khawatir: {ak: [8, -12, 3], an: [8, -12, 3], mata: 1.05, lebar: 20, senyum: -12, miring: 0, o: 0},
+  khawatir: {ak: [4, -7, 3], an: [4, -7, 3], mata: 1.03, lebar: 20, senyum: -5, miring: 0, o: 0},
   kaget: {ak: [-3, -4, 15], an: [-3, -4, 15], mata: 1.3, lebar: 14, senyum: 0, miring: 0, o: 1},
-  serius: {ak: [-3, 7, 0], an: [-3, 7, 0], mata: 0.8, lebar: 22, senyum: -3, miring: 0, o: 0},
+  serius: {ak: [0, 3, 2], an: [0, 3, 2], mata: 0.95, lebar: 22, senyum: 0, miring: 0, o: 0},
   bingung: {ak: [-4, -2, 13], an: [4, 6, 2], mata: 1, lebar: 20, senyum: 2, miring: 7, o: 0},
 };
 const campur = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -163,8 +163,9 @@ export type KarakterVektorProps = {
   /** Warna topi atau helm (bawaan: biru tua untuk satpam, warna baju untuk pet, kuning untuk helm). */
   warnaTopi?: string;
   /**
-   * Ekspresi wajah per kalimat: [{at, ekspresi}] (detik scene). Bawaan 'senang'. Pilih sesuai isi kalimat:
-   * kabar baik = senang, masalah = khawatir, kejutan = kaget, instruksi/aturan = serius, pertanyaan/ragu = bingung.
+   * Ekspresi wajah per kalimat: [{at, ekspresi}] (detik scene). Bawaan 'senang'. Percakapan atau penjelasan biasa = 'netral'
+   * (atau 'senang' untuk sambutan dan penutup). Ekspresi lain hanya bila isi kalimat memang menuntutnya: masalah nyata = khawatir,
+   * kejutan = kaget, larangan atau peringatan keras = serius, pertanyaan atau ragu = bingung. Setelah itu kembali ke netral/senang.
    */
   ekspresi?: {at: number; ekspresi: EkspresiVektor}[];
   /** Kacamata yang menempel di wajah (ikut angguk dan berbalik). */

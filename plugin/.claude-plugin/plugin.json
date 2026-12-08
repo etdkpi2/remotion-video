@@ -1,6 +1,6 @@
 {
   "name": "remotion-video",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Membuat proyek video pembelajaran (Remotion, 16:9) dalam dua mode yang dipilih di awal: (A) motion grafis penuh dari script dan voice over mp3, atau (B) grafis di atas video host/presenter (jeda dipotong otomatis, host warna asli, punch-in halus, penanda bab). Dengan aset gambar pengguna, 28 gaya pilihan (termasuk Dokumenter Gelap), karakter vektor (seragam toko, pakaian kantor, satpam) dengan dialog satu balon, latar perkantoran, komponen infografis (angka, grafik, label, perbandingan, ceklis, linimasa, ikon, rumus, jalur proses), kamera halus bertitik kunci, logo IDM Group, dan SFX opsional. Khusus pengguna Claude.",
   "author": {
     "name": "ETD"

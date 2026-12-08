@@ -54,7 +54,7 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 - [ ] Kalimat dialog terbagi benar: "Siap, Bu!" jatuh di suara pria (Mas Dodi), bukan wanita.
 - [ ] Nilai di layar (mis. "6 °C" di layar chiller) tepat di tengah kotaknya.
 - [ ] Istilah asing di kotak rekap (`KotakSejajar`) miring, tanpa tanda bintang.
-- [ ] Wajah karakter berekspresi sesuai kalimat (mis. Bu Rina khawatir saat suhu 6 °C, Mas Dodi serius saat "Siap, Bu!").
+- [ ] Wajah karakter berekspresi sesuai kalimat (mis. Bu Rina khawatir saat suhu 6 °C). Percakapan biasa dan instruksi (mis. "Atur ke 3 derajat, cek lagi 15 menit", "Siap, Bu!") `netral` atau `senang`, tidak terlihat marah atau sedih; tokoh yang mendengar tidak ikut berekspresi negatif.
 - [ ] Bu Rina (kantor) tampil di toko sebagai penyelia tanpa dipaksa ke latar kantor.
 
 ### Versi 1.7.0
