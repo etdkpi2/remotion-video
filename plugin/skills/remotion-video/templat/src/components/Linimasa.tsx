@@ -7,7 +7,7 @@ import {Interactive} from 'remotion';
 import {useT} from '../sceneTime';
 import {pop, rampOut} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
-import {KotakEdit, angka} from './KotakEdit';
+import {KotakEdit, angka, tulisan} from './KotakEdit';
 import {tampil} from './infoDasar';
 import {denganMiring} from './miring';
 
@@ -25,11 +25,16 @@ export type LinimasaProps = {
   warnaTeks?: string;
   masuk?: number;
   keluar?: number | null;
+  teks1?: string;
+  teks2?: string;
+  teks3?: string;
+  teks4?: string;
   style?: React.CSSProperties;
 };
 
-const LinimasaGambar: React.FC<LinimasaProps> = ({titik, x, y, lebar = 1600, ukuran = 34, warna = C.accent, warnaGaris = C.white, warnaTeks = C.white, masuk = 0, keluar}) => {
+const LinimasaGambar: React.FC<LinimasaProps> = ({titik, x, y, lebar = 1600, ukuran = 34, warna = C.accent, warnaGaris = C.white, warnaTeks = C.white, masuk = 0, keluar, teks1, teks2, teks3, teks4}) => {
   const {t} = useT();
+  const overrides = [teks1, teks2, teks3, teks4];
   const vis = tampil(t, masuk, keluar, 0.4);
   if (vis <= 0.001) return null;
   const n = Math.min(6, titik.length);
@@ -60,7 +65,7 @@ const LinimasaGambar: React.FC<LinimasaProps> = ({titik, x, y, lebar = 1600, uku
         return (
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: px(i) - 160, width: 320, top: 160 - 50 - ukuran * 1.2, textAlign: 'center', fontFamily: FONT_JUDUL, fontWeight: 900, fontSize: ukuran * (ini ? 1.15 : 1), color: ini ? warna : warnaTeks, opacity: k, transform: `translateY(${(1 - k) * 14}px)`}}>
-              {denganMiring(tt.label)}
+              {denganMiring(overrides[i] || tt.label)}
             </div>
             {tt.sub && (
               <div style={{position: 'absolute', left: px(i) - 160, width: 320, top: 160 + 46, textAlign: 'center', fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran * 0.85, lineHeight: 1.2, color: warnaTeks, opacity: k * (ini ? 1 : 0.75)}}>
@@ -89,6 +94,10 @@ export const Linimasa = Interactive.create({
     y: angka(520, 'Tinggi garis (y)'),
     lebar: angka(1600, 'Panjang garis (px)', 1, 400, 1800),
     ukuran: angka(34, 'Ukuran huruf (px)', 1, 22, 64),
+    teks1: tulisan('', 'Ganti label titik 1'),
+    teks2: tulisan('', 'Ganti label titik 2'),
+    teks3: tulisan('', 'Ganti label titik 3'),
+    teks4: tulisan('', 'Ganti label titik 4'),
     masuk: angka(0, 'Detik garis mulai', 0.05),
     keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
   },

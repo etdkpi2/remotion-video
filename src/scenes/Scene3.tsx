@@ -1,39 +1,105 @@
-// Scene 3 - AKAR BERBEDA (27,9-49,6 s). Pohon dengan dua rekan berselisih di dekat batangnya. Tanah menjadi
-// tembus pandang dan memperlihatkan akar yang bentuknya berbeda-beda. Diakhiri wipe kotak piksel.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {defineScene} from '../sceneTime';
+import {defineScene, useT} from '../sceneTime';
 import {C} from '../theme';
+import {Kamera} from '../components/Kamera';
+import {BentukBerubah} from '../components/BentukBerubah';
+import {KotakSejajar} from '../components/KotakSejajar';
+import {JudulEditorial} from '../components/JudulEditorial';
 import {Teks} from '../components/Teks';
-import {KarakterVektor} from '../components/KarakterVektor';
-import {Ikon} from '../components/Ikon';
-import {Akar, Pohon} from '../components/ElemenPiksel';
-import {LatarPiksel, WipePiksel} from '../components/Latar';
 
-const Content: React.FC = () => (
-  <AbsoluteFill>
-    <LatarPiksel jenis="tanah" horizon={552} kamera={600} matahariX={240} tembus={[1.0, 2.4]} />
-    <Pohon name="Pohon" x={960} y={576} masuk={-0.3} />
-    <Akar name="Akar bercabang (informasi)" x={924} y={612} bentuk="cabang" arah={-1} masuk={2.5} tumbuh={1.4} sorot={[12.9, 15.9]} />
-    <Akar name="Akar lurus" x={960} y={612} bentuk="lurus" arah={1} masuk={2.8} tumbuh={1.4} />
-    <Akar name="Akar zigzag" x={984} y={612} bentuk="zigzag" arah={1} masuk={3.1} tumbuh={1.4} />
-    <Akar name="Akar menjalar (aturan)" x={996} y={612} bentuk="menjalar" arah={1} masuk={3.4} tumbuh={1.4} sorot={[14.4, 15.9]} />
-    <Akar name="Akar ikal" x={912} y={612} bentuk="ikal" arah={-1} masuk={3.7} tumbuh={1.2} />
-    <KarakterVektor name="Rekan pria" ekspresi={[{at: -10, ekspresi: 'kesal'}, {at: 16.1, ekspresi: 'senyum'}, {at: 20.0, ekspresi: 'kesal'}]} x={600} y={570} tinggi={500} rambut="pendek" warna={{baju: '#8C5BD6', celana: '#2B1B4F', aksen: '#FFC20E', kulit: '#E8B691', rambut: '#2A1A14'}} pose={[{at: -10, pose: 'menunjuk'}, {at: 16.1, pose: 'turun'}, {at: 20.0, pose: 'menunjuk'}]} hadap="kanan" bicara={false} seed="pria" garis masuk={-0.2} mode={[{at: 0, mode: 'goyang'}, {at: 16.1, mode: 'diam'}, {at: 20.0, mode: 'goyang'}]} />
-    <KarakterVektor name="Rekan wanita" ekspresi={[{at: -10, ekspresi: 'kesal'}, {at: 16.1, ekspresi: 'senyum'}, {at: 20.0, ekspresi: 'kesal'}]} x={1330} y={570} tinggi={500} rambut="panjang" warna={{baju: '#22A6B3', celana: '#1A1030', aksen: '#FFF6E0', kulit: '#F1C7A0', rambut: '#5A3A2A'}} pose={[{at: -10, pose: 'menunjuk'}, {at: 16.1, pose: 'turun'}, {at: 20.0, pose: 'menunjuk'}]} hadap="kiri" bicara={false} seed="wanita" garis masuk={0} />
-    <Teks name="Akar konflik berbeda-beda" teks="Akar konflik berbeda-beda" x={60} y={650} lebar={640} ukuran={46} tebal={800} warna={C.accent} latar={C.ink} radius={0} masuk={2.45} keluar={10.7} />
-    <Teks name="Tidak semuanya soal sikap orang" teks="Tidak semuanya soal sikap orang" x={60} y={756} lebar={640} ukuran={36} tebal={700} warna={C.cream} latar={C.ink} radius={0} masuk={4.3} keluar={10.7} />
-    <Ikon name="Balon tegang" jenis="balonTegang" x={420} y={120} ukuran={170} masuk={7.4} keluar={10.7} />
-    <Ikon name="Tanda seru" jenis="seru" x={1470} y={120} ukuran={56} masuk={9.4} keluar={10.7} />
-    <Ikon name="Kaca pembesar ke akar" jenis="lup" x={560} y={690} ukuran={150} masuk={11.0} keluar={16.0} />
-    <Teks name="Informasi tidak sampai" teks="Informasi tidak sampai" x={220} y={846} lebar={540} ukuran={38} tebal={800} warna={C.ink} latar={C.accent} radius={0} masuk={12.8} keluar={16.0} />
-    <Teks name="Aturan tidak jelas" teks="Aturan tidak jelas" x={1290} y={700} lebar={520} ukuran={38} tebal={800} warna={C.ink} latar={C.accent} radius={0} masuk={14.3} keluar={16.0} />
-    <Ikon name="Tangan menangani permukaan" jenis="tangan" x={330} y={200} ukuran={230} masuk={16.2} keluar={19.9} />
-    <Ikon name="Kilau daun 1" jenis="kilau" x={760} y={150} ukuran={60} masuk={17.3} keluar={19.9} />
-    <Ikon name="Kilau daun 2" jenis="kilau" x={1150} y={230} ukuran={50} masuk={18.3} keluar={19.9} />
-    <Ikon name="Petir ketegangan" jenis="petir" x={960} y={150} ukuran={120} masuk={20.0} />
-    <WipePiksel tutup={21.25} />
-  </AbsoluteFill>
-);
+const Content: React.FC = () => {
+  const {t} = useT();
+
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 65% 40%, ${C.navyMid} 0%, ${C.bg} 55%, ${C.ink} 100%)`}}>
+      <Kamera
+        kunci={[
+          {at: 0, x: 960, y: 540, skala: 1.0, putar: 0, kabur: 4},
+          {at: 1.2, x: 960, y: 540, skala: 1.04, putar: 0, kabur: 0},
+          {at: 6.5, x: 1020, y: 550, skala: 1.06, putar: 0, kabur: 0},
+        ]}
+      >
+        <svg
+          width={1920}
+          height={1080}
+          viewBox="0 0 1920 1080"
+          style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
+        >
+          <circle cx={1540} cy={260} r={240} fill={C.accent} opacity={0.16} />
+          <circle cx={340} cy={820} r={280} fill={C.yellow} opacity={0.11} />
+          <line x1={760} y1={520} x2={1760} y2={520} stroke={C.cream} strokeWidth={3} strokeDasharray="10 10" opacity={0.45} />
+        </svg>
+
+        <Teks
+          name="Label Part 2"
+          teks="TRAINING DESIGN PART DUA"
+          x={140}
+          y={100}
+          lebar={760}
+          ukuran={28}
+          tebal={800}
+          warna={C.ink}
+          latar={C.yellow}
+          radius={10}
+          padding={10}
+          putar={0}
+          masuk={0.1}
+          animasi="geser"
+        />
+
+        <JudulEditorial
+          name="Judul fokus Part 2"
+          tegas="BAGAIMANA BLUEPRINT MENJADI"
+          miring="konten yang fokus"
+          stabilo="fokus"
+          stabiloAt={3.8}
+          x={140}
+          y={170}
+          lebar={1160}
+          ukuran={60}
+          warna={C.white}
+          warnaStabilo={C.yellow}
+          masuk={0.2}
+        />
+
+        <BentukBerubah
+          name="Transformasi blueprint"
+          bentuk="kotak"
+          at={4.2}
+          label={['Blueprint']}
+          x={420}
+          y={540}
+          ukuran={210}
+          warna={C.accent}
+          warnaLabel={C.white}
+          cincin
+          masuk={0.5}
+        />
+
+        <KotakSejajar
+          name="Tiga kualitas konten"
+          susunan="baris"
+          kolom={3}
+          x={760}
+          y={465}
+          lebar={310}
+          tinggiKotak={150}
+          jarak={28}
+          ukuran={30}
+          latar={C.cream}
+          warnaTeks={C.ink}
+          radius={14}
+          butir={[
+            {teks: 'Fokus', sub: 'Terarah', at: 3.8, warna: C.cream, warnaTeks: C.ink},
+            {teks: 'Tepat Produksi', sub: 'Standar jelas', at: 5.5, warna: C.cream, warnaTeks: C.ink},
+            {teks: 'Mudah Diingat', sub: 'Peserta fokus', at: 7.5, warna: C.yellow, warnaTeks: C.ink},
+          ]}
+          masuk={3.6}
+        />
+      </Kamera>
+    </AbsoluteFill>
+  );
+};
 
 export const Scene3 = defineScene(2, Content);

@@ -5,7 +5,7 @@ import React, {forwardRef, useEffect, useState} from 'react';
 import {KotakEdit, angka} from './KotakEdit';
 import {Interactive, continueRender, delayRender, random, staticFile} from 'remotion';
 import {useT} from '../sceneTime';
-import {clamp01, lerp, ramp} from '../anim';
+import {back, clamp01, lerp, ramp} from '../anim';
 import {FPS} from '../timing';
 import {VO} from '../script';
 import {Titik} from '../gambar';
@@ -31,9 +31,9 @@ type Wajah = {
 const WAJAH: Record<EkspresiVektor, Wajah> = {
   senang: {ak: [0, 0, 11], an: [0, 0, 11], mata: 1, lebar: 26, senyum: 22, miring: 0, o: 0},
   netral: {ak: [0, 2, 6], an: [0, 2, 6], mata: 1, lebar: 20, senyum: 6, miring: 0, o: 0},
-  khawatir: {ak: [4, -7, 3], an: [4, -7, 3], mata: 1.03, lebar: 20, senyum: -5, miring: 0, o: 0},
+  khawatir: {ak: [8, -12, 3], an: [8, -12, 3], mata: 1.05, lebar: 20, senyum: -12, miring: 0, o: 0},
   kaget: {ak: [-3, -4, 15], an: [-3, -4, 15], mata: 1.3, lebar: 14, senyum: 0, miring: 0, o: 1},
-  serius: {ak: [0, 3, 2], an: [0, 3, 2], mata: 0.95, lebar: 22, senyum: 0, miring: 0, o: 0},
+  serius: {ak: [-3, 7, 0], an: [-3, 7, 0], mata: 0.8, lebar: 22, senyum: -3, miring: 0, o: 0},
   bingung: {ak: [-4, -2, 13], an: [4, 6, 2], mata: 1, lebar: 20, senyum: 2, miring: 7, o: 0},
 };
 const campur = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -163,9 +163,8 @@ export type KarakterVektorProps = {
   /** Warna topi atau helm (bawaan: biru tua untuk satpam, warna baju untuk pet, kuning untuk helm). */
   warnaTopi?: string;
   /**
-   * Ekspresi wajah per kalimat: [{at, ekspresi}] (detik scene). Bawaan 'senang'. Percakapan atau penjelasan biasa = 'netral'
-   * (atau 'senang' untuk sambutan dan penutup). Ekspresi lain hanya bila isi kalimat memang menuntutnya: masalah nyata = khawatir,
-   * kejutan = kaget, larangan atau peringatan keras = serius, pertanyaan atau ragu = bingung. Setelah itu kembali ke netral/senang.
+   * Ekspresi wajah per kalimat: [{at, ekspresi}] (detik scene). Bawaan 'senang'. Pilih sesuai isi kalimat:
+   * kabar baik = senang, masalah = khawatir, kejutan = kaget, instruksi/aturan = serius, pertanyaan/ragu = bingung.
    */
   ekspresi?: {at: number; ekspresi: EkspresiVektor}[];
   /** Kacamata yang menempel di wajah (ikut angguk dan berbalik). */
@@ -346,19 +345,21 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   const satpam = seragam === 'satpam';
   const warna: WarnaVektor = {...WARNA_BAWAAN, ...(toko ? WARNA_TOKO : seragam === 'blazer' ? WARNA_BLAZER : seragam === 'sweater' ? WARNA_SWEATER : satpam ? WARNA_SATPAM : {}), ...(rambut === 'kerudung' ? {rambut: '#6B4E9B'} : {}), ...warnaProp};
 
-  // --- pose lengan (peralihan halus) ---
+  // --- pose lengan (peralihan halus + overshoot tipis & ayunan bicara alami) ---
   const urutPose = [...pose].sort((a, b) => a.at - b.at);
   let kanan = POSE.turun.kanan;
   let kiri = POSE.turun.kiri;
   let kLambai = 0;
+  let kBicaraPose = 0;
   for (const p of urutPose) {
-    const k = ramp(t, p.at, p.at + PERALIHAN_POSE);
+    const k = p.at < 0 ? ramp(t, p.at, p.at + PERALIHAN_POSE) : back(t, p.at, p.at + PERALIHAN_POSE, 1.15);
     kanan = campurLengan(kanan, POSE[p.pose].kanan, k);
     kiri = campurLengan(kiri, POSE[p.pose].kiri, k);
-    kLambai = lerp(kLambai, p.pose === 'melambai' ? 1 : 0, k);
+    const kSmooth = ramp(t, p.at, p.at + PERALIHAN_POSE);
+    kLambai = lerp(kLambai, p.pose === 'melambai' ? 1 : 0, kSmooth);
+    kBicaraPose = lerp(kBicaraPose, p.pose === 'menjelaskan' || p.pose === 'menunjuk' ? 1 : 0, kSmooth);
   }
-  // lambaian pelan (siklus 1,6 detik, ±12°) hanya saat pose melambai
-  const ayunKanan = Math.sin((2 * Math.PI * t) / 1.6) * 12 * kLambai;
+  // lambaian & ayunan bicara dihitung setelah kBicara tersedia (di bawah)
 
   // --- mode badan (sama dengan Karakter PNG) ---
   type K = {dx: number; lean: number; s: number; sway: number};
@@ -394,8 +395,8 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   if (inK * (1 - outK) <= 0.001) return null;
   const vis = inK * (1 - outK) * (1 - 0.85 * redup);
   const naikMasuk = (1 - inK) * RISE + outK * RISE * 0.6;
-  const bob = Math.sin((2 * Math.PI * t) / SIKLUS_NAIK) * AMP_NAIK * st.sway;
-  const putar = Math.sin((2 * Math.PI * t) / SIKLUS_PUTAR) * AMP_PUTAR * st.sway;
+  const bob = 0;
+  const putar = 0;
 
   // --- kedip: tiap 3,2-4,8 detik, tutup 0,14 detik ---
   const abs = slot.start / FPS + t;
@@ -410,6 +411,8 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   // --- mulut bicara: buka-tutup ±3 kali per detik, mengikuti subtitle ---
   const dalamGiliran = bicara === true || (Array.isArray(bicara) && bicara.some(([a, b]) => t >= a && t <= b));
   const kBicara = dalamGiliran ? sedangBicara(abs) : 0;
+  // lambaian pelan (siklus 1,6 detik, ±12°) hanya saat pose melambai
+  const ayunKanan = Math.sin((2 * Math.PI * t) / 1.6) * 12 * kLambai;
   // --- ekspresi wajah (peralihan halus) ---
   let wajah = WAJAH.senang;
   for (const e of [...ekspresi].sort((a, b) => a.at - b.at)) wajah = campurWajah(wajah, WAJAH[e.ekspresi], ramp(t, e.at, e.at + 0.35));

@@ -126,7 +126,6 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Topi atau aksesori terpisah dari karakter: pakai prop `topi`/`kacamata` atau varian di `KarakterVektor.tsx`, jangan `Objek`.
   - Nilai di layar atau kotak ("6 °C" di layar chiller, harga di papan) condong ke satu sisi: pakai `LayarNilai` (kotak dan teks digambar bersama, teks tepat di tengah), atau `Teks` dengan `rata="center"`, `lebarTetap`, dan `lebar`/`tinggi` sama dengan kotaknya. `cek_tata_letak.py` memeriksa ini (TENGAH).
   - Wajah karakter datar sepanjang video: beri `ekspresi` per kalimat sesuai isi.
-  - Wajah marah atau sedih padahal kalimatnya percakapan atau instruksi biasa (`serius` dan `khawatir` salah pakai, pendengar ikut meniru): ganti ke `netral` atau `senang`. Aturan di `karakter-bawaan.md` (sejak 1.7.2).
   - Istilah asing di dalam kotak tampil dengan bintang (`*chiller*`): semua komponen teks kini mendukung miring; tetap tulis `*kata*`.
   - Dialog salah dibagi (kalimat pria jatuh ke suara wanita): beri penanda `[pria]`/`[wanita]` di `narasi.txt` agar `buat_srt.py` membagi di pergantian suara.
   - Logo di baju karakter digambar tiruan: minta file logo pengguna, pasang lewat `logoBaju`/`logoTopi`.
@@ -134,3 +133,9 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Logo tertimpa atau hilang; subtitle menimpa teks penting.
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.
+
+## 10. Standar Tambahan (v1.7.2)
+- **Struktur 1 Scene Tunggal:** Video disusun dalam 1 scene saja (Scene1.tsx) tanpa pergantian/transisi antar-scene. Perpindahan antar-bagian diatur lewat animasi masuk dan keluar elemen di timeline yang sama, dengan layar tetap padat materi (tidak terlihat kosong).
+- **Semua Teks Dapat Diedit di Studio:** Semua teks (termasuk subteks di TeksGrafis dan 	eks1–	eks5 di Ceklis, KotakSejajar, Linimasa) wajib terekspos di schema Interactive.create.
+- **Latar Overscan & Kamera Stabil:** Kanvas latar dibuat lebih besar dari 1920x1080 (mis. 2400x1350) dan diletakkan di luar <Kamera>. Hindari *zoom* kamera (dorong, kunci skala, miring 3D) serta goyangan badan karakter berlebih.
+- **Tipografi Variatif:** Manfaatkan multi-peran font (FONT_JUDUL, FONT_DISPLAY, FONT_POSTER, FONT_ISI, FONT_MONO, FONT_SERIF, FONT_TULISAN) dan komponen TeksGrafis.

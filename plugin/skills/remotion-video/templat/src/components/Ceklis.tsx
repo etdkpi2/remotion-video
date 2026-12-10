@@ -25,15 +25,21 @@ export type CeklisProps = {
   warnaTeks?: string;
   masuk?: number;
   keluar?: number | null;
+  teks1?: string;
+  teks2?: string;
+  teks3?: string;
+  teks4?: string;
+  teks5?: string;
   style?: React.CSSProperties;
 };
 
 const tinggiCeklis = (n: number, ukuran: number, judul?: string) => (judul ? ukuran * 2.2 : 0) + n * ukuran * 2.1 + 60;
 
-const CeklisGambar: React.FC<CeklisProps> = ({butir, judul, gaya = 'centang', x, y, lebar = 760, ukuran = 40, warna = C.accent, latar = '#FFFFFF', warnaTeks = C.ink, masuk = 0, keluar}) => {
+const CeklisGambar: React.FC<CeklisProps> = ({butir, judul, gaya = 'centang', x, y, lebar = 760, ukuran = 40, warna = C.accent, latar = '#FFFFFF', warnaTeks = C.ink, masuk = 0, keluar, teks1, teks2, teks3, teks4, teks5}) => {
   const {t} = useT();
   const vis = tampil(t, masuk, keluar, 0.5);
   if (vis <= 0.001) return null;
+  const overrides = [teks1, teks2, teks3, teks4, teks5];
   const baris = ukuran * 2.1;
   const atas = (judul ? ukuran * 2.2 : 0) + 30;
   const r = ukuran * 0.62;
@@ -63,7 +69,7 @@ const CeklisGambar: React.FC<CeklisProps> = ({butir, judul, gaya = 'centang', x,
               )}
             </svg>
             <div style={{position: 'absolute', left: 36 + r * 2 + 24, right: 30, top: 0, height: baris, display: 'flex', alignItems: 'center', fontFamily: FONT_SUB, fontWeight: 600, fontSize: ukuran, lineHeight: 1.15, color: warnaTeks, opacity: 0.4 + 0.6 * aktif, transform: `translateX(${aktif * 6}px)`}}>
-              {denganMiring(b.teks)}
+              {denganMiring(overrides[i] || b.teks)}
             </div>
           </div>
         );
@@ -84,6 +90,11 @@ export const Ceklis = Interactive.create({
   componentName: 'Ceklis',
   schema: {
     judul: tulisan('', 'Judul daftar'),
+    teks1: tulisan('', 'Ganti teks butir 1'),
+    teks2: tulisan('', 'Ganti teks butir 2'),
+    teks3: tulisan('', 'Ganti teks butir 3'),
+    teks4: tulisan('', 'Ganti teks butir 4'),
+    teks5: tulisan('', 'Ganti teks butir 5'),
     x: angka(160, 'Kiri (x)'),
     y: angka(260, 'Atas (y)'),
     lebar: angka(760, 'Lebar (px)', 1, 300, 1600),

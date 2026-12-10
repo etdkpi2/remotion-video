@@ -9,7 +9,7 @@ import {Interactive} from 'remotion';
 import {useT} from '../sceneTime';
 import {pop} from '../anim';
 import {C, FONT_JUDUL, FONT_SUB} from '../theme';
-import {KotakEdit, angka, warnaBidang} from './KotakEdit';
+import {KotakEdit, angka, tulisan, warnaBidang} from './KotakEdit';
 import {tampil} from './infoDasar';
 import {denganMiring} from './miring';
 
@@ -34,6 +34,10 @@ export type KotakSejajarProps = {
   radius?: number;
   masuk?: number;
   keluar?: number | null;
+  teks1?: string;
+  teks2?: string;
+  teks3?: string;
+  teks4?: string;
   style?: React.CSSProperties;
 };
 
@@ -48,7 +52,8 @@ const ukuranSusunan = (p: KotakSejajarProps) => {
 };
 
 const Gambar: React.FC<KotakSejajarProps> = (p) => {
-  const {butir, x, y, ukuran = 46, latar = '#FFF4DC', warnaTeks = C.ink, font = FONT_JUDUL, radius = 18, masuk, keluar} = p;
+  const {butir, x, y, ukuran = 46, latar = '#FFF4DC', warnaTeks = C.ink, font = FONT_JUDUL, radius = 18, masuk, keluar, teks1, teks2, teks3, teks4} = p;
+  const overrides = [teks1, teks2, teks3, teks4];
   const {t} = useT();
   const vis = tampil(t, masuk ?? butir[0]?.at ?? 0, keluar, 0.4);
   if (vis <= 0.001) return null;
@@ -82,7 +87,7 @@ const Gambar: React.FC<KotakSejajarProps> = (p) => {
               transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`,
             }}
           >
-            <div style={{fontFamily: font, fontWeight: 800, fontSize: ukuran, lineHeight: 1.12, color: b.warnaTeks ?? warnaTeks}}>{denganMiring(b.teks)}</div>
+            <div style={{fontFamily: font, fontWeight: 800, fontSize: ukuran, lineHeight: 1.12, color: b.warnaTeks ?? warnaTeks}}>{denganMiring(overrides[i] || b.teks)}</div>
             {b.sub && <div style={{fontFamily: FONT_SUB, fontWeight: 600, fontSize: Math.round(ukuran * 0.5), lineHeight: 1.2, color: b.warnaTeks ?? warnaTeks, opacity: 0.75, marginTop: 8}}>{denganMiring(b.sub)}</div>}
           </div>
         );
@@ -112,6 +117,10 @@ export const KotakSejajar = Interactive.create({
     jarak: angka(28, 'Jarak antar kotak (px)', 1, 0, 200),
     ukuran: angka(46, 'Ukuran huruf (px)', 1, 18, 140),
     latar: warnaBidang('#FFF4DC', 'Latar kotak'),
+    teks1: tulisan('', 'Ganti teks kotak 1'),
+    teks2: tulisan('', 'Ganti teks kotak 2'),
+    teks3: tulisan('', 'Ganti teks kotak 3'),
+    teks4: tulisan('', 'Ganti teks kotak 4'),
     masuk: angka(null, 'Detik muncul (kosong = butir pertama)', 0.05),
     keluar: angka(null, 'Detik keluar (kosong = tetap)', 0.05),
   },
