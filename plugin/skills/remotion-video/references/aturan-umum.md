@@ -134,24 +134,24 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.
 
-## 10. STANDAR WAJIB & ANTI-SLOP (v2.0.0 — BERLAKU SERAGAM UNTUK SEMUA 29 GAYA)
-Aturan di bawah ini **WAJIB** diterapkan secara seragam pada seluruh gaya (A–Z, AA, AB, DG, maupun konsep baru). Perbedaan antar-gaya HANYA pada palet warna, tekstur latar, pasangan font, dan dekorasi khasnya.
+## 10. STANDAR WAJIB & ANTI-SLOP (v2.0.0 — PRIORITAS TERTINGGI UNTUK SEMUA 29 GAYA)
+Aturan di bawah ini **WAJIB** diterapkan secara seragam pada seluruh gaya (A–Z, AA, AB, DG, maupun konsep baru) dan **mengalahkan aturan lama (1.6/1.7)** bila ada yang bertentangan. Perbedaan antar-gaya HANYA pada palet warna, tekstur latar, pasangan font, dan dekorasi khasnya.
 
 ### WAJIB:
-1. **Struktur 1 Scene Tunggal (Scene1.tsx):** Video disusun dalam **1 scene saja** tanpa pergantian/transisi antar-scene yang kaku. Animasi transisi antar-babak diatur lewat saklar opsional ENABLE_TRANSISI di src/flags.ts.
+1. **Struktur 1 Scene Tunggal (`Scene1.tsx`):** Video disusun dalam **1 scene saja** tanpa pergantian/transisi antar-scene yang kaku. Animasi transisi antar-babak diatur lewat saklar opsional `ENABLE_TRANSISI` di `src/flags.ts`.
 2. **3 Zona Ketat Anti-Tumpuk:**
-   - Zona Judul Atas: y = 55–190 (judul tengah WAJIB memakai ata="center", bebas dari logo kanan atas x > 1580, y < 165).
-   - Zona Visual Tengah: y = 220–760.
-   - Zona Keterangan/CTA Bawah: y = 785–895 (aman di atas subtitle y = 960–1010).
-3. **Jeda Bergantian Ketat (≥ 0.5 detik):** Elemen baru WAJIB masuk minimal  .5 detik setelah keluar elemen sebelumnya (lebih lama dari durasi *fade-out*), sehingga **0% bertumpuk**.
+   - Zona Judul Atas: `y = 55–190` (judul tengah WAJIB memakai `rata="center"`, bebas dari logo kanan atas `x > 1580, y < 165`).
+   - Zona Visual Tengah: `y = 220–760`.
+   - Zona Keterangan/CTA Bawah: `y = 785–895` (aman di atas subtitle `y = 960–1010`).
+3. **Jeda Bergantian Ketat (`>= 0,5 detik`):** Elemen baru WAJIB `masuk` minimal `0,5 detik` setelah `keluar` elemen sebelumnya (lebih lama dari durasi *fade-out*), sehingga **0% bertumpuk**.
 4. **Teks Poin Singkat (2–5 Kata):** Tampilkan hanya kata kunci/poin singkat di layar; kalimat lengkap cukup di VO dan subtitle.
-5. **Semua Objek & Teks WAJIB Editable (Interactive.create):** Gunakan Teks, TeksGrafis (ata, subteks, warna, warnaAksen), Ceklis/KotakSejajar/Linimasa (	eks1–	eks5), dan bungkus setiap objek ilustrasi kustom dengan Interactive.create + KotakEdit.
-6. **Latar Overscan + TeksturLatar:** Kanvas latar WAJIB 2400x1350 di luar <Kamera>, dilapisi <TeksturLatar jenis="grain|kertas|grid|halftone|garis" /> hanya pada lapisan latar.
-7. **Karakter Opsional (ENABLE_KARAKTER):** Default alse untuk materi konsep/alur (*center-stage* 2D), 	rue untuk cerita tokoh/dialog. Karakter 2.5D (KarakterVektor.tsx) mendukung 10 pose + lanyard biru INDOMARET GROUP + logo Indomaret asli (public/logo_indomaret_karakter.png).
+5. **Semua Objek & Teks WAJIB Editable (`Interactive.create`):** Gunakan `Teks`, `TeksGrafis` (`rata`, `subteks`, `warna`, `warnaAksen`), `Ceklis`/`KotakSejajar`/`Linimasa` (`teks1`–`teks5`), dan bungkus setiap objek ilustrasi kustom dengan `Interactive.create` + `KotakEdit`.
+6. **Latar Overscan + `TeksturLatar`:** Kanvas latar WAJIB `2400x1350` di luar `<Kamera>`, dilapisi `<TeksturLatar jenis="grain|kertas|grid|halftone|garis" />` hanya pada lapisan latar.
+7. **Karakter Opsional (`ENABLE_KARAKTER`):** Default `false` untuk materi konsep/alur (*center-stage* 2D), `true` untuk cerita tokoh/dialog. Karakter 2.5D (`KarakterVektor.tsx`) mendukung 10 pose + lanyard biru `INDOMARET GROUP` + logo Indomaret asli (`public/logo_indomaret_karakter.png`).
 8. **Wajib Cek Still Frame (Anti-Slop):** Sebelum mengirim zip, periksa gambar diam tiap babak untuk memastikan teks rata & muat di dalam pita/kartu, garis bawah pas di bawah kata, dan tidak ada elemen meleset atau menabrak.
-9. **Aset Siap Pakai:** Manfaatkan ssets/lottie/ (302 animasi Lottie JSON gratis) dan ssets/ikon/ (70 ikon SVG Lucide) bila cocok dengan konsep.
+9. **Aset Siap Pakai:** Manfaatkan `assets/lottie/` (302 animasi Lottie JSON gratis) dan `assets/ikon/` (70 ikon SVG Lucide) bila cocok dengan konsep.
 
 ### DILARANG KERAS:
-- **DILARANG** memakai *zoom* kamera bolak-balik (dorong besar, kunci skala ke poin-poin) atau kemiringan 3D berlebihan (miring).
-- **DILARANG** memakai ekspresi marah (alis menukik tajam) atau gerak goyang badan karakter (ob/putar).
+- **DILARANG** memakai *zoom* kamera bolak-balik (`dorong` besar, `kunci` skala ke poin-poin) atau kemiringan 3D berlebihan (`miring`).
+- **DILARANG** memakai ekspresi marah (alis menukik tajam) atau gerak goyang badan karakter (`bob`/`putar`).
 - **DILARANG** memaksakan SFX di setiap elemen kecil; pasang SFX hanya jika benar-benar pas dengan visual yang tampil.
