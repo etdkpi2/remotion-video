@@ -5,6 +5,7 @@ import React, {forwardRef} from 'react';
 import {KotakEdit, angka} from './KotakEdit';
 import {Img, Interactive} from 'remotion';
 import {useT} from '../sceneTime';
+import {ENABLE_KARAKTER} from '../flags';
 import {clamp01, lerp, ramp} from '../anim';
 import {Hadap, MAX_UPSCALE, Titik, infoGambar, srcGambar} from '../gambar';
 
@@ -174,6 +175,7 @@ const KarakterGambar: React.FC<KarakterProps> = ({
 
 // --- Versi yang bisa diedit di Studio: pilih di timeline, geser, atau ubah angka di panel kanan ---
 const KarakterInner = forwardRef<HTMLDivElement, KarakterProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  if (!ENABLE_KARAKTER) return null;
   const g = infoGambar(p.file);
   const k = Math.min(p.tinggi, g.isi.h * MAX_UPSCALE) / g.isi.h;
   const kotak = {left: p.x - g.kakiX * k, top: p.y - (g.isi.y + g.isi.h) * k, width: g.w * k, height: (g.isi.y + g.isi.h) * k};

@@ -7,6 +7,7 @@ import {Interactive, continueRender, delayRender, random, staticFile} from 'remo
 import {useT} from '../sceneTime';
 import {back, clamp01, lerp, ramp} from '../anim';
 import {FPS} from '../timing';
+import {ENABLE_KARAKTER} from '../flags';
 import {VO} from '../script';
 import {Titik} from '../gambar';
 
@@ -754,6 +755,7 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
 };
 
 const KarakterVektorInner = forwardRef<HTMLDivElement, KarakterVektorProps & {style?: React.CSSProperties}>(({style, ...p}, ref) => {
+  if (!ENABLE_KARAKTER) return null;
   const kotak = {left: p.x - p.tinggi * 0.45, top: p.y - p.tinggi, width: p.tinggi * 0.9, height: p.tinggi};
   return (
     <KotakEdit ref={ref} kotak={kotak} style={style}>

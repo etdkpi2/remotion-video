@@ -1,10 +1,8 @@
-﻿{
+{
   "name": "remotion-video",
   "version": "2.0.0",
-  "description": "Membuat proyek video pembelajaran (Remotion, 16:9) dalam dua mode yang dipilih di awal: (A) motion grafis penuh dari script dan voice over mp3, atau (B) grafis di atas video host/presenter (jeda dipotong otomatis, host warna asli, punch-in halus, penanda bab). Dengan aset gambar pengguna, 28 gaya pilihan (termasuk Dokumenter Gelap), karakter vektor (seragam toko, pakaian kantor, satpam) dengan dialog satu balon, latar perkantoran, komponen infografis (angka, grafik, label, perbandingan, ceklis, linimasa, ikon, rumus, jalur proses), kamera halus bertitik kunci, logo IDM Group, dan SFX opsional. Khusus pengguna Claude.",
+  "description": "Standar Motion Grafis v2.0.0: membuat proyek video pembelajaran (Remotion, 16:9) dalam dua mode — (A) motion grafis penuh 1-scene utuh bebas bertumpuk dari script + VO mp3, atau (B) grafis di atas video host/presenter. Dilengkapi 29 gaya visual (A-AB + Dokumenter Gelap), 8 peran font Google, TeksGrafis, TeksturLatar, 70 ikon SVG kurasi, karakter vektor 2.5D opsional (10 pose, nametag Indomaret Group, ekspresi halus tanpa marah), komponen infografis yang seluruh teksnya bisa diedit di Studio, 29 SFX terkalibrasi natural, dan logo IDM Group. Khusus pengguna Claude.",
   "author": {
     "name": "ETD"
   }
 }
-
-

@@ -19,12 +19,12 @@ import re
 import sys
 
 ATRIBUT = re.compile(r'(\w+)=(?:"([^"]*)"|\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\})')
-TEKS_LIKE = ('Teks', 'LayarNilai', 'BalonDialog', 'Balon', 'KotakSejajar', 'KartuMelayang', 'Rumus', 'JudulEditorial', 'Angka', 'Ceklis', 'Bandingkan', 'Grafik', 'Linimasa', 'LabelPenunjuk')
+TEKS_LIKE = ('Teks', 'TeksGrafis', 'LayarNilai', 'BalonDialog', 'Balon', 'KotakSejajar', 'KartuMelayang', 'Rumus', 'JudulEditorial', 'Angka', 'Ceklis', 'Bandingkan', 'Grafik', 'Linimasa', 'LabelPenunjuk')
 KARAKTER = ('KarakterVektor', 'Karakter')
 
 
 DIKENAL = set(TEKS_LIKE + KARAKTER + ('Objek', 'MejaMonitor', 'KartuFoto', 'LatarKantor', 'Kamera', 'AbsoluteFill', 'Sequence',
-               'BarisanIkon', 'BentukBerubah', 'JalurTitik', 'Host', 'Lapisan', 'Img', 'Audio', 'Video', 'OffthreadVideo', 'Series', 'Fragment'))
+               'BarisanIkon', 'BentukBerubah', 'JalurTitik', 'TeksturLatar', 'Host', 'Lapisan', 'Img', 'Audio', 'Video', 'OffthreadVideo', 'Series', 'Fragment'))
 
 
 def angka(v):
@@ -83,7 +83,28 @@ def kotak(jenis, a, gambar):
         if x is None or y is None:
             return None
         tetap = bool(re.search(r'\blebarTetap\b(?!=\{false\})', a['_mentah']))
+        rata = (a.get('rata') or 'left').strip("'\"")
         w, h = kotak_teks(teks_dari(a.get('teks')), u, lebar, pad, tetap, angka(a.get('tinggi')))
+        if not tetap and rata == 'center':
+            return (x + (lebar - w) / 2, y, x + (lebar + w) / 2, y + h)
+        if not tetap and rata == 'right':
+            return (x + lebar - w, y, x + lebar, y + h)
+        return (x, y, x + w, y + h)
+    if jenis == 'TeksGrafis':
+        u = angka(a.get('ukuran')) or 68
+        lebar = angka(a.get('lebar')) or 1100
+        if x is None or y is None:
+            return None
+        rata = (a.get('rata') or 'left').strip("'\"")
+        gabung = teks_dari(a.get('teks'))
+        sub = teks_dari(a.get('subteks'))
+        if sub:
+            gabung = gabung + '\n' + sub
+        w, h = kotak_teks(gabung, u, lebar, 0)
+        if rata == 'center':
+            return (x + (lebar - w) / 2, y, x + (lebar + w) / 2, y + h)
+        if rata == 'right':
+            return (x + lebar - w, y, x + lebar, y + h)
         return (x, y, x + w, y + h)
     if jenis == 'Balon':
         u = angka(a.get('ukuran')) or 32

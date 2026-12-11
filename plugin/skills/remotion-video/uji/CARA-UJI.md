@@ -10,7 +10,7 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 ## Menjalankan uji
 1. Buka percakapan baru di Claude dengan plugin versi terbaru.
 2. Kirim: isi `naskah-uji.txt` + `uji.mp3`, lalu tulis "uji plugin". Claude tidak berhenti untuk persetujuan tabel dan gaya, kecuali ada masalah yang butuh keputusan Anda.
-3. Jawab pertanyaan awal: karakter bawaan, dengan subtitle, tanpa SFX.
+3. Jawab pertanyaan awal: pakai karakter (bawaan), dengan subtitle, tanpa SFX. Uji kedua: tanpa karakter (`ENABLE_KARAKTER = false`).
 4. Pilih gaya yang berbeda dari uji sebelumnya (catat hurufnya), supaya bentuk balon per gaya ikut teruji.
 5. Pasang di Codespace dengan baris yang diberikan, buka Studio, lalu centang daftar di bawah.
 6. Ulangi sekali dengan jawaban **tanpa subtitle**: `npm run srt` harus selesai dalam beberapa detik dan render tidak diblokir.
@@ -75,6 +75,19 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 - [ ] Tokoh kantor boleh tampil di halte atau jalan bila script membahas perjalanan.
 - [ ] Bila diminta "video host dan motion grafis" sekaligus, Claude mengerjakan satu proyek per mode dan menanyakan urutannya; mode B menunggu video host asli.
 - Mode B tetap diuji dengan video host pendek milik Anda sendiri (folder `uji/` tidak menyertakan video host).
+
+### Versi 2.0.0 (standar motion grafis 1 scene)
+- [ ] Mode A: `src/scenes/index.ts` hanya berisi `[Scene1]`, `video.json` hanya punya 1 scene; tidak ada pergantian scene, pergantian babak lewat animasi keluar-masuk.
+- [ ] Tidak ada elemen yang bertumpuk: elemen babak lama keluar penuh sebelum babak baru masuk (jeda >= 0,5 detik).
+- [ ] Tiga zona terjaga: judul di y 70-210, panggung y 230-860, jalur subtitle y >= 900 bersih; logo kanan atas tidak tertutup.
+- [ ] Teks di layar hanya poin singkat (2-5 kata); kalimat panjang hanya di subtitle.
+- [ ] Judul dan pita di tengah benar-benar di tengah (`rata="center"`), tidak condong ke kiri.
+- [ ] Latar tidak polos (ada `TeksturLatar`), kamera tidak zoom dan layar tidak bergoyang.
+- [ ] Semua teks (termasuk `subteks` TeksGrafis dan `teks1`-`teks5` Ceklis, KotakSejajar, Linimasa) bisa diedit di panel kanan Studio.
+- [ ] Dengan karakter: shading 2.5D, nametag biru bertulisan INDOMARET GROUP dengan kartu ID berlogo Indomaret (tidak terbalik), tanpa goyang badan, ekspresi serius tanpa alis marah.
+- [ ] Tanpa karakter (`ENABLE_KARAKTER = false`): tidak ada tokoh tampil, layar tetap padat oleh infografis.
+- [ ] `ENABLE_TRANSISI = false`: pergantian babak tetap bersih tanpa sapuan.
+- [ ] Bila SFX ya: bunyi pas dengan kejadian di layar, tidak terlalu rapat, tidak menutupi kata penting VO.
 
 ### Pemeriksa otomatis (dijalankan Claude sebelum mengirim zip)
 - [ ] Claude menyebut hasil `scripts/cek_semua.py`: bersih (0 temuan).

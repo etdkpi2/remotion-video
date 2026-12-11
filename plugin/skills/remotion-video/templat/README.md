@@ -1,15 +1,15 @@
 # Templat proyek Remotion (kode dasar)
 
-Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 4 rambut, 5 pakaian termasuk seragam toko, kantor, dan satpam, topi pet/satpam/helm, kacamata, logo baju dan topi dari file, bicara per kalimat, hadap), LatarKantor (10 varian), Objek, KartuFoto, Balon, dan BalonDialog (7 bentuk) dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor 2.5D v2.0.0 (10 pose, 4 rambut, 5 pakaian termasuk seragam toko, kantor dengan lanyard biru INDOMARET GROUP, dan satpam, topi pet/satpam/helm, kacamata, logo baju dan topi dari file, bicara per kalimat, hadap), LatarKantor (10 varian), Objek, KartuFoto, Balon, dan BalonDialog (7 bentuk) dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
 
 ## Boleh / harus diganti per video
 - `src/data/video.json`: data video. WAJIB diisi dari hasil `scripts/buat_srt.py` (skema di bawah). SRT tidak diminta dari pengguna.
 - `src/data/sfx.json`: daftar efek suara, hanya bila pengguna memilih SFX. Bila tidak, biarkan `[]`.
 - `src/theme.ts`: isi `C` dengan palet gaya terpilih (kunci `bg`, `bg2`, `accent`, `white` harus tetap ada; `accent` dipakai iris wipe).
-- `src/fonts.ts`: ganti `FONT_JUDUL` sesuai font judul gaya. `FONT_SUB` (Poppins, tegak dan miring) JANGAN diganti.
-- `src/flags.ts`: `ENABLE_SFX` (true bila SFX dipilih). `ENABLE_LOGO` tetap true; `LOGO_FILE` diganti hanya bila pengguna mengirim logo sendiri. `ENABLE_OUTRO` tetap false.
+- `src/fonts.ts`: 8 peran font siap pakai (`FONT_JUDUL` Orbitron, `FONT_DISPLAY` Syne, `FONT_POSTER` Bebas Neue, `FONT_ISI` Exo 2, `FONT_MONO` Space Mono, `FONT_SERIF` Instrument Serif, `FONT_TULISAN` Caveat, `FONT_SUB` Poppins SemiBold). `FONT_SUB` JANGAN diganti.
+- `src/flags.ts`: `ENABLE_KARAKTER` (true bila memakai karakter, false untuk infografis murni tanpa karakter), `ENABLE_TRANSISI` (opsional animasi transisi), `ENABLE_SFX` (true bila SFX dipilih). `ENABLE_LOGO` tetap true; `ENABLE_OUTRO` tetap false.
 - `src/data/gambar.json`: diisi oleh `scripts/data_gambar.py` dari `public/gambar/` (isi contoh di templat harus diganti). Periksa `peran` dan `hadap`; bila dibetulkan tangan, beri `"tetap": true`.
-- `src/scenes/*`: tulis ulang semua scene (Scene1.tsx dst) dan `src/scenes/index.ts`. Scene contoh hanya penunjuk pola.
+- `src/scenes/*`: standar v2.0.0 Mode A memakai **1 scene tunggal** (`Scene1.tsx` dan `SCENE_COMPONENTS = [Scene1]`) dengan pergantian babak internal (`masuk`/`keluar`, jeda >= 0,5 detik).
 - `src/components/*` tambahan (ikon, label, dekorasi) buatan sendiri.
 - `package.json`: boleh ganti `name`.
 
@@ -62,8 +62,9 @@ Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks
   - `hadap` (prop) = arah saat tidak dalam mode hadap; default arah bawaan gambar.
   - `poses`: `[{at, file}]` untuk pose lain tokoh yang sama (potong langsung).
 - `<KarakterVektor x y tinggi rambut seragam warna pose mode hadap bicara topi warnaTopi kacamata logoBaju logoTopi ekspresi masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Pakaian `biasa` tidak butuh file gambar. `topi`: `satpam`, `pet`, `helm`; `kacamata` = true untuk kacamata; keduanya menempel di kepala. `logoBaju`/`logoTopi` = nama file logo pengguna di `public/` (jangan menggambar tiruan logo). `ekspresi={[{at, ekspresi}]}`: `senang` (bawaan), `netral`, `khawatir`, `kaget`, `serius`, `bingung`, berganti halus.
-  - `seragam`: `biasa` (bawaan), `toko` (seragam toko Indomaret), `blazer` (kantor formal), `sweater` (kantor kasual). Toko butuh `public/logo_indomaret_karakter.png` dan `public/pin_cinta_karakter.png`; blazer dan sweater butuh `public/pin_cinta_karakter.png` (salin dari `assets/karakter/`). Posisi pita, logo, dan pin terkunci di layar saat berbalik.
-  - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
+  - `seragam`: `biasa` (bawaan), `toko` (seragam toko Indomaret), `blazer` (kantor formal), `sweater` (kantor kasual). `toko`, `blazer`, dan `sweater` semuanya butuh `public/logo_indomaret_karakter.png` DAN `public/pin_cinta_karakter.png` (salin dari `assets/karakter/`).
+  - Komponen tambahan v2.0.0: `<TeksturLatar jenis="grain" | "kertas" | "grid" | "halftone" | "garis" warna opasitas ukuran />` untuk lapisan latar bertekstur, dan `<TeksGrafis name teks subteks gaya rata font fontSub x y lebar ukuran warna warnaAksen masuk keluar />` untuk tipografi poster/3D/gradien yang bisa diedit di Studio. Posisi pita, logo, dan pin terkunci di layar saat berbalik.
+  - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju' | 'presentasi' | 'terbuka' | 'jempol' | 'catat'}]`, peralihan 0,8 detik.
   - `mode` sama dengan Karakter. Mata berkedip sendiri. Mulut bergerak hanya dengan `bicara` (bawaan false): `bicara` = sepanjang scene, `bicara={[[dari, sampai]]}` = per kalimat (detik scene). Satu pembicara per waktu.
   - `seragam="satpam"` + `topi="satpam"` (atau `topi="pet"`): topi menempel di kepala.
   - `rambut`: `pendek` (bawaan), `panjang`, `cepol`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).

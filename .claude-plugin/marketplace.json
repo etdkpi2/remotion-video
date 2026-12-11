@@ -1,18 +1,18 @@
-﻿{
+{
   "name": "remotion-video",
   "owner": {
     "name": "ETD"
   },
   "metadata": {
-    "description": "Plugin Claude pembuat proyek video motion grafis pembelajaran dengan Remotion."
+    "version": "2.0.0",
+    "description": "Plugin Claude pembuat proyek video motion grafis pembelajaran dengan Remotion (Standar v2.0.0)."
   },
   "plugins": [
     {
       "name": "remotion-video",
+      "version": "2.0.0",
       "source": "./plugin",
-      "description": "Skill pembuat proyek video motion grafis pembelajaran dengan Remotion, khusus pengguna Claude."
+      "description": "Skill pembuat proyek video motion grafis pembelajaran dengan Remotion v2.0.0, khusus pengguna Claude."
     }
   ]
 }
-
-

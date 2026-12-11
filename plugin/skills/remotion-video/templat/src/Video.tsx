@@ -4,7 +4,7 @@ import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
 import {SCENES, SELARAS, VO} from './script';
-import {ENABLE_MUSIC, ENABLE_OUTRO, ENABLE_SFX, ENABLE_SUBTITLE, ENABLE_VO, MUSIC_FILE, MUSIC_VOLUME, OUTRO_FILE} from './flags';
+import {ENABLE_MUSIC, ENABLE_OUTRO, ENABLE_SFX, ENABLE_SUBTITLE, ENABLE_TRANSISI, ENABLE_VO, MUSIC_FILE, MUSIC_VOLUME, OUTRO_FILE} from './flags';
 import {FPS, OUTRO_FRAMES, SLOTS, TOTAL_FRAMES, TRANS} from './timing';
 import {C} from './theme';
 import {banjirWarna, irisWipe, lesat, tiraiBlok} from './transitions';
@@ -57,7 +57,7 @@ export const Video: React.FC = () => {
   const kids: React.ReactElement[] = [];
   SLOTS.forEach((slot, i) => {
     const kind = SCENES[i].kind;
-    if (i > 0 && kind !== 'cut') {
+    if (i > 0 && ENABLE_TRANSISI && kind !== 'cut') {
       kids.push(
         <TransitionSeries.Transition
           key={`t${slot.id}`}

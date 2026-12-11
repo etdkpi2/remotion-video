@@ -110,7 +110,7 @@ const TeksGrafisGambar: React.FC<TeksGrafisProps> = ({
             fontWeight: 700,
             lineHeight: 1.1,
             color: warnaAksen,
-            textShadow: '0 4px 16px rgba(0,0,0,0.45)',
+            textShadow: '0 3px 12px rgba(0,0,0,0.22)',
           }}
         >
           {subteks}

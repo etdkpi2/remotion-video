@@ -1,7 +1,25 @@
 // Palet gaya yang dipilih. GANTI isi C sesuai palet gaya (nama kunci boleh ditambah).
 export {WIDTH, HEIGHT, FPS} from './timing';
-export {FONT_JUDUL, FONT_SUB, FONT_SERIF} from './fonts';
-export {ENABLE_LOGO, LOGO_FILE, ENABLE_VO, ENABLE_MUSIC, MUSIC_FILE, MUSIC_VOLUME} from './flags';
+export {
+  FONT_JUDUL,
+  FONT_DISPLAY,
+  FONT_POSTER,
+  FONT_ISI,
+  FONT_MONO,
+  FONT_SERIF,
+  FONT_TULISAN,
+  FONT_SUB,
+} from './fonts';
+export {
+  ENABLE_LOGO,
+  LOGO_FILE,
+  ENABLE_VO,
+  ENABLE_KARAKTER,
+  ENABLE_TRANSISI,
+  ENABLE_MUSIC,
+  MUSIC_FILE,
+  MUSIC_VOLUME,
+} from './flags';
 
 export const C = {
   bg: '#0F1839',

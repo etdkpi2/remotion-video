@@ -45,12 +45,12 @@ Bila sudah mengedit lalu ingin revisi dari Claude, push dulu dan kirim folder `s
 - `plugin/skills/remotion-video/SKILL.md`: alur kerja
 - `.../references/`: aturan umum, panduan aset gambar, panduan gerak karakter, panduan informatif, panduan pendampingan, peta SFX
 - `.../references/mode-video-host.md`: alur dan standar mode B (video host)
-- `.../styles/`: daftar singkat 28 gaya (A sampai Z, AA, DG Dokumenter Gelap) dan detail tiap gaya; komponen gaya DG di `.../assets/gaya-dokumenter/`
+- `.../styles/`: daftar singkat 29 gaya (A sampai Z, AA, AB Infografis Cerah Modern, DG Dokumenter Gelap) dan detail tiap gaya; komponen gaya DG di `.../assets/gaya-dokumenter/`
 - `.../templat/`: kerangka proyek Remotion (Teks, LayarNilai, Balon dan BalonDialog (satu balon untuk dialog, bentuk mengikuti gaya), Karakter, KarakterVektor dengan seragam dan ekspresi wajah, LatarKantor, Objek, KartuFoto, komponen infografis (Angka, Grafik, LabelPenunjuk, Bandingkan, Ceklis, Linimasa, BarisanIkon, Rumus, KartuMelayang, JalurTitik, BentukBerubah, JudulEditorial, KotakSejajar, MejaMonitor), Kamera (dorong/geser/miring atau titik kunci) dan transisi banjir/tirai/lesat, Host untuk video presenter (mode B), subtitle, logo; semua bisa diedit di Studio; `npm run srt` untuk waktu subtitle presisi)
 - `.../scripts/`: pembuat subtitle otomatis (script + mp3), pemotong jeda video host `potong_jeda.py` (butuh ffmpeg), gambar kontak, data gambar, dan pemeriksa waktu baca teks, pemeriksa tata letak, pemeriksa suara VO, dan pemeriksa gabungan `cek_semua.py`
 - `.../uji/`: naskah uji 30 detik dan `CARA-UJI.md` (daftar periksa tiap versi). Tulis "uji plugin" di chat baru bersama naskah dan VO uji.
 - `CHANGELOG.md`: catatan perubahan semua versi
-- `.../assets/`: logo IDM Group untuk pojok kanan atas (PNG 1007x537, tulisan GROUP putih dengan bayangan tipis), aset seragam karakter (logo dada dan pin CINTA), dan 45 SFX (WAV, ±19 MB)
+- `.../assets/`: logo IDM Group untuk pojok kanan atas, aset seragam & nametag karakter Indomaret Group (`logo_indomaret_karakter.png` dan `pin_cinta_karakter.png`), 70 ikon SVG kurasi (`assets/ikon/`), dan 29 SFX terkalibrasi (`assets/sfx/`, WAV ±5,4 MB)
 
 ## Aturan tetap
 

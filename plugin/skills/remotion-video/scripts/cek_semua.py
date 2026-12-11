@@ -21,7 +21,7 @@ Menjalankan:
      - aksesori (topi, helm, kacamata, masker) tidak dipasang sebagai Objek terpisah; harus prop karakter
      - logo karakter (logoBaju, logoTopi) memakai file dari pengguna yang ada di public/, bukan tiruan gambar kode
      - topi tidak dipasang bersama rambut kerudung (tidak akan tampil)
-     - (1.7.1) tiap scene punya <Kamera> atau <Host>; transisi tidak sama berturut-turut, minimal 3 jenis, transisi besar
+     - (1.7.1, berlaku untuk proyek multi-scene; Mode A 2.0.0 = 1 scene dilewati) tiap scene punya <Kamera> atau <Host>; transisi tidak sama berturut-turut, minimal 3 jenis, transisi besar
        (banjir/tirai) maks satu per 3 scene; bila SFX ya: tiap pergantian scene punya SFX, file SFX ada, dan .gitignore
        tidak membuang public/sfx/*.wav
      - mode B (ada <Host>): public/host.mp4 ada, < 100 MB, durasinya sama dengan vo.mp3, tidak ada punch-in
@@ -156,8 +156,9 @@ def main():
                 tambah(nama, 'topi satpam/pet tidak tampil bersama kerudung; pilih salah satu')
         for k in kv:
             sr = re.search(r'seragam="(\w+)"', k)
-            butuh = {'toko': ['logo_indomaret_karakter.png', 'pin_cinta_karakter.png'], 'blazer': ['pin_cinta_karakter.png'],
-                     'sweater': ['pin_cinta_karakter.png']}.get(sr.group(1) if sr else '', [])
+            butuh = {'toko': ['logo_indomaret_karakter.png', 'pin_cinta_karakter.png'],
+                     'blazer': ['logo_indomaret_karakter.png', 'pin_cinta_karakter.png'],
+                     'sweater': ['logo_indomaret_karakter.png', 'pin_cinta_karakter.png']}.get(sr.group(1) if sr else '', [])
             for f in butuh:
                 if not os.path.exists(os.path.join(pub, f)):
                     tambah(nama, f'seragam {sr.group(1)} butuh public/{f} (salin dari assets/karakter/)')
@@ -205,7 +206,8 @@ def main():
     kvf = os.path.join(src, 'components/KarakterVektor.tsx')
     if os.path.exists(kvf):
         kvs = open(kvf, encoding='utf-8').read()
-        if re.search(r'<text\b', kvs):
+        kvs_cek = re.sub(r'<text\b[^>]*>\s*INDOMARET GROUP\s*</text>', '', kvs)
+        if re.search(r'<text\b', kvs_cek):
             tambah('KarakterVektor.tsx', 'ada <text> di karakter (tiruan logo atau tulisan?); logo memakai file pengguna lewat logoBaju/logoTopi')
         if re.search(r'blush|pipi', kvs, re.I) and re.search(r'#F[0-9A-F]{2}9[0-9A-F]{2}|pink', kvs, re.I):
             tambah('KarakterVektor.tsx', 'pipi merah muda (blush) kembali muncul; sudah dihapus sejak 1.6.4')
@@ -216,14 +218,15 @@ def main():
             idx_src = open(os.path.join(src, 'scenes/index.ts'), encoding='utf-8').read()
         except OSError:
             idx_src = ''
-        for komp in scene_files:
-            m = re.search(r'import\s*\{\s*' + re.escape(komp) + r'\s*\}\s*from\s*[\'"]\./([^\'"]+)[\'"]', idx_src)
-            fp = os.path.join(src, 'scenes', (m.group(1) if m else komp) + '.tsx')
-            if os.path.exists(fp):
-                isi_scene = open(fp, encoding='utf-8').read()
-                if not re.search(r'<(Kamera|Host)\b', isi_scene):
-                    tambah('kamera', f'{os.path.basename(fp)} tanpa <Kamera> (atau <Host> di mode B); kamera tidak boleh statis (aturan-umum 2c no. 1)')
         scenes = video.get('scenes', [])
+        if len(scenes) > 1:
+            for komp in scene_files:
+                m = re.search(r'import\s*\{\s*' + re.escape(komp) + r'\s*\}\s*from\s*[\'"]\./([^\'"]+)[\'"]', idx_src)
+                fp = os.path.join(src, 'scenes', (m.group(1) if m else komp) + '.tsx')
+                if os.path.exists(fp):
+                    isi_scene = open(fp, encoding='utf-8').read()
+                    if not re.search(r'<(Kamera|Host)\b', isi_scene):
+                        tambah('kamera', f'{os.path.basename(fp)} tanpa <Kamera> (atau <Host> di mode B); proyek multi-scene wajib memakai Kamera/Host')
         jenis = [sc.get('kind', 'cut') for sc in scenes]
         besar = ['banjir', 'tirai']
         for i in range(1, len(jenis)):

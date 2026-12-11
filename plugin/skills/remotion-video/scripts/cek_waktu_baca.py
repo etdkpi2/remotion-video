@@ -77,7 +77,7 @@ def angka(v):
 
 
 def elemen(src):
-    for m in re.finditer(r'<(Teks|Balon|' + '|'.join(INFO) + r')\b(.*?)/>', src, re.S):
+    for m in re.finditer(r'<(Teks|TeksGrafis|Balon|' + '|'.join(INFO) + r')\b(.*?)/>', src, re.S):
         attr = {}
         # hanya atribut tingkat atas (di luar kurung kurawal bersarang)
         polos = re.sub(r'\{\[.*?\]\}', '{}', m.group(2), flags=re.S)
@@ -96,6 +96,12 @@ def isi_teks(attr):
         v = v[1:-1]
     if '${' in v:
         return None
+    sub = attr.get('subteks')
+    if sub:
+        if sub.startswith(("'", '"', '`')):
+            sub = sub[1:-1]
+        if '${' not in sub:
+            v = v + ' ' + sub
     return v.replace('\\n', ' ').replace('*', '')
 
 

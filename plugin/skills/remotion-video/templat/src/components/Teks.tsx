@@ -97,7 +97,10 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
           left: x,
           top: y,
           maxWidth: lebar,
-          width: lebarTetap ? lebar : undefined,
+          width: lebarTetap || rata !== 'left' ? lebar : undefined,
+          display: !lebarTetap && rata !== 'left' ? 'flex' : undefined,
+          flexDirection: !lebarTetap && rata !== 'left' ? 'column' : undefined,
+          alignItems: !lebarTetap && rata === 'center' ? 'center' : !lebarTetap && rata === 'right' ? 'flex-end' : undefined,
           opacity: vis,
           transform: `translate(${geser}px, ${ay}px) rotate(${putar}deg) scale(${skala})`,
           transformOrigin: rata === 'center' ? '50% 50%' : '0% 50%',
@@ -106,6 +109,8 @@ const TeksInner = forwardRef<HTMLDivElement, TeksProps>(
       >
         <div
           style={{
+            maxWidth: '100%',
+            boxSizing: 'border-box',
             fontFamily: font,
             fontWeight: tebal,
             fontSize: ukuran,

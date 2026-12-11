@@ -1,7 +1,5 @@
-import type React from 'react';
+import React from 'react';
 import {Scene1} from './Scene1';
-import {Scene2} from './Scene2';
-import {Scene3} from './Scene3';
 
-/** Urutan harus sama dengan urutan "scenes" di src/data/video.json. */
-export const SCENE_COMPONENTS: React.FC[] = [Scene1, Scene2, Scene3];
+// Standar v2.0.0: seluruh video dikemas dalam 1 scene utuh (Scene1) dengan pergantian babak internal yang bersih.
+export const SCENE_COMPONENTS: React.FC[] = [Scene1];
