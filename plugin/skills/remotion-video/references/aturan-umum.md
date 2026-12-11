@@ -1,4 +1,4 @@
-# ATURAN UMUM (berlaku untuk semua gaya, termasuk konsep baru)
+﻿# ATURAN UMUM (berlaku untuk semua gaya, termasuk konsep baru)
 
 Baca seluruhnya sebelum membangun scene.
 
@@ -11,10 +11,10 @@ Baca seluruhnya sebelum membangun scene.
 - `voFile` selalu `"vo.mp3"` (huruf kecil). Mp3 pengguna disalin ke `public/vo.mp3` di dalam zip.
 - Teks di layar: kata sebelum ":" di script (Pita, Pill, Kartu, Sumber, Lencana, dan sejenisnya) adalah JENIS komponen, bukan teks. Tampilkan hanya teks setelah ":".
 - Transisi fade, push, iris, banjir, tirai, dan lesat memakai TransitionSeries lewat `kind` di video.json. Transisi lain (tembus titik lewat `Kamera tembus`/`datang`, match cut, pan, mundur kamera) dibuat di dalam scene dengan `kind: "cut"`. Transisi besar (banjir, tirai, tembus) maksimal satu tiap 3 scene.
-- Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Scene yang berpindah dari elemen ke elemen (grafis penuh di mode B, papan atau diagram lebar) boleh memakai titik kunci `kunci` (maks 4 titik, jarak antartitik ≥ 0,35 detik) sebagai pengganti gerak utama. Logo dan subtitle tidak ikut kamera.
+- Gerak kamera selalu lewat komponen `Kamera` (batas halus sudah terpasang). Satu gerak utama per scene (dorong ATAU geser ATAU miring), boleh ditambah `fokus`, `datang`, atau `tembus`. Scene yang berpindah dari elemen ke elemen (grafis penuh di mode B, papan atau diagram lebar) boleh memakai titik kunci `kunci` (maks 4 titik, jarak antartitik â‰¥ 0,35 detik) sebagai pengganti gerak utama. Logo dan subtitle tidak ikut kamera.
 - Animasi tiap scene jatuh pada kata yang sedang diucapkan (acuan SRT), ditulis dalam `t` dari `useT()`.
 - Teks di layar yang tidak ada di script (judul tambahan, label teknik penekanan) hanya bila disetujui pengguna di langkah bedah script. Isi VO tidak pernah diubah.
-- Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka ÷ 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py` (yang dihitung hanya huruf dan angka; tanda baca dan simbol seperti ° tidak). Pengecualian `Angka` di scene pendek: angka tetap muncul tepat saat diucapkan; bila waktu tidak cukup untuk hitungan penuh, persingkat hitungannya (mis. `lamaHitung` 0,3 detik) atau biarkan angka tetap sampai akhir scene, jangan memunculkan angka jauh sebelum diucapkan.
+- Waktu baca: sejak teks selesai masuk sampai mulai keluar (atau sampai scene berganti), teks diam di layar minimal (jumlah huruf dan angka Ã· 15) + 1,5 detik. Judul besar (ukuran 72 px ke atas) dan kartu judul minimal 4 detik. Berlaku untuk `Teks` dan `Balon`. Bila waktunya tidak cukup, persingkat teksnya, munculkan lebih awal, atau biarkan tetap sampai akhir scene. Jangan memperlambat dengan mengubah VO, dan jangan membuat teks cepat dengan memotong sebelum terbaca: buat cepat dengan lebih sedikit kata per layar. Diperiksa dengan `scripts/cek_waktu_baca.py` (yang dihitung hanya huruf dan angka; tanda baca dan simbol seperti Â° tidak). Pengecualian `Angka` di scene pendek: angka tetap muncul tepat saat diucapkan; bila waktu tidak cukup untuk hitungan penuh, persingkat hitungannya (mis. `lamaHitung` 0,3 detik) atau biarkan angka tetap sampai akhir scene, jangan memunculkan angka jauh sebelum diucapkan.
 
 ## 2. Visual dan gerak
 - Latar tidak pernah polos: berlapis dan penuh warna sesuai gaya. Tekstur hanya di lapisan latar, tidak menimpa teks, kartu, ikon, gambar pengguna, logo, atau subtitle.
@@ -24,7 +24,7 @@ Baca seluruhnya sebelum membangun scene.
 - Semua gerak diam (idle) LAMBAT: siklus 4 detik atau lebih, simpangan kecil, easing sinus. Tidak ada goyang cepat. Rincian untuk karakter di `panduan-gerak.md`.
 - Minimal 3 jenis transisi per video; jenis yang sama tidak dipakai dua kali berturut-turut.
 - Fokus HANYA lewat gerak, halus dan singkat. TIDAK ADA lingkaran sorot, panah penunjuk, garis tunjuk, atau tanda yang menempel terus pada elemen (keputusan pengguna: terasa mengganggu). Pilihan gerak fokus:
-  - elemen yang dibahas membesar sedikit (4-5%) lalu kembali, total ≤ 1,5 detik (`Objek` prop `sorot`);
+  - elemen yang dibahas membesar sedikit (4-5%) lalu kembali, total â‰¤ 1,5 detik (`Objek` prop `sorot`);
   - karakter menghadap, condong, atau bergeser ke elemen itu (`mode` hadap) dan/atau ganti pose `menunjuk`/`menjelaskan`;
   - elemen masuk tepat saat disebut (masuk itu sendiri sudah menjadi fokus);
   - kamera mendorong pelan ke area itu (push 3-6%).
@@ -47,9 +47,9 @@ Prinsip di bawah berlaku untuk gaya apa pun. Bentuk eksekusinya (warna, bentuk t
 3. **Setiap kemunculan bersuara.** Teks, gambar, angka, label, dan perubahan bingkai diberi SFX yang sesuai jenis geraknya (bila SFX dipilih). Elemen satu kelompok yang muncul dalam 1 detik berbagi satu SFX. Volume di bawah suara narasi; 1-2 detik hening sebelum momen paling penting.
 4. **Visual pendukung, bukan hanya teks.** Tiap poin penting didukung gambar yang menggambarkan maknanya (ilustrasi kode, ikon, diagram, angka besar, grafik, karakter, atau gambar pengguna). Gaya gambarnya mengikuti gaya video.
 5. **Bukti dan dokumen disorot mengikuti ucapan.** Bila menampilkan dokumen, SOP, data, atau kutipan, bagian yang sedang dibacakan disorot bertahap, sinkron dengan suara. Bentuk sorotannya mengikuti gaya (stabilo, garis bawah, kotak, warna). Bukan lingkaran sorot atau panah (dilarang sejak 1.6.0).
-6. **Dibagi per bab.** Di langkah 1b, tentukan dari script titik pergantian topik dan usulkan pembagian bab (nomor dan judul diambil dari script) untuk disetujui. Mode B: jeda bab ±2-3 detik disisipkan dengan `potong_jeda.py --bab`. Mode A: penanda bab diletakkan di awal scene pertama bab itu (atau di jeda narasi yang ada); VO tidak diubah. Desain penanda bab mengikuti gaya. Video pendek (< 1,5 menit) cukup 1-2 bab atau tanpa bab bila tidak ada pergantian topik.
-7. **Teks proporsional terhadap wadahnya.** Kartu, panel, atau pita dibuat seukuran isinya: teks mengisi ±60-80% lebar wadah, jarak tepi seimbang di keempat sisi, tidak ada ruang kosong besar di satu sisi. Ukur dengan gambar diam.
-8. **Ritme.** Kejadian visual baru tiap ≤ 2 detik; mode B: selang-seling jenis tampilan (host, host + grafis, grafis penuh atau b-roll).
+6. **Dibagi per bab.** Di langkah 1b, tentukan dari script titik pergantian topik dan usulkan pembagian bab (nomor dan judul diambil dari script) untuk disetujui. Mode B: jeda bab Â±2-3 detik disisipkan dengan `potong_jeda.py --bab`. Mode A: penanda bab diletakkan di awal scene pertama bab itu (atau di jeda narasi yang ada); VO tidak diubah. Desain penanda bab mengikuti gaya. Video pendek (< 1,5 menit) cukup 1-2 bab atau tanpa bab bila tidak ada pergantian topik.
+7. **Teks proporsional terhadap wadahnya.** Kartu, panel, atau pita dibuat seukuran isinya: teks mengisi Â±60-80% lebar wadah, jarak tepi seimbang di keempat sisi, tidak ada ruang kosong besar di satu sisi. Ukur dengan gambar diam.
+8. **Ritme.** Kejadian visual baru tiap â‰¤ 2 detik; mode B: selang-seling jenis tampilan (host, host + grafis, grafis penuh atau b-roll).
 
 ## 2b. Elemen yang bisa diedit di Studio (WAJIB)
 - Pengguna harus bisa memilih, menggeser, dan mengedit SETIAP elemen sendiri di Remotion Studio, tanpa elemen lain ikut bergerak.
@@ -124,7 +124,7 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
   - Mulut karakter bergerak padahal suaranya bukan suaranya (pria vs wanita), atau dua karakter bicara bersamaan: `bicara` hanya pada rentang kalimat miliknya (cek dengan `scripts/cek_suara.py`).
   - Monitor atau benda melayang: monitor selalu lewat `MejaMonitor`.
   - Topi atau aksesori terpisah dari karakter: pakai prop `topi`/`kacamata` atau varian di `KarakterVektor.tsx`, jangan `Objek`.
-  - Nilai di layar atau kotak ("6 °C" di layar chiller, harga di papan) condong ke satu sisi: pakai `LayarNilai` (kotak dan teks digambar bersama, teks tepat di tengah), atau `Teks` dengan `rata="center"`, `lebarTetap`, dan `lebar`/`tinggi` sama dengan kotaknya. `cek_tata_letak.py` memeriksa ini (TENGAH).
+  - Nilai di layar atau kotak ("6 Â°C" di layar chiller, harga di papan) condong ke satu sisi: pakai `LayarNilai` (kotak dan teks digambar bersama, teks tepat di tengah), atau `Teks` dengan `rata="center"`, `lebarTetap`, dan `lebar`/`tinggi` sama dengan kotaknya. `cek_tata_letak.py` memeriksa ini (TENGAH).
   - Wajah karakter datar sepanjang video: beri `ekspresi` per kalimat sesuai isi.
   - Istilah asing di dalam kotak tampil dengan bintang (`*chiller*`): semua komponen teks kini mendukung miring; tetap tulis `*kata*`.
   - Dialog salah dibagi (kalimat pria jatuh ke suara wanita): beri penanda `[pria]`/`[wanita]` di `narasi.txt` agar `buat_srt.py` membagi di pergantian suara.
@@ -134,8 +134,24 @@ Kode outro tetap ada di zip dalam keadaan mati: `ENABLE_OUTRO = false` di `src/f
 - JANGAN merender video. Jangan push atau mengubah GitHub.
 - Bila font Google tidak bisa dimuat di ruang kerjamu, untuk gambar uji pakai salinan sementara dengan font sistem; jangan ubah `fonts.ts` di zip.
 
-## 10. Standar Tambahan (v1.7.2)
-- **Struktur 1 Scene Tunggal:** Video disusun dalam 1 scene saja (Scene1.tsx) tanpa pergantian/transisi antar-scene. Perpindahan antar-bagian diatur lewat animasi masuk dan keluar elemen di timeline yang sama, dengan layar tetap padat materi (tidak terlihat kosong).
-- **Semua Teks Dapat Diedit di Studio:** Semua teks (termasuk subteks di TeksGrafis dan 	eks1–	eks5 di Ceklis, KotakSejajar, Linimasa) wajib terekspos di schema Interactive.create.
-- **Latar Overscan & Kamera Stabil:** Kanvas latar dibuat lebih besar dari 1920x1080 (mis. 2400x1350) dan diletakkan di luar <Kamera>. Hindari *zoom* kamera (dorong, kunci skala, miring 3D) serta goyangan badan karakter berlebih.
-- **Tipografi Variatif:** Manfaatkan multi-peran font (FONT_JUDUL, FONT_DISPLAY, FONT_POSTER, FONT_ISI, FONT_MONO, FONT_SERIF, FONT_TULISAN) dan komponen TeksGrafis.
+## 10. STANDAR WAJIB & ANTI-SLOP (v2.0.0 — BERLAKU SERAGAM UNTUK SEMUA 29 GAYA)
+Aturan di bawah ini **WAJIB** diterapkan secara seragam pada seluruh gaya (A–Z, AA, AB, DG, maupun konsep baru). Perbedaan antar-gaya HANYA pada palet warna, tekstur latar, pasangan font, dan dekorasi khasnya.
+
+### WAJIB:
+1. **Struktur 1 Scene Tunggal (Scene1.tsx):** Video disusun dalam **1 scene saja** tanpa pergantian/transisi antar-scene yang kaku. Animasi transisi antar-babak diatur lewat saklar opsional ENABLE_TRANSISI di src/flags.ts.
+2. **3 Zona Ketat Anti-Tumpuk:**
+   - Zona Judul Atas: y = 55–190 (judul tengah WAJIB memakai ata="center", bebas dari logo kanan atas x > 1580, y < 165).
+   - Zona Visual Tengah: y = 220–760.
+   - Zona Keterangan/CTA Bawah: y = 785–895 (aman di atas subtitle y = 960–1010).
+3. **Jeda Bergantian Ketat (≥ 0.5 detik):** Elemen baru WAJIB masuk minimal  .5 detik setelah keluar elemen sebelumnya (lebih lama dari durasi *fade-out*), sehingga **0% bertumpuk**.
+4. **Teks Poin Singkat (2–5 Kata):** Tampilkan hanya kata kunci/poin singkat di layar; kalimat lengkap cukup di VO dan subtitle.
+5. **Semua Objek & Teks WAJIB Editable (Interactive.create):** Gunakan Teks, TeksGrafis (ata, subteks, warna, warnaAksen), Ceklis/KotakSejajar/Linimasa (	eks1–	eks5), dan bungkus setiap objek ilustrasi kustom dengan Interactive.create + KotakEdit.
+6. **Latar Overscan + TeksturLatar:** Kanvas latar WAJIB 2400x1350 di luar <Kamera>, dilapisi <TeksturLatar jenis="grain|kertas|grid|halftone|garis" /> hanya pada lapisan latar.
+7. **Karakter Opsional (ENABLE_KARAKTER):** Default alse untuk materi konsep/alur (*center-stage* 2D), 	rue untuk cerita tokoh/dialog. Karakter 2.5D (KarakterVektor.tsx) mendukung 10 pose + lanyard biru INDOMARET GROUP + logo Indomaret asli (public/logo_indomaret_karakter.png).
+8. **Wajib Cek Still Frame (Anti-Slop):** Sebelum mengirim zip, periksa gambar diam tiap babak untuk memastikan teks rata & muat di dalam pita/kartu, garis bawah pas di bawah kata, dan tidak ada elemen meleset atau menabrak.
+9. **Aset Siap Pakai:** Manfaatkan ssets/lottie/ (302 animasi Lottie JSON gratis) dan ssets/ikon/ (70 ikon SVG Lucide) bila cocok dengan konsep.
+
+### DILARANG KERAS:
+- **DILARANG** memakai *zoom* kamera bolak-balik (dorong besar, kunci skala ke poin-poin) atau kemiringan 3D berlebihan (miring).
+- **DILARANG** memakai ekspresi marah (alis menukik tajam) atau gerak goyang badan karakter (ob/putar).
+- **DILARANG** memaksakan SFX di setiap elemen kecil; pasang SFX hanya jika benar-benar pas dengan visual yang tampil.

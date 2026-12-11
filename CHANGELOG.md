@@ -1,4 +1,4 @@
-# Catatan perubahan remotion-video
+﻿# Catatan perubahan remotion-video
 
 | Versi | Perubahan utama |
 |---|---|
@@ -26,3 +26,4 @@
 | 1.1.0 | Rilis awal plugin: script + mp3 + SRT, 10 gaya, `KarakterVektor`, logo, SFX opsional. |
 
 Cara menguji tiap versi: `plugin/skills/remotion-video/uji/CARA-UJI.md`.
+

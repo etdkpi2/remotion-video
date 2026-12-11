@@ -75,3 +75,7 @@ Semua file WAV stereo 48 kHz, sudah dinormalkan ke puncak -1 dB, jadi jauh lebih
 - Ukur durasi dengan ffprobe dan kekerasan dengan `ffmpeg -af volumedetect`. Tentukan volume awal supaya setara dengan efek bawaan yang mirip (puncak -1 dB setara volume 0,2 sampai 0,4), lalu turunkan bila menutupi narasi.
 - Salin ke `public/sfx/` dengan nama asli (huruf kecil, spasi diganti `_`). Jangan mengubah isi file.
 - Sebutkan di ringkasan mana yang SFX pengguna dan mana yang bawaan.
+
+## Aturan v2.0.0: SFX Natural & Kontekstual
+- **SFX harus pas dengan apa yang ditampilkan di video.** Jangan memaksakan SFX di setiap elemen kecil atau teks biasa.
+- Jika suatu kemunculan tidak membutuhkan bunyi atau justru mengganggu fokus narasi VO, biarkan hening/tanpa SFX.

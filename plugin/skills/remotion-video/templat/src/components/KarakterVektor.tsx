@@ -10,7 +10,17 @@ import {FPS} from '../timing';
 import {VO} from '../script';
 import {Titik} from '../gambar';
 
-export type PoseVektor = 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju';
+export type PoseVektor =
+  | 'turun'
+  | 'menunjuk'
+  | 'melambai'
+  | 'menjelaskan'
+  | 'berpikir'
+  | 'setuju'
+  | 'presentasi'
+  | 'terbuka'
+  | 'jempol'
+  | 'catat';
 export type ModeVektor = 'diam' | 'goyang' | 'hadap';
 export type RambutVektor = 'pendek' | 'panjang' | 'kerudung' | 'cepol';
 /** 'biasa' = kemeja polos + tali kartu; 'toko' = seragam toko (lengan pendek, pita kuning-merah diagonal, badge nama, kartu jepit). */
@@ -33,7 +43,7 @@ const WAJAH: Record<EkspresiVektor, Wajah> = {
   netral: {ak: [0, 2, 6], an: [0, 2, 6], mata: 1, lebar: 20, senyum: 6, miring: 0, o: 0},
   khawatir: {ak: [8, -12, 3], an: [8, -12, 3], mata: 1.05, lebar: 20, senyum: -12, miring: 0, o: 0},
   kaget: {ak: [-3, -4, 15], an: [-3, -4, 15], mata: 1.3, lebar: 14, senyum: 0, miring: 0, o: 1},
-  serius: {ak: [-3, 7, 0], an: [-3, 7, 0], mata: 0.8, lebar: 22, senyum: -3, miring: 0, o: 0},
+  serius: {ak: [0, 1, 3], an: [0, 1, 3], mata: 0.95, lebar: 22, senyum: 4, miring: 0, o: 0},
   bingung: {ak: [-4, -2, 13], an: [4, 6, 2], mata: 1, lebar: 20, senyum: 2, miring: 7, o: 0},
 };
 const campur = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -116,6 +126,10 @@ const POSE: Record<PoseVektor, SudutPose> = {
   menjelaskan: {kanan: {a1: 38, a2: 45}, kiri: {a1: 38, a2: 45}},
   berpikir: {kanan: {a1: 12, a2: -160}, kiri: {a1: 8, a2: 4}},
   setuju: {kanan: {a1: 25, a2: -125}, kiri: {a1: 8, a2: 4}},
+  presentasi: {kanan: {a1: 72, a2: 28}, kiri: {a1: 16, a2: -42}},
+  terbuka: {kanan: {a1: 54, a2: 38}, kiri: {a1: 54, a2: 38}},
+  jempol: {kanan: {a1: 42, a2: -108}, kiri: {a1: 10, a2: 6}},
+  catat: {kanan: {a1: 24, a2: -94}, kiri: {a1: 24, a2: -94}},
 };
 
 // Batas gerak (sama dengan Karakter PNG)
@@ -210,31 +224,41 @@ const sedangBicara = (abs: number): number => {
   return 0;
 };
 
-const LenganSvg: React.FC<{sisi: 1 | -1; l: Lengan; warna: WarnaVektor; ayun: number; pendek?: string; manset?: string}> = ({sisi, l, warna, ayun, pendek, manset}) => {
+const LenganSvg: React.FC<{sisi: 1 | -1; l: Lengan; warna: WarnaVektor; ayun: number; ayunBawah?: number; pendek?: string; manset?: string}> = ({sisi, l, warna, ayun, ayunBawah = 0, pendek, manset}) => {
   // sisi 1 = kanan layar. SVG rotate positif = searah jarum jam; "ke luar" untuk kanan = berlawanan.
   const r1 = -sisi * (l.a1 + ayun);
-  const r2 = -sisi * l.a2;
+  const r2 = -sisi * (l.a2 + ayunBawah);
+  const telapak = (
+    <g>
+      <ellipse cx={0} cy={LENGAN_BAWAH + 10} rx={24} ry={28} fill={warna.kulit} />
+      <ellipse cx={-sisi * 20} cy={LENGAN_BAWAH + 2} rx={9} ry={15} fill={warna.kulit} transform={`rotate(${sisi * 28} ${-sisi * 20} ${LENGAN_BAWAH + 2})`} />
+      <path d={`M -15 ${LENGAN_BAWAH + 20} Q 0 ${LENGAN_BAWAH + 34} 15 ${LENGAN_BAWAH + 20}`} fill="none" stroke="#000" strokeOpacity={0.14} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  );
   if (pendek) {
-    // lengan pendek: kulit di bawah, lengan baju melebar di atas
     return (
       <g transform={`translate(${sisi * BAHU_X} ${BAHU_Y}) rotate(${r1})`}>
         <rect x={-24} y={-10} width={48} height={LENGAN_ATAS + 20} rx={24} fill={warna.kulit} />
+        <rect x={-24} y={-10} width={12} height={LENGAN_ATAS + 20} rx={6} fill="#000" opacity={0.1} />
         <g transform={`translate(0 ${LENGAN_ATAS}) rotate(${r2})`}>
           <rect x={-23} y={-12} width={46} height={LENGAN_BAWAH + 4} rx={23} fill={warna.kulit} />
-          <circle cx={0} cy={LENGAN_BAWAH + 10} r={28} fill={warna.kulit} />
+          {telapak}
         </g>
         <path d="M -36 -14 Q 0 -30 36 -14 L 40 108 Q 0 118 -40 108 Z" fill={pendek} />
-        <path d="M -40 104 Q 0 114 40 104" fill="none" stroke="#000" strokeOpacity={0.15} strokeWidth={6} />
+        <path d="M -40 104 Q 0 114 40 104" fill="none" stroke="#000" strokeOpacity={0.18} strokeWidth={6} />
       </g>
     );
   }
   return (
     <g transform={`translate(${sisi * BAHU_X} ${BAHU_Y}) rotate(${r1})`}>
       <rect x={-27} y={-10} width={54} height={LENGAN_ATAS + 20} rx={27} fill={warna.baju} />
+      <rect x={-27} y={-10} width={14} height={LENGAN_ATAS + 20} rx={7} fill="#000" opacity={0.15} />
+      <rect x={14} y={-6} width={7} height={LENGAN_ATAS + 10} rx={4} fill="#FFF" opacity={0.14} />
       <g transform={`translate(0 ${LENGAN_ATAS}) rotate(${r2})`}>
         <rect x={-23} y={-8} width={46} height={LENGAN_BAWAH} rx={23} fill={warna.baju} />
+        <rect x={-23} y={-8} width={12} height={LENGAN_BAWAH} rx={6} fill="#000" opacity={0.12} />
         {manset && <rect x={-24} y={LENGAN_BAWAH - 26} width={48} height={20} rx={8} fill={manset} />}
-        <circle cx={0} cy={LENGAN_BAWAH + 10} r={28} fill={warna.kulit} />
+        {telapak}
       </g>
     </g>
   );
@@ -245,20 +269,61 @@ const BadanKantor: React.FC<{jenis: 'blazer' | 'sweater'; warna: WarnaVektor; ce
   const gelap = 'rgba(0,0,0,0.22)';
   const tali = (
     <>
-      {/* lanyard biru dengan aksen abu, gesper, dan kartu ID */}
-      <path d="M -34 -770 L -8 -628 M 34 -770 L 8 -628" stroke={warna.tali} strokeWidth={12} strokeLinecap="round" fill="none" />
-      <path d="M -24 -716 L -18 -684 M 24 -716 L 18 -684" stroke="#B9C3D0" strokeWidth={12} fill="none" />
-      <path d="M -14 -664 L -11 -648 M 14 -664 L 11 -648" stroke="#E07A4A" strokeWidth={12} fill="none" />
-      <rect x={-13} y={-632} width={26} height={22} rx={4} fill="#2A2F3A" />
-      <rect x={-5} y={-612} width={10} height={20} rx={2} fill={warna.tali} />
-      <rect x={-4} y={-594} width={8} height={8} rx={2} fill="#9AA3B0" />
-      <rect x={-30} y={-588} width={60} height={78} rx={7} fill="#F5F7FA" stroke="#8C96A3" strokeWidth={3} />
-      <rect x={-20} y={-580} width={40} height={4} rx={2} fill="#E3262E" />
-      <rect x={-14} y={-570} width={28} height={30} rx={3} fill="#DCE6F2" />
-      <circle cx={0} cy={-560} r={7} fill="#E9B48F" />
-      <path d="M -11 -540 Q 0 -554 11 -540 Z" fill="#2F5FA8" />
-      <rect x={-18} y={-532} width={36} height={4} rx={2} fill="#9AA3B0" />
-      <rect x={-12} y={-524} width={24} height={4} rx={2} fill="#9AA3B0" />
+      {/* Lanyard biru Indomaret Group dengan teks "INDOMARET GROUP" sesuai referensi */}
+      <path d="M -34 -770 L -8 -628 M 34 -770 L 8 -628" stroke="#1265AC" strokeWidth={15} strokeLinecap="round" fill="none" />
+      <g transform={`scale(${cermin} 1)`}>
+        <text
+          x={-21}
+          y={-699}
+          fill="#FFFFFF"
+          fontSize={7.8}
+          fontWeight={700}
+          fontFamily="sans-serif"
+          letterSpacing={0.6}
+          textAnchor="middle"
+          dominantBaseline="central"
+          transform="rotate(79.6 -21 -699)"
+        >
+          INDOMARET GROUP
+        </text>
+        <text
+          x={21}
+          y={-699}
+          fill="#FFFFFF"
+          fontSize={7.8}
+          fontWeight={700}
+          fontFamily="sans-serif"
+          letterSpacing={0.6}
+          textAnchor="middle"
+          dominantBaseline="central"
+          transform="rotate(-79.6 21 -699)"
+        >
+          INDOMARET GROUP
+        </text>
+      </g>
+      {/* Pengait logam (lobster clasp) silver-gelap */}
+      <rect x={-10} y={-632} width={20} height={11} rx={3} fill="#0F4E8A" />
+      <circle cx={0} cy={-616} r={6} fill="none" stroke="#94A3B8" strokeWidth={3.5} />
+      <path d="M -5 -611 L -4 -595 Q 0 -590 4 -595 L 5 -611 Z" fill="#64748B" stroke="#CBD5E1" strokeWidth={1.5} />
+      {/* Casing plastik bening buram (frosted holder) */}
+      <rect x={-35} y={-594} width={70} height={92} rx={9} fill="rgba(226,232,240,0.42)" stroke="#94A3B8" strokeWidth={2.5} />
+      <rect x={-10} y={-591} width={20} height={4} rx={2} fill="#475569" opacity={0.55} />
+      {/* Kartu ID putih di dalam casing */}
+      <rect x={-30} y={-584} width={60} height={77} rx={5} fill="#FFFFFF" />
+      {/* Aksen garis diagonal biru muda pojok kiri atas & lingkaran latar foto */}
+      <path d="M -30 -584 L -6 -584 L -30 -560 Z" fill="#D6E4F0" />
+      <circle cx={2} cy={-542} r={19} fill="#DCEAF7" />
+      {/* Logo Indomaret asli (terkunci agar tidak terbalik saat berbalik arah) */}
+      <g transform={`scale(${cermin} 1)`}>
+        <image href={staticFile('logo_indomaret_karakter.png')} x={-19} y={-581} width={38} height={14} preserveAspectRatio="xMidYMid meet" />
+      </g>
+      {/* Siluet foto karyawan */}
+      <circle cx={0} cy={-551} r={8.5} fill="#E9B48F" />
+      <path d="M -8 -556 Q 0 -564 8 -556 Q 8 -561 0 -562 Q -8 -561 -8 -556 Z" fill="#2A2628" />
+      <path d="M -16 -527 Q -15 -541 0 -541 Q 15 -541 16 -527 Z" fill="#525B6B" />
+      {/* Baris nama biru tua & NIK tipis di bagian bawah */}
+      <rect x={-20} y={-521} width={40} height={4.5} rx={2} fill="#0F3D7A" />
+      <rect x={-12} y={-514} width={24} height={3} rx={1.5} fill="#64748B" />
     </>
   );
   const pin = (
@@ -357,7 +422,11 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
     kiri = campurLengan(kiri, POSE[p.pose].kiri, k);
     const kSmooth = ramp(t, p.at, p.at + PERALIHAN_POSE);
     kLambai = lerp(kLambai, p.pose === 'melambai' ? 1 : 0, kSmooth);
-    kBicaraPose = lerp(kBicaraPose, p.pose === 'menjelaskan' || p.pose === 'menunjuk' ? 1 : 0, kSmooth);
+    kBicaraPose = lerp(
+      kBicaraPose,
+      p.pose === 'menjelaskan' || p.pose === 'menunjuk' || p.pose === 'presentasi' || p.pose === 'terbuka' ? 1 : 0,
+      kSmooth,
+    );
   }
   // lambaian & ayunan bicara dihitung setelah kBicara tersedia (di bawah)
 
@@ -411,8 +480,10 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
   // --- mulut bicara: buka-tutup ±3 kali per detik, mengikuti subtitle ---
   const dalamGiliran = bicara === true || (Array.isArray(bicara) && bicara.some(([a, b]) => t >= a && t <= b));
   const kBicara = dalamGiliran ? sedangBicara(abs) : 0;
-  // lambaian pelan (siklus 1,6 detik, ±12°) hanya saat pose melambai
+  // lambaian pelan (siklus 1,6 detik, ±12°) hanya saat pose melambai + micro-gesture lengan bawah saat bicara
   const ayunKanan = Math.sin((2 * Math.PI * t) / 1.6) * 12 * kLambai;
+  const ayunBawahBicara = kBicaraPose * kBicara * Math.sin((2 * Math.PI * t) / 2.2) * 5;
+  const lirikX = st.lean !== 0 ? Math.sign(st.lean) * 4 * (arah === 'kiri' ? -1 : 1) : 0;
   // --- ekspresi wajah (peralihan halus) ---
   let wajah = WAJAH.senang;
   for (const e of [...ekspresi].sort((a, b) => a.at - b.at)) wajah = campurWajah(wajah, WAJAH[e.ekspresi], ramp(t, e.at, e.at + 0.35));
@@ -590,8 +661,15 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
               {rambut === 'kerudung' ? (
                 <ellipse cx={0} cy={kepalaY - 2} rx={90} ry={106} fill={warna.kulit} />
               ) : (
-                <circle cx={0} cy={kepalaY} r={112} fill={warna.kulit} />
+                <>
+                  <circle cx={0} cy={kepalaY} r={112} fill={warna.kulit} />
+                  {/* Shading 2.5D wajah (volume pipi bawah & rim light kiri atas) */}
+                  <path d={`M -112 ${kepalaY} A 112 112 0 0 0 112 ${kepalaY} A 112 86 0 0 1 -112 ${kepalaY} Z`} fill="#000" opacity={0.09} />
+                  <path d={`M -92 ${kepalaY - 58} A 104 104 0 0 1 25 ${kepalaY - 102}`} fill="none" stroke="#FFF" strokeOpacity={0.25} strokeWidth={8} strokeLinecap="round" />
+                </>
               )}
+              {/* Bayangan dagu lembut di leher */}
+              <ellipse cx={0} cy={kepalaY + 114} rx={40} ry={12} fill="#000" opacity={0.14} />
               {rambut !== 'kerudung' && <circle cx={-110} cy={kepalaY + 10} r={20} fill={warna.kulit} />}
               {rambut !== 'kerudung' && <circle cx={110} cy={kepalaY + 10} r={20} fill={warna.kulit} />}
               {rambutDepan}
@@ -627,9 +705,17 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
               {/* alis */}
               <path d={`M -62 ${-950 + wajah.ak[0]} Q -42 ${-951 + (wajah.ak[0] + wajah.ak[1]) / 2 - wajah.ak[2]} -22 ${-952 + wajah.ak[1]}`} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
               <path d={`M 22 ${-952 + wajah.an[1]} Q 42 ${-951 + (wajah.an[0] + wajah.an[1]) / 2 - wajah.an[2]} 62 ${-950 + wajah.an[0]}`} fill="none" stroke={warna.rambut} strokeWidth={8} strokeLinecap="round" />
-              {/* mata (kedip = tinggi elips mengecil) */}
-              <ellipse cx={-42} cy={-912} rx={11 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 15 * wajah.mata * (1 - kedip))} fill="#2A2224" />
-              <ellipse cx={42} cy={-912} rx={11 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 15 * wajah.mata * (1 - kedip))} fill="#2A2224" />
+              {/* mata dengan pupil & kilau cahaya (eye highlight) + arah lirik */}
+              <ellipse cx={-42 + lirikX} cy={-912} rx={12 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 16 * wajah.mata * (1 - kedip))} fill="#201A1D" />
+              <ellipse cx={42 + lirikX} cy={-912} rx={12 * Math.min(1.15, wajah.mata)} ry={Math.max(1.5, 16 * wajah.mata * (1 - kedip))} fill="#201A1D" />
+              {kedip < 0.6 && (
+                <>
+                  <circle cx={-38 + lirikX} cy={-918} r={4.2} fill="#FFFFFF" opacity={0.92 * (1 - kedip)} />
+                  <circle cx={46 + lirikX} cy={-918} r={4.2} fill="#FFFFFF" opacity={0.92 * (1 - kedip)} />
+                </>
+              )}
+              {/* garis hidung manusiawi tipis */}
+              <path d="M -2 -892 Q 6 -878 -3 -872" fill="none" stroke="#000" strokeOpacity={0.18} strokeWidth={4.5} strokeLinecap="round" />
               {kacamata && (
                 <g fill="rgba(255,255,255,0.18)" stroke="#1E1E24" strokeWidth={7} strokeLinejoin="round">
                   {/* kacamata menempel di wajah: dua lensa, jembatan, dan gagang ke telinga */}
@@ -640,23 +726,26 @@ const KarakterVektorGambar: React.FC<KarakterVektorProps> = ({
                   <path d="M 78 -920 L 108 -926" fill="none" />
                 </g>
               )}
-              {/* mulut: mengikuti ekspresi saat diam, terbuka saat bicara */}
+              {/* mulut: lip-sync lebih kaya dengan aksen gigi/lidah lembut */}
               {buka > 0.05 ? (
-                <ellipse cx={0} cy={-848} rx={24 - 4 * buka - 6 * wajah.o} ry={4 + 16 * buka + 4 * wajah.o} fill="#7A2E2E" />
+                <g>
+                  <ellipse cx={0} cy={-848} rx={24 - 4 * buka - 6 * wajah.o} ry={4 + 16 * buka + 4 * wajah.o} fill="#6E2428" />
+                  {buka > 0.35 && <rect x={-12} y={-855} width={24} height={5} rx={2.5} fill="#FFF" opacity={0.85} />}
+                </g>
               ) : wajah.o > 0.5 ? (
-                <ellipse cx={0} cy={-846} rx={8 + 6 * wajah.o} ry={10 + 6 * wajah.o} fill="#7A2E2E" />
+                <ellipse cx={0} cy={-846} rx={8 + 6 * wajah.o} ry={10 + 6 * wajah.o} fill="#6E2428" />
               ) : (
                 <path
                   d={`M ${-wajah.lebar} ${-852 + wajah.miring - wajah.senyum / 4} Q 0 ${-852 + wajah.senyum * 0.75} ${wajah.lebar} ${-852 - wajah.miring - wajah.senyum / 4}`}
                   fill="none"
-                  stroke="#7A2E2E"
+                  stroke="#6E2428"
                   strokeWidth={8}
                   strokeLinecap="round"
                 />
               )}
             </g>
-            {/* lengan kanan (sisi hadap, di depan badan) */}
-            <LenganSvg sisi={1} l={kanan} warna={warna} ayun={ayunKanan} pendek={toko ? (cermin === 1 ? warna.pita2 : warna.baju) : undefined} manset={seragam === 'blazer' ? '#EEF3FA' : seragam === 'sweater' ? '#3B2D66' : undefined} />
+            {/* lengan kanan (sisi hadap, di depan badan) + micro-gesture saat bicara */}
+            <LenganSvg sisi={1} l={kanan} warna={warna} ayun={ayunKanan} ayunBawah={ayunBawahBicara} pendek={toko ? (cermin === 1 ? warna.pita2 : warna.baju) : undefined} manset={seragam === 'blazer' ? '#EEF3FA' : seragam === 'sweater' ? '#3B2D66' : undefined} />
           </g>
         </svg>
       </div>

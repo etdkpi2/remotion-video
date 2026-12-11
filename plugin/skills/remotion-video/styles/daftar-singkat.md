@@ -1,4 +1,4 @@
-# DAFTAR SINGKAT GAYA
+﻿# DAFTAR SINGKAT GAYA
 
 Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA `detail/gaya-<huruf>.md` kedua gaya itu. Opsi ketiga adalah konsep baru buatanmu (jangan menyalin gaya di bawah).
 
@@ -31,6 +31,7 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | Y | Peta Jalur Kereta | terstruktur, informatif | alur barang, proses lintas bagian, tahapan bercabang | draf |
 | Z | Buku Pop-up Kertas | hangat, ceria, bercerita | budaya kerja, nilai perusahaan, karyawan baru | draf |
 | AA | Editorial Studio | modern, premium, tenang, terang | perhitungan biaya/target, proses kerja, peluncuran program | draf |
+| AB | Infografis Cerah Modern | cerah, segar, positif | budaya kerja, motivasi, sosialisasi program, pelatihan umum | teruji |
 | DG | Dokumenter Gelap | serius, sinematik, investigasi | video host/presenter (mode B), studi kasus, kepemimpinan, analisis masalah, materi reflektif | draf |
 
 Pedoman memilih:
@@ -69,3 +70,4 @@ Ditolak (jangan diusulkan lagi):
 Bila pengguna memilih "lanjutan seri", pakai ringkasan gaya dari video sebelumnya (palet hex, font, elemen khas, tata letak pembuka dan penutup) apa adanya. Komposisi tiap scene tetap baru.
 
 Cara menambah gaya: buat `detail/gaya-<huruf>.md` dengan pola yang sama (konsep, cocok untuk, palet hex, font Google, elemen khas, gerak dan transisi, kamera, gambar pengguna, risiko), lalu tambahkan satu baris di tabel ini. Gaya U sampai Z memakai pola yang lebih lengkap (ditambah: bukan gaya ini, latar, logika warna, momen khas, variasi); pola ini dianjurkan untuk gaya baru.
+

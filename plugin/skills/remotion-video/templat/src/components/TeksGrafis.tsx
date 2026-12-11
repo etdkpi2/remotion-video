@@ -13,6 +13,7 @@ export type TeksGrafisProps = {
   /** Baris aksen opsional (mis. dengan font serif miring atau tulisan tangan). */
   subteks?: string;
   gaya?: GayaTeksGrafis;
+  rata?: 'left' | 'center' | 'right';
   font?: string;
   fontSub?: string;
   x: number;
@@ -30,6 +31,7 @@ const TeksGrafisGambar: React.FC<TeksGrafisProps> = ({
   teks,
   subteks,
   gaya = 'bayangan3d',
+  rata = 'left',
   font = FONT_JUDUL,
   fontSub = FONT_SERIF,
   x,
@@ -81,9 +83,10 @@ const TeksGrafisGambar: React.FC<TeksGrafisProps> = ({
         left: x,
         top: y,
         width: lebar,
+        textAlign: rata,
         opacity: op,
         transform: `translateY(${dy}px) scale(${sc})`,
-        transformOrigin: 'left center',
+        transformOrigin: rata === 'center' ? 'center center' : rata === 'right' ? 'right center' : 'left center',
       }}
     >
       <div
