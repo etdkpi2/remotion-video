@@ -1,0 +1,5 @@
+# Paket Python untuk skrip di folder ini (Python 3.10+).
+# Pasang: pip install -r requirements.txt
+# Juga butuh ffmpeg dan ffprobe di PATH (buat_srt.py, cek_suara.py, potong_jeda.py, cek_semua.py).
+numpy>=1.24
+Pillow>=10.0

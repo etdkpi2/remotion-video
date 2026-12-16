@@ -1,0 +1,90 @@
+# Pemeriksaan otomatis setiap push / pull request (2.2.5).
+# Memastikan templat Remotion tetap lolos typecheck, lolos cek_semua.py, dan bisa merender satu gambar diam.
+# Hasil gambar diam bisa diunduh di tab Actions > run terkait > Artifacts.
+name: Cek templat
+
+on:
+  push:
+    paths: ['plugin/**', '.github/workflows/**']
+  pull_request:
+    paths: ['plugin/**', '.github/workflows/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cek-templat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cek:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SKILL: plugin/skills/remotion-video
+      UJI: proyek-uji
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pasang ffmpeg dan paket Python
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          pip install -r "$SKILL/scripts/requirements.txt"
+
+      - name: Skrip Python bisa dikompilasi
+        run: python -m compileall -q "$SKILL/scripts"
+
+      - name: Siapkan proyek uji dari templat
+        run: |
+          cp -r "$SKILL/templat" "$UJI"
+          rm -f "$UJI/README.md" "$UJI/README_PASANG.md"
+          cd "$UJI"
+          npm install --no-audit --no-fund
+
+      - name: Typecheck templat
+        working-directory: proyek-uji
+        run: npm run typecheck
+
+      - name: Typecheck dengan Gaya Dokumenter Gelap
+        working-directory: proyek-uji
+        run: |
+          cp src/fonts.ts /tmp/fonts.ts && cp src/theme.ts /tmp/theme.ts
+          cp "../$SKILL"/assets/gaya-dokumenter/*.tsx src/components/
+          cp "../$SKILL"/assets/gaya-dokumenter/fonts.ts "../$SKILL"/assets/gaya-dokumenter/theme.ts src/
+          npx tsc --noEmit
+          rm src/components/Dokumenter*.tsx
+          cp /tmp/fonts.ts src/fonts.ts && cp /tmp/theme.ts src/theme.ts
+
+      - name: Siapkan bahan uji (logo + VO hening)
+        working-directory: proyek-uji
+        run: |
+          cp "../$SKILL/assets/logo/Logo_IDM_Group.png" public/
+          DUR=$(python -c "import json; print(json.load(open('src/data/video.json'))['voDuration'])")
+          ffmpeg -loglevel error -f lavfi -i anullsrc=r=44100:cl=mono -t "$DUR" -q:a 9 public/vo.mp3
+
+      - name: Pemeriksa gabungan (cek_semua.py)
+        run: python "$SKILL/scripts/cek_semua.py" "$UJI"
+
+      - name: Render gambar diam
+        working-directory: proyek-uji
+        env:
+          REMOTION_TANPA_SELARAS: '1'
+        run: |
+          npx remotion browser ensure
+          npx remotion still src/index.ts Main out/still.png --frame=60
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gambar-diam-templat
+          path: proyek-uji/out/still.png
+          retention-days: 7

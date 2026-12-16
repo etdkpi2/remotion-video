@@ -1,0 +1,25 @@
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / hasil uji templat (templat sendiri punya .gitignore)
+node_modules/
+proyek-uji/
+out/
+
+# Paket hasil kemas, jangan ikut di-commit
+*.zip
+
+# Rahasia lokal
+.env
+.env.*

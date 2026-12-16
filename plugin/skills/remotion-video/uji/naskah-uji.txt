@@ -1,0 +1,14 @@
+NASKAH UJI REMOTION-VIDEO (sekitar 30 detik)
+Suara: NARATOR = wanita, BU RINA = wanita, MAS DODI = pria.
+Rekam dengan dua suara (pria dan wanita) supaya dialog dan cek_suara.py ikut teruji.
+Label nama di bawah TIDAK dibacakan.
+
+NARATOR: Sebelum toko buka jam tujuh, ada tiga langkah cek pagi.
+NARATOR: Pertama, hitung kas awal: tiga ratus ribu rupiah.
+NARATOR: Kedua, cek suhu chiller, harus dua sampai empat derajat.
+NARATOR: Ketiga, pastikan rak depan terisi penuh.
+BU RINA: Mas Dodi, suhu chillernya berapa?
+MAS DODI: Enam derajat, Bu. Agak tinggi.
+BU RINA: Atur ke tiga derajat, cek lagi lima belas menit.
+MAS DODI: Siap, Bu!
+NARATOR: Tiga langkah, lima menit, toko siap melayani.

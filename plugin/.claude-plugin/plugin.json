@@ -1,0 +1,8 @@
+{
+  "name": "remotion-video",
+  "version": "2.2.5",
+  "description": "Standar Motion Grafis v2.2.5: membuat proyek video pembelajaran (Remotion, 16:9) dalam dua mode yang sama-sama terstandar — (A) motion grafis penuh 1-scene utuh nol bertumpuk dari script + VO mp3 dengan timeline Studio berdurasi (<Klip>), atau (B) grafis berdurasi (<Klip>) di atas video host/presenter (warna asli, punch-in halus, Gaya Dokumenter Gelap kompatibel penuh v2.2.x). Dilengkapi 29 gaya visual, 8 peran font Google (PAKAI_FONT), TeksGrafis, TeksturLatar, 70 ikon SVG kurasi, karakter vektor 2.5D opsional (bukan host utama; 10 pose, 21 ekspresi wajah, nametag Indomaret Group), 29 SFX natural, dan logo IDM Group. Khusus pengguna Claude.",
+  "author": {
+    "name": "ETD"
+  }
+}

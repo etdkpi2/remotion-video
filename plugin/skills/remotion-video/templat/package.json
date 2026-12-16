@@ -1,0 +1,22 @@
+{
+  "name": "video-pembelajaran",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node scripts/srt-presisi.mjs --pastikan && remotion studio src/index.ts --force-new",
+    "render": "node scripts/srt-presisi.mjs --pastikan && remotion render src/index.ts Main out/video.mp4",
+    "typecheck": "tsc --noEmit",
+    "srt": "node scripts/srt-presisi.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "@remotion/install-whisper-cpp": "4.0.545",
+    "@remotion/transitions": "4.0.545",
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545",
+    "typescript": "5.9.3"
+  }
+}
