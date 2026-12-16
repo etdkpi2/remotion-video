@@ -37,7 +37,7 @@ jobs:
 
       - name: Pasang ffmpeg dan paket Python
         run: |
-          sudo apt-get update -q
+          sudo apt-get update -q || true  # repo Microsoft di runner kadang 403; indeks Ubuntu tetap terunduh
           sudo apt-get install -y -q ffmpeg
           pip install -r "$SKILL/scripts/requirements.txt"
 
