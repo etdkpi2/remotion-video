@@ -26,7 +26,6 @@ Di Claude Code (terminal):
     /plugin marketplace add etdkpi2/remotion-video
     /plugin install remotion-video@remotion-video
 
-Repo privat: akun GitHub yang dipakai harus punya akses ke repo ini.
 Plugin lama `video-remotion-pld` boleh tetap terpasang; keduanya terpisah. Supaya Claude tidak bingung memilih, sebut "remotion-video" di permintaan, atau lepas plugin lama.
 
 ## Pakai
