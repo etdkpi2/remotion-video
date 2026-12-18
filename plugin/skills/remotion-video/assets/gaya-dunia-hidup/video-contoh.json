@@ -1,0 +1,15 @@
+{
+  "judul": "CONTOH BLUEPRINT",
+  "voFile": "vo.mp3",
+  "voDuration": 16.0,
+  "istilahAsing": ["blueprint", "training", "storyboard"],
+  "scenes": [
+    {"id": 1, "kind": "cut"}
+  ],
+  "cues": [
+    {"scene": 1, "from": 0.0, "to": 3.0, "text": "Blueprint training Anda sudah selesai."},
+    {"scene": 1, "from": 3.4, "to": 6.4, "text": "Tapi bingung harus mulai dari mana?"},
+    {"scene": 1, "from": 6.8, "to": 10.2, "text": "Mulailah dari apa yang perlu diajarkan."},
+    {"scene": 1, "from": 10.6, "to": 15.4, "text": "Lalu lihat bagaimana blueprint itu menjadi konten video."}
+  ]
+}

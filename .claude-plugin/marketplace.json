@@ -4,15 +4,15 @@
     "name": "ETD"
   },
   "metadata": {
-    "version": "2.2.5",
-    "description": "Plugin Claude pembuat proyek video motion grafis & video host pembelajaran dengan Remotion (Standar v2.2.5)."
+    "version": "2.5.0-rc.2",
+    "description": "Plugin Claude pembuat proyek video motion grafis & video host pembelajaran dengan Remotion (Standar v2.5.0-rc.2)."
   },
   "plugins": [
     {
       "name": "remotion-video",
-      "version": "2.2.5",
+      "version": "2.5.0-rc.2",
       "source": "./plugin",
-      "description": "Skill pembuat proyek video motion grafis & video host pembelajaran dengan Remotion v2.2.5, khusus pengguna Claude."
+      "description": "Skill pembuat proyek video motion grafis & video host pembelajaran dengan Remotion v2.5.0-rc.2, khusus pengguna Claude."
     }
   ]
 }

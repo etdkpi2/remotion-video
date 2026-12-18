@@ -49,10 +49,10 @@ Arah hadap bawaan gambar ada di `src/data/gambar.json` (`hadap`: `kiri` atau `ka
 
 ## Karakter vektor (`KarakterVektor`, bila pengguna tidak mengirim gambar karakter)
 Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih dari PNG:
-- **Lengan berganti pose (10 pose)** dengan peralihan halus 0,8 detik: `turun`, `menunjuk`, `melambai` (siklus 1,6 detik, ±12°), `menjelaskan`, `berpikir`, `setuju`, `presentasi`, `terbuka`, `jempol`, `catat`.
+- **Lengan berganti pose (14 pose; 4 pose kerja baru di 2.5.0-rc.2, lihat bagian Akting)** dengan peralihan halus 0,8 detik: `turun`, `menunjuk`, `melambai` (siklus 1,6 detik, ±12°), `menjelaskan`, `berpikir`, `setuju`, `presentasi`, `terbuka`, `jempol`, `catat`.
 - **Mata berkedip** sendiri tiap 4 detik dengan waktu acak tetap (`seed` beda per tokoh).
 - **Mulut bergerak (`bicara`, bawaan MATI — v2.2.2):** karakter **BUKAN host/narator utama**, jadi pada video narasi/penjelasan biasa **JANGAN menyalakan `bicara`** (karakter cukup tampil selektif dengan pose & ekspresi tanpa membacakan narasi VO). Nyalakan `bicara={[[0.2, 3.1], [6.0, 8.4]]}` **HANYA pada video adegan / dialog / roleplay** saat tokoh memang berdialog, hanya pada tokoh yang suaranya cocok dengan VO (pria/wanita), satu pembicara per waktu.
-- **Ekspresi wajah (21 ekspresi — v2.2.2)** lewat `ekspresi={[{at: 0, ekspresi: 'netral'}, {at: 3.2, ekspresi: 'cemas'}]}`: alis, mata, dan mulut berubah halus 0,35 detik. Pilihan: `netral`, `kedip`, `senyum`, `bicara`, `bicara2`, `berpikir`, `cemas`, `malu`, `kaget`, `menyimak`, `antusias` (mata bulat biasa), `bangga`, `fokus`, `ragu`, `lega`, `empati`, `penasaran`, `yakin`, `lelah`, `tertawa`, `marah` (alias lama `senang`, `khawatir`, `serius`, `bingung` tetap didukung). Saat `bicara` aktif di adegan dialog, mulut bergantian `bicara` (A/E) dan `bicara2` (O/U). Tanpa pipi merah muda.
+- **Ekspresi wajah (165 ekspresi — v2.4.0)** lewat `ekspresi={[{at: 0, ekspresi: 'netral'}, {at: 3.2, ekspresi: 'cemas'}]}`: alis, mata, dan mulut berubah halus 0,35 detik (preset baru: tatapan lebih dulu, 0,18 detik). Daftar lengkap, kelompok, dan pola pemakaian di `references/karakter-bawaan.md`; katalog bergambar di `assets/karakter/ekspresi/Katalog/`. 21 bawaan: `netral`, `kedip`, `senyum`, `bicara`, `bicara2`, `berpikir`, `cemas`, `malu`, `kaget`, `menyimak`, `antusias` (mata bulat biasa), `bangga`, `fokus`, `ragu`, `lega`, `empati`, `penasaran`, `yakin`, `lelah`, `tertawa`, `marah` (alias lama `senang`, `khawatir`, `serius`, `bingung` tetap didukung). Saat `bicara` aktif di adegan dialog, mulut bergantian `bicara` (A/E) dan `bicara2` (O/U). Tanpa pipi merah muda.
 - **Aksesori menempel di karakter** (ikut angguk, berbalik, dan gerak badan): `topi="satpam"`, `topi="pet"`, `topi="helm"` (helm proyek/gudang), warna lewat `warnaTopi`; `kacamata`. Aksesori lain (masker, rompi, sarung tangan, tas) ditambahkan sebagai varian di dalam `KarakterVektor.tsx`: aksesori kepala di grup kepala (setelah `rambutDepan`), aksesori badan di grup badan, supaya selalu menempel. JANGAN memasang aksesori sebagai `Objek` atau gambar terpisah di atas karakter (pasti mengambang saat karakter bergerak).
 - **Logo di karakter** lewat file dari pengguna: `logoBaju="logo_x.png"` (dada, seragam `biasa`/`satpam`) dan `logoTopi="logo_x.png"` (depan topi atau helm), file di `public/`. Logo tidak terbalik saat karakter berbalik. Jangan menggambar tiruan logo dengan kode; minta filenya dulu.
 - **Mode badan** sama dengan Karakter PNG (`diam`, `goyang`, `hadap`), batas gerak sama.
@@ -66,6 +66,35 @@ Karakter flat buatan kode dengan bagian tubuh terpisah, jadi BISA bergerak lebih
   - Warna seragam sudah terkunci (tidak mengikuti palet gaya), kecuali bila pengguna meminta lain.
   - **Posisi atribut terkunci**: pita, logo, dan pin TIDAK ikut berpindah saat karakter berbalik atau berganti pose. Seragam toko: pita dan lengan merah selalu di kanan layar, logo di kiri. Karakter kantor: pin selalu di dada kiri layar. Logo dan pin tidak pernah tampil terbalik.
   - Seragam `toko`, `blazer`, dan `sweater` semuanya butuh dua aset di `public/` (salin dari `assets/karakter/`): `logo_indomaret_karakter.png` DAN `pin_cinta_karakter.png`.
+
+## Akting karakter vektor (2.5.0-rc.2)
+
+Karakter bukan tempelan di samping teks. Di tiap adegan bertokoh, penonton harus bisa melihat **pemicu → reaksi → aksi → akibat** tanpa suara. Urutan geraknya mengikuti prinsip animasi:
+
+1. **Mata dulu, kepala menyusul** (`tatap`): mata berpindah dalam 0,2 detik, kepala menyusul 0,5 detik. Arahkan ke TITIK benda (koordinat kanvas sama dengan `x`, `y` karakter), bukan arah umum.
+2. **Antisipasi sebelum aksi** (`aksi`): tiap ketukan punya tarikan kecil, aksi, tahan, lalu kembali ke pose yang berlaku.
+3. **Tahan untuk dibaca:** setelah aksi penting, tahan 0,5-1 detik sebelum hal berikutnya terjadi.
+4. **Reaksi terhadap hasil** (`postur`, `ekspresi`): satu perubahan postur yang bermotivasi, bukan goyang terus.
+
+| Prop | Isi | Contoh pemakaian |
+|---|---|---|
+| `tatap` | `[{at, x, y}]`, `[{at, lepas: true}]` | mata beralih dari monitor ke dokumen; menatap lawan bicara |
+| `aksi` | `mencentang`, `mengetik`, `mengetikRagu`, `menunjukKe`, `angguk`, `geleng`, `kaget` (+ `lama`) | `mengetikRagu` = tangan naik hendak mengetik lalu berhenti menggantung (bingung mulai dari mana) |
+| `postur` | `tegak`, `lega`, `condong`, `mundur`, `lesu`, `tegang` | `lega` = tarik napas lalu bahu turun setelah mencentang baris terakhir |
+| `pose` baru | `mengetik`, `pegangDokumen`, `pinggang`, `bersedekap` | bekerja di meja; membaca berkas |
+| `benda` | `dokumen`, `pena`, `tablet`, `cangkir` (tangan sisi hadap, selalu tegak) | `pose: 'catat'` + `benda="pena"` |
+| `pembicara` | nama tokoh dari penanda `[pria:Nama]` | hanya pada `SUARA_KARAKTER` `berbicara`/`campuran` |
+
+```tsx
+<KarakterVektor name="Perancang" x={620} y={900} tinggi={620} hadap="kanan" seragam="blazer"
+  pose={[{at: 0, pose: 'catat'}, {at: 4.2, pose: 'turun'}]} benda="pena"
+  aksi={[{at: 0.6, aksi: 'mencentang'}, {at: 4.6, aksi: 'mengetikRagu'}]}
+  postur={[{at: 1.6, postur: 'lega'}, {at: 5.4, postur: 'mundur'}]}
+  tatap={[{at: 0.2, x: 760, y: 640}, {at: 2.4, x: 1300, y: 420}, {at: 5.6, x: 820, y: 660}]}
+  ekspresi={[{at: 0, ekspresi: 'konsentrasiBacaKanan'}, {at: 1.7, ekspresi: 'puas'}, {at: 5.5, ekspresi: 'raguHalus'}]} />
+```
+
+Batas: satu aksi besar pada satu waktu, aksi tidak jatuh saat teks penting sedang dibaca di dekat karakter, dan `postur` paling banyak 2-3 kali per babak. `cek_semua.py` memberi status MANUAL "AKTING" bila karakter hanya punya satu pose dan satu ekspresi tanpa `aksi`, `postur`, atau `tatap`.
 
 ## Balon dan dialog (`Balon`, `BalonDialog`)
 - **Satu tokoh bicara atau berpikir**: `Balon`, ekornya tepat di atas kepala tokoh.
@@ -140,7 +169,7 @@ Aturan: ganti pose lengan hanya saat makna kalimat berubah, selang minimal 2 det
 
 ## Kamera (`Kamera`, berlaku untuk semua gaya)
 
-> Mode A v2: kamera stabil secara bawaan (tanpa dorong, miring, atau titik kunci berskala). Bagian ini berlaku untuk Mode B, atau Mode A bila pengguna meminta gerak kamera.
+> 2.5.0-rc.2: kamera Mode A diam selama teks dibaca dan bergerak hanya saat fokus cerita pindah (SKILL.md Standar 2.5 no. 4). Di DH pakai `Dunia` (`henti`, `fokus`, `ikut`); `Kamera` di bawah untuk Mode B atau Mode A non-DH.
 
 Kamera membuat gambar terasa sinematik, tetapi HALUS: pengguna tidak ingin gerak berlebihan.
 - Bungkus seluruh isi scene: `<AbsoluteFill style={{background: ...}}><Kamera dorong={0.05}> ... </Kamera></AbsoluteFill>`. Latar polos boleh di luar Kamera; latar bergambar di dalam (pakai `Lapisan` untuk paralaks).

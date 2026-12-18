@@ -28,6 +28,9 @@ export const C = {
   accent: '#D87554',
   cream: '#F9E4C6',
   yellow: '#FFC900',
+  /** Warna benang merah (2.4.0): SATU warna aksen hanya untuk objek yang diikuti penonton sepanjang cerita
+   *  (mis. satu baris/lembar yang berpindah dari ruang ke ruang). Jangan dipakai untuk teks, judul, atau dekorasi. */
+  benang: '#FFC900',
   white: '#FFFFFF',
   red: '#D83036',
 } as const;

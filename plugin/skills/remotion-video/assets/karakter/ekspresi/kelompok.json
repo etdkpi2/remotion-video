@@ -1,0 +1,203 @@
+{
+  "00_Bawaan": [
+    "netral",
+    "kedip",
+    "senyum",
+    "bicara",
+    "bicara2",
+    "berpikir",
+    "cemas",
+    "malu",
+    "kaget",
+    "menyimak",
+    "antusias",
+    "bangga",
+    "fokus",
+    "ragu",
+    "lega",
+    "empati",
+    "penasaran",
+    "yakin",
+    "lelah",
+    "tertawa",
+    "marah"
+  ],
+  "00_Pilihan": [
+    "tenang",
+    "senyumTipis",
+    "menyambut",
+    "membaca",
+    "mengecek",
+    "mengingat",
+    "menimbang",
+    "belumPaham",
+    "waspada",
+    "kecewaRingan",
+    "menahanKesal",
+    "sungkan",
+    "mulaiPaham",
+    "mantap",
+    "puas",
+    "menenangkan"
+  ],
+  "01_Tenang": [
+    "tenangHalus",
+    "tenangDalam",
+    "tenangKeKiri",
+    "tenangKeKanan",
+    "tenangMenunduk",
+    "tenangMendongak",
+    "tenangBacaKiri",
+    "tenangBacaKanan"
+  ],
+  "02_Ramah": [
+    "ramahHalus",
+    "ramahDalam",
+    "ramahKeKiri",
+    "ramahKeKanan",
+    "ramahMenunduk",
+    "ramahMendongak",
+    "ramahBacaKiri",
+    "ramahBacaKanan"
+  ],
+  "03_Gembira": [
+    "gembiraHalus",
+    "gembiraDalam",
+    "gembiraKeKiri",
+    "gembiraKeKanan",
+    "gembiraMenunduk",
+    "gembiraMendongak",
+    "gembiraBacaKiri",
+    "gembiraBacaKanan"
+  ],
+  "04_Percaya_diri": [
+    "percayaDiriHalus",
+    "percayaDiriDalam",
+    "percayaDiriKeKiri",
+    "percayaDiriKeKanan",
+    "percayaDiriMenunduk",
+    "percayaDiriMendongak",
+    "percayaDiriBacaKiri",
+    "percayaDiriBacaKanan"
+  ],
+  "05_Tertarik": [
+    "tertarikHalus",
+    "tertarikDalam",
+    "tertarikKeKiri",
+    "tertarikKeKanan",
+    "tertarikMenunduk",
+    "tertarikMendongak",
+    "tertarikBacaKiri",
+    "tertarikBacaKanan"
+  ],
+  "06_Konsentrasi": [
+    "konsentrasiHalus",
+    "konsentrasiDalam",
+    "konsentrasiKeKiri",
+    "konsentrasiKeKanan",
+    "konsentrasiMenunduk",
+    "konsentrasiMendongak",
+    "konsentrasiBacaKiri",
+    "konsentrasiBacaKanan"
+  ],
+  "07_Merenung": [
+    "merenungHalus",
+    "merenungDalam",
+    "merenungKeKiri",
+    "merenungKeKanan",
+    "merenungMenunduk",
+    "merenungMendongak",
+    "merenungBacaKiri",
+    "merenungBacaKanan"
+  ],
+  "08_Ragu": [
+    "raguHalus",
+    "raguDalam",
+    "raguKeKiri",
+    "raguKeKanan",
+    "raguMenunduk",
+    "raguMendongak",
+    "raguBacaKiri",
+    "raguBacaKanan"
+  ],
+  "09_Heran": [
+    "heranHalus",
+    "heranDalam",
+    "heranKeKiri",
+    "heranKeKanan",
+    "heranMenunduk",
+    "heranMendongak",
+    "heranBacaKiri",
+    "heranBacaKanan"
+  ],
+  "10_Khawatir": [
+    "khawatirHalus",
+    "khawatirDalam",
+    "khawatirKeKiri",
+    "khawatirKeKanan",
+    "khawatirMenunduk",
+    "khawatirMendongak",
+    "khawatirBacaKiri",
+    "khawatirBacaKanan"
+  ],
+  "11_Sedih": [
+    "sedihHalus",
+    "sedihDalam",
+    "sedihKeKiri",
+    "sedihKeKanan",
+    "sedihMenunduk",
+    "sedihMendongak",
+    "sedihBacaKiri",
+    "sedihBacaKanan"
+  ],
+  "12_Jengkel": [
+    "jengkelHalus",
+    "jengkelDalam",
+    "jengkelKeKiri",
+    "jengkelKeKanan",
+    "jengkelMenunduk",
+    "jengkelMendongak",
+    "jengkelBacaKiri",
+    "jengkelBacaKanan"
+  ],
+  "13_Tegas": [
+    "tegasHalus",
+    "tegasDalam",
+    "tegasKeKiri",
+    "tegasKeKanan",
+    "tegasMenunduk",
+    "tegasMendongak",
+    "tegasBacaKiri",
+    "tegasBacaKanan"
+  ],
+  "14_Canggung": [
+    "canggungHalus",
+    "canggungDalam",
+    "canggungKeKiri",
+    "canggungKeKanan",
+    "canggungMenunduk",
+    "canggungMendongak",
+    "canggungBacaKiri",
+    "canggungBacaKanan"
+  ],
+  "15_Peduli": [
+    "peduliHalus",
+    "peduliDalam",
+    "peduliKeKiri",
+    "peduliKeKanan",
+    "peduliMenunduk",
+    "peduliMendongak",
+    "peduliBacaKiri",
+    "peduliBacaKanan"
+  ],
+  "16_Letih": [
+    "letihHalus",
+    "letihDalam",
+    "letihKeKiri",
+    "letihKeKanan",
+    "letihMenunduk",
+    "letihMendongak",
+    "letihBacaKiri",
+    "letihBacaKanan"
+  ]
+}

@@ -4,6 +4,9 @@
 // jeda keluar->masuk >= 0,5 detik agar nol bertumpuk, poin singkat 2-5 kata, dan bungkus tiap babak/elemen
 // dengan <Klip name="..." dari={...} sampai={...}> agar timeline bawah Remotion Studio rapi berdurasi.
 import React from 'react';
+import {Elemen} from '../components/Elemen';
+import {Babak} from '../components/Babak';
+import {rencanakan} from '../components/pilihan';
 import {AbsoluteFill} from 'remotion';
 import {defineScene} from '../sceneTime';
 import {C, FONT_DISPLAY, FONT_ISI} from '../theme';
@@ -13,9 +16,12 @@ import {TeksGrafis} from '../components/TeksGrafis';
 import {Teks} from '../components/Teks';
 import {KotakSejajar} from '../components/KotakSejajar';
 
+const efek = rencanakan('contoh-01',['grafis']);
 const Content: React.FC = () => (
   <AbsoluteFill style={{background: `linear-gradient(160deg, ${C.bg}, ${C.bg2})`}}>
-    <TeksturLatar jenis="grid" warna={C.white} opasitas={0.07} ukuran={56} />
+    <Elemen name="Tekstur awal" x={0} y={0} lebar={1920} tinggi={1080}>
+      <TeksturLatar jenis="grid" warna={C.white} opasitas={0.07} ukuran={56} />
+    </Elemen>
 
     {/* Babak 1 (0,0 - 6,4 dtk) — otomatis hilang dari timeline setelah detik 6,9 */}
     <Klip name="Babak 1: Fokus Satu Pesan" dari={0} sampai={6.4}>
@@ -54,6 +60,13 @@ const Content: React.FC = () => (
       </Klip>
     </Klip>
 
+    <Babak name="Transisi langkah" mulai={6.45} otomatis={efek[0]} durasi={0.55}>
+      <Elemen name="Latar langkah" x={0} y={0} lebar={1920} tinggi={1080}>
+        <AbsoluteFill style={{background:C.bg2}}>
+          <TeksturLatar jenis="halftone" warna={C.white} opasitas={0.05} ukuran={48} />
+        </AbsoluteFill>
+      </Elemen>
+    </Babak>
     {/* Babak 2 (7,0 - akhir, jeda bersih 0,6 dtk setelah Babak 1) */}
     <Klip name="Babak 2: Tiga Langkah Inti" dari={7.0}>
       <Teks

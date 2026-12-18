@@ -12,6 +12,12 @@ untuk Ceklis dan Linimasa tiap butir atau titik diperiksa sejak `at`-nya.
 Hasil: tabel per teks, KURANG untuk yang terlalu cepat. Kode keluar 1 bila ada yang KURANG.
 Teks yang tidak bisa dibaca otomatis (isi atau waktu berupa hitungan) ditandai MANUAL: periksa sendiri.
 Juga memeriksa aturan fokus: tidak boleh ada <Penunjuk> (lingkaran sorot/panah) dan `sorot` pada Objek maksimal 1,5 detik.
+
+v2.4.0 (Panduan Revisi 01): waktu baca dihitung sejak teks LENGKAP dan KAMERA DIAM. 2.5.0-rc.2: gerak <Babak>,
+<BabakKeluar>, <Jembatan>, dan kamera `ikut` juga dihitung sebagai layar bergerak. Bila scene memakai <Dunia>,
+jendela gerak kamera (luncuran `henti` dan masuk/keluar `fokus`) dikurangkan dari waktu tampil; yang dihitung adalah
+rentang diam terpanjang. Minimal 45 frame pada 30 fps (1,5 detik) untuk teks apa pun. Status KAMERA = waktu baca
+cukup bila kamera diam, tetapi terpotong gerak kamera: geser henti/fokus atau tahan teks lebih lama.
 """
 import json
 import os
@@ -29,6 +35,75 @@ MIN_INFO = 3.0
 INFO = ('Angka', 'Grafik', 'LabelPenunjuk', 'Bandingkan', 'Ceklis', 'Linimasa', 'BarisanIkon',
         'Rumus', 'KartuMelayang', 'JalurTitik', 'BentukBerubah', 'JudulEditorial', 'LayarNilai')
 UKURAN_JUDUL = 72
+MIN_STABIL_FRAME = 45  # Panduan Revisi 01: >= 1,5 detik pada 30 fps, sejak teks lengkap dan kamera diam
+GERAK = []  # jendela gerak kamera [(mulai, selesai)] scene yang sedang diperiksa
+
+
+def jendela_babak(src):
+    """2.5.0-rc.2: gerak layar dari <Babak>, <BabakKeluar> (mulai, durasi 0,4-1,5, bawaan 0,8) dan <Jembatan> (mulai, durasi
+    bawaan 1,0). Waktu baca teks dihitung setelah gerak ini selesai, sama seperti luncuran kamera."""
+    hasil = []
+    for jenis, attr in re.findall(r'<(Babak|BabakKeluar|Jembatan)\b([^>]*)>', src, re.S):
+        mulai = re.search(r'\bmulai=\{\s*(-?[\d.]+)\s*\}', attr)
+        if not mulai:
+            continue
+        dur = re.search(r'\bdurasi=\{\s*([\d.]+)\s*\}', attr)
+        d = float(dur.group(1)) if dur else (1.0 if jenis == 'Jembatan' else 0.8)
+        if jenis != 'Jembatan':
+            d = max(0.4, min(1.5, d))
+        hasil.append((float(mulai.group(1)), float(mulai.group(1)) + d))
+    return hasil
+
+
+def jendela_kamera(src):
+    """Jendela gerak kamera dari <Dunia henti fokus ikut>, ditambah gerak <Babak>/<Jembatan> (2.5.0-rc.2)."""
+    hasil = jendela_babak(src)
+    m = re.search(r'<Dunia\b(.*?)>', src, re.S)
+    if not m:
+        return sorted(hasil)
+    blok = src[m.start():]
+    h = re.search(r'henti=\{\[(.*?)\]\}', blok, re.S)
+    if h:
+        for i, obj in enumerate(re.findall(r'\{([^{}]*)\}', h.group(1))):
+            kv = dict(re.findall(r'(\w+)\s*:\s*(-?[\d.]+)', obj))
+            if i == 0 or 'at' not in kv:
+                continue
+            at = float(kv['at'])
+            hasil.append((at, at + float(kv.get('lama', 1.0))))
+    f = re.search(r'fokus=\{\[(.*?)\]\}', blok, re.S)
+    if f:
+        isi = re.sub(r'//[^\n]*', '', f.group(1))
+        for obj in re.findall(r'\{([^{}]*)\}', isi):
+            kv = dict(re.findall(r'(\w+)\s*:\s*(-?[\d.]+)', obj))
+            if 'at' not in kv:
+                continue
+            at = float(kv['at'])
+            lama = float(kv.get('lama', 0.5))
+            tahan = float(kv.get('tahan', 1.8))
+            hasil.append((at, at + lama))
+            if re.search(r'kembali\s*:\s*false', obj):
+                continue  # 2.5.0-rc.2: fokus bertahan sampai henti berikutnya (luncuran henti sudah dihitung)
+            hasil.append((at + lama + tahan, at + 2 * lama + tahan))
+    ik = re.search(r'ikut=\{\[(.*)\]\}', blok, re.S)
+    if ik:
+        # 2.5.0-rc.2: kamera mengikuti benda = layar bergerak selama [dari, sampai] (+0,4 detik masuk/lepas)
+        for dari, sampai in re.findall(r'dari\s*:\s*(-?[\d.]+)\s*,\s*sampai\s*:\s*(-?[\d.]+)', ik.group(1)):
+            hasil.append((float(dari), float(sampai) + 0.4))
+    return sorted(hasil)
+
+
+def diam_terpanjang(a, b):
+    """Rentang terpanjang di [a, b] tanpa gerak kamera."""
+    if b <= a:
+        return b - a
+    potong = [(max(a, p), min(b, q)) for p, q in GERAK if q > a and p < b]
+    if not potong:
+        return b - a
+    terbaik, kursor = 0.0, a
+    for p, q in potong:
+        terbaik = max(terbaik, p - kursor)
+        kursor = max(kursor, q)
+    return max(terbaik, b - kursor)
 
 
 def atur_fps(root):
@@ -136,8 +211,10 @@ def cek_info(jenis, attr, slot):
     selesai = min(keluar, akhir) if keluar is not None else akhir
 
     def baris(nama, tuntas, perlu):
-        tahan = selesai - tuntas
-        return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', 'ok' if tahan >= perlu - 0.02 else 'KURANG')
+        perlu = max(perlu, MIN_STABIL_FRAME / FPS)
+        tahan = diam_terpanjang(tuntas, selesai)
+        status = 'ok' if tahan >= perlu - 0.02 else ('KAMERA' if selesai - tuntas >= perlu - 0.02 else 'KURANG')
+        return (slot['id'], nama, f'{tahan:.1f}', f'{perlu:.1f}', status)
 
     mentah = attr['_mentah']
     if jenis == 'JudulEditorial':
@@ -198,6 +275,7 @@ def main():
         if not m or int(m.group(1)) >= len(slots):
             continue
         slot = slots[int(m.group(1))]
+        GERAK[:] = jendela_kamera(src)
         if re.search(r'<Penunjuk\b|components/Penunjuk', src):
             fokus.append(f'{nama}: masih memakai Penunjuk (lingkaran sorot/panah). Hapus; fokus cukup lewat gerak.')
         for a, b in re.findall(r'sorot=\{\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]\}', src):
@@ -207,7 +285,7 @@ def main():
             if jenis in INFO:
                 for b in cek_info(jenis, attr, slot):
                     baris.append(b)
-                    kurang += b[4] == 'KURANG'
+                    kurang += b[4] in ('KURANG', 'KAMERA')
                     manual += b[4] == 'MANUAL'
                 continue
             teks = isi_teks(attr)
@@ -227,18 +305,25 @@ def main():
             else:
                 tuntas = masuk + 0.6
             selesai = min(keluar, slot['akhir_t']) if keluar is not None else slot['akhir_t']
-            tahan = selesai - tuntas
+            tahan = diam_terpanjang(tuntas, selesai)
             huruf = len(re.sub(r'[\W_]', '', teks.replace('*', '')))
-            perlu = huruf / HURUF_PER_DETIK + JEDA
+            perlu = max(huruf / HURUF_PER_DETIK + JEDA, MIN_STABIL_FRAME / FPS)
             if angka(attr.get('ukuran')) and angka(attr.get('ukuran')) >= UKURAN_JUDUL:
                 perlu = max(perlu, MIN_JUDUL)
-            status = 'ok' if tahan >= perlu - 0.02 else 'KURANG'
-            kurang += status == 'KURANG'
+            if tahan >= perlu - 0.02:
+                status = 'ok'
+            elif selesai - tuntas >= perlu - 0.02:
+                status = 'KAMERA'
+            else:
+                status = 'KURANG'
+            kurang += status in ('KURANG', 'KAMERA')
             baris.append((slot['id'], label, f'{tahan:.1f}', f'{perlu:.1f}', status))
     print(f'{"Scene":<6}{"Elemen":<34}{"Tahan (s)":>10}{"Perlu (s)":>10}  Status')
     for b in baris:
         print(f'{b[0]:<6}{b[1][:33]:<34}{b[2]:>10}{b[3]:>10}  {b[4]}')
-    print(f'\n{len(baris)} teks, {kurang} KURANG, {manual} MANUAL.')
+    print(f'\n{len(baris)} teks, {kurang} KURANG/KAMERA, {manual} MANUAL.')
+    if any(b[4] == 'KAMERA' for b in baris):
+        print('KAMERA = waktu baca terpotong luncuran/zoom kamera <Dunia>; geser henti/fokus atau tahan teks lebih lama.')
     for f in fokus:
         print('FOKUS ' + f)
     sys.exit(1 if kurang or fokus else 0)

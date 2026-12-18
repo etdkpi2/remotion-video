@@ -32,6 +32,7 @@ Baca ini dulu. Pilih 2 gaya yang paling cocok dengan isi script, lalu buka HANYA
 | Z | Buku Pop-up Kertas | hangat, ceria, bercerita | budaya kerja, nilai perusahaan, karyawan baru | draf |
 | AA | Editorial Studio | modern, premium, tenang, terang | perhitungan biaya/target, proses kerja, peluncuran program | draf |
 | AB | Infografis Cerah Modern | cerah, segar, edukatif, terang | budaya kerja, motivasi, pengembangan diri, materi pelatihan umum | teruji |
+| DH | Dunia Hidup | mengalir, hidup, bercerita | cerita sebab-akibat, proses masalah -> langkah -> hasil, materi pelatihan yang harus terasa seperti animasi, bukan slide | teruji |
 | DG | Dokumenter Gelap | serius, sinematik, investigasi | video host/presenter (mode B), studi kasus, kepemimpinan, analisis masalah, materi reflektif | draf |
 
 Pedoman memilih:
@@ -48,6 +49,7 @@ Pedoman memilih:
 - Banyak foto JPG dari pengguna: E, F, C (latar terang membuat foto lebih terbaca).
 - Mode B (video host): gaya apa pun boleh asal mengikuti `references/mode-video-host.md`; DG cocok untuk materi serius. Gaya berlatar ramai di sekitar host butuh kontras lokal untuk teks.
 - Studi kasus, kepemimpinan, keputusan, pertanyaan reflektif: DG.
+- Pengguna ingin video "seperti animasi yang berjalan", latar tidak statis, "bukan seperti slide PPT": DH (selalu tawarkan DH sebagai salah satu opsi).
 
 ## Selera pengguna (wajib dipertimbangkan untuk opsi dan konsep baru)
 Disukai:

@@ -17,7 +17,10 @@ terakhir yang ada di VO. Hapus (atau beri `//`) kalimat yang tidak diucapkan, la
 `--paksa` melewati pemeriksaan ini (hanya bila pengguna memastikan script dan VO sama).
 
 narasi.txt: narasi yang DIUCAPKAN, satu kalimat per baris, urut. Baris `#scene N` menandai awal scene.
-DIALOG: awali kalimat dengan penanda suara `[pria]` atau `[wanita]` (penanda tidak masuk subtitle). Bila dua kalimat
+DIALOG: awali kalimat dengan penanda suara `[pria]` atau `[wanita]` (penanda tidak masuk subtitle).
+2.5.0-rc.2: `[pria:Rina]` / `[wanita:Budi]` menambah nama tokoh yang berbicara di layar (field `pembicara` di cue,
+dipakai KarakterVektor pembicara="Rina" pada SUARA_KARAKTER 'berbicara' / 'campuran'); `[narator]` atau
+`[narator:pria]` menandai kalimat narator. Bila dua kalimat
 berurutan beda suara, batas kalimatnya dicari di titik pergantian nada pria/wanita (bukan hanya di jeda hening), dan jeda
 pendek dideteksi lebih peka (-30 dB, 0,12 s). Kalimat yang suaranya tidak cocok dengan penandanya diberi tanda CEK.
 Sejak 1.7.1 batas nada pria/wanita diambil dari VO itu sendiri (cek_suara.ambang_dialog), bukan angka tetap 160-165 Hz,
@@ -84,11 +87,23 @@ def baca_narasi(path):
             if t.lower() not in istilah:
                 istilah.append(t.lower())
         suara = None
-        m = re.match(r'\[(pria|wanita|p|w|l|laki-laki|perempuan)\]\s*', s, re.I)
+        pembicara = None
+        # 2.5.0-rc.2: [pria:Nama] / [wanita:Nama] = tokoh di layar yang berbicara; [narator] / [narator:pria] = narator.
+        m = re.match(r'\[(pria|wanita|p|w|l|laki-laki|perempuan|narator)(?::\s*([^\]]+))?\]\s*', s, re.I)
         if m:
-            suara = 'P' if m.group(1).lower() in ('pria', 'p', 'l', 'laki-laki') else 'W'
+            jenis = m.group(1).lower()
+            nama = (m.group(2) or '').strip()
+            if jenis == 'narator':
+                pembicara = 'narator'
+                if nama.lower() in ('pria', 'p', 'l', 'laki-laki'):
+                    suara = 'P'
+                elif nama.lower() in ('wanita', 'w', 'perempuan'):
+                    suara = 'W'
+            else:
+                suara = 'P' if jenis in ('pria', 'p', 'l', 'laki-laki') else 'W'
+                pembicara = nama or None
             s = s[m.end():]
-        kalimat.append({'scene': scene, 'mark': s, 'text': s.replace('*', ''), 'suara': suara})
+        kalimat.append({'scene': scene, 'mark': s, 'text': s.replace('*', ''), 'suara': suara, 'pembicara': pembicara})
     return kalimat, istilah
 
 
@@ -377,7 +392,7 @@ def main():
             frasa_m = [p.strip() + (',' if j < k['mark'].count(',') else '') for j, p in enumerate(k['mark'].split(','))]
         frasa_m = rapikan_teks(frasa_m)
         for (fa, fb), fm in zip(potong_waktu([f.replace('*', '') for f in frasa_m], a, b, hening), frasa_m):
-            potongan.append([k['scene'], fa, fb, fm.replace('*', ''), fm])
+            potongan.append([k['scene'], fa, fb, fm.replace('*', ''), fm, k['pembicara']])
 
     # aturan tampil subtitle
     for j, p in enumerate(potongan):
@@ -393,12 +408,13 @@ def main():
             potongan[j][2] = nxt - 0.01
 
     with open(prefix + '.srt', 'w', encoding='utf-8') as f:
-        for j, (_, a, b, _, m) in enumerate(potongan, 1):
+        for j, (_, a, b, _, m, _p) in enumerate(potongan, 1):
             teks = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', m)
             f.write(f'{j}\n{ke_srt_waktu(a)} --> {ke_srt_waktu(b)}\n{teks}\n\n')
     with open(prefix + '.json', 'w', encoding='utf-8') as f:
         json.dump({'voDuration': round(D, 3), 'istilahAsing': istilah,
-                   'cues': [{'scene': s, 'from': round(a, 3), 'to': round(b, 3), 'text': t} for s, a, b, t, _ in potongan]},
+                   'cues': [dict({'scene': s, 'from': round(a, 3), 'to': round(b, 3), 'text': t}, **({'pembicara': pb} if pb else {}))
+                            for s, a, b, t, _, pb in potongan]},
                   f, ensure_ascii=False, indent=1)
     with open(prefix + '_tabel.txt', 'w', encoding='utf-8') as f:
         f.write(f'Durasi mp3 {D:.2f} s, bicara {t0:.2f} - {t1:.2f} s, {len(hening)} jeda terdeteksi (noise {noise} dB, min {jeda} s)\n')

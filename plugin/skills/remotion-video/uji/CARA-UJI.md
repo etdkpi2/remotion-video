@@ -17,6 +17,16 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 
 ## Daftar periksa (centang semua; yang gagal dicatat dengan nomor scene dan detik)
 
+### Versi 2.5.0-rc.2 (akting, kamera berbasis perhatian, siapa yang bersuara)
+- [ ] Di awal Claude bertanya: hanya narator, karakter berbicara, atau campuran. Jawaban tercatat di `SUARA_KARAKTER` dan `RINGKASAN_GAYA.md`.
+- [ ] Mode narator: mulut karakter tidak bergerak sama sekali. Mode berbicara/campuran (uji dengan dialog Bu Rina dan Mas Dodi, penanda `[wanita:Rina]` / `[pria:Dodi]`): mulut hanya bergerak pada kalimat tokoh itu.
+- [ ] Storyboard menulis untuk tiap adegan: benda yang diikuti mata, pemicu → aksi → akibat, alasan gerak kamera, dan benda penghubung transisi; ada dua ide untuk momen kunci.
+- [ ] Uji tanpa suara: dari 4-6 gambar diam momen kunci, masalah, pilihan, dan akibatnya terbaca tanpa subtitle.
+- [ ] Karakter memakai `tatap`, `aksi`, atau `postur` di momen penting (tidak ada status AKTING di `cek_semua.py`, atau ada alasannya).
+- [ ] Berbalik terlihat menyempit lalu melebar, tidak memudar menjadi transparan.
+- [ ] Kamera diam selama teks dibaca; geraknya mengikuti pandangan karakter atau benda.
+- [ ] Transisi `Jembatan`/`Babak asal` berangkat dari benda penghubung; delapan efek tampak berbeda satu sama lain.
+
 ### Dasar (sejak 1.1-1.5)
 - [ ] Durasi video sama dengan durasi VO, tidak ada bagian VO yang terpotong (1.5.9).
 - [ ] Logo tampil di setiap scene dan tidak tertimpa (1.1).
@@ -75,6 +85,23 @@ bagian yang sering salah: angka, tiga langkah berurutan, dialog pria-wanita, dan
 - [ ] Tokoh kantor boleh tampil di halte atau jalan bila script membahas perjalanan.
 - [ ] Bila diminta "video host dan motion grafis" sekaligus, Claude mengerjakan satu proyek per mode dan menanyakan urutannya; mode B menunggu video host asli.
 - Mode B tetap diuji dengan video host pendek milik Anda sendiri (folder `uji/` tidak menyertakan video host).
+
+### Versi 2.4.0 (storyboard terukur, Panduan Revisi 01, gaya cerita DH, 165 ekspresi)
+- [ ] Alur berhenti di storyboard (`references/storyboard.md`) sebelum kode: tabel waktu dari `jeda_vo.py ukur`, kartu per adegan (VO, visual, akting, kamera, latar, teks, transisi), opsi jeda tambahan beserta durasi total.
+- [ ] `jeda_vo.py sisip` hanya menyisipkan di titik hening (titik yang tidak hening ditolak, kode 2); kata dan tempo VO sama saat didengar; `vo_jeda.json` / `vo_jeda.srt` bergeser sesuai `peta_jeda.json`.
+- [ ] `cek_semua.py` melaporkan AREA AMAN, JARAK JUDUL (setelah putar/skala), ZOOM, PANAH, DEPAN, KAMERA, FPS, pengaman logo, dan aturan DH (ruang, karakter, tenang, depan, C.benang) bila dilanggar; contoh `ContohDunia.tsx` bersih.
+- [ ] Di Studio dengan `PANDUAN_LAYOUT = true`: garis area aman 5%, pita jarak judul 80 px, zona subtitle, dan zona logo tampil; tidak ikut render.
+- [ ] `Panah` tidak meninggalkan titik sebelum bergerak dan berhenti 24-36 px dari objek.
+- [ ] Gaya DH: tiap area berupa ruang (dinding, lantai, benda kegiatan), karakter hadir dan beraksi, latar melambat saat judul dibaca, lapisan depan bergeser lebih cepat saat kamera meluncur, hanya objek benang merah yang kuning.
+- [ ] Ekspresi 165: contoh `raguHalus`, `konsentrasiBacaKanan`, `mulaiPaham`, `mantap` tampil sesuai katalog `assets/karakter/ekspresi/Katalog/`; tatapan bergerak lebih dulu dari alis/mulut.
+- [ ] FPS 30; logo pojok tetap, atau `ENABLE_LOGO = false` hanya bersama `LogoPenutup`.
+
+### Versi 2.3.0 (gaya DH Dunia Hidup)
+- [ ] Minta video "seperti animasi berjalan, bukan slide": Claude menawarkan gaya DH.
+- [ ] Babak ditata di `<Dunia>`; kamera meluncur hanya saat ganti babak dan diam saat teks dibaca.
+- [ ] Minimal satu zoom ke wajah karakter (`fokus`) dengan `TandaEmosi` di momen bingung/bertanya; judul tidak sedang tampil saat zoom.
+- [ ] Latar `LatarHidup` bergerak dan berganti warna per babak; tepi area tidak terlihat saat luncuran atau zoom.
+- [ ] `cek_semua.py` bersih.
 
 ### Versi 2.2.5 (perapian repo, FPS 30, pemeriksaan otomatis)
 - [ ] Tab Actions di GitHub: workflow **Cek templat** hijau (typecheck templat & Gaya DG, `cek_semua.py`, gambar diam).

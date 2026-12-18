@@ -1,4 +1,4 @@
-# Pemeriksaan otomatis setiap push / pull request (2.2.5).
+# Pemeriksaan otomatis setiap push / pull request (2.2.5; 2.4.0: contoh DH standar cerita + jeda_vo.py).
 # Memastikan templat Remotion tetap lolos typecheck, lolos cek_semua.py, dan bisa merender satu gambar diam.
 # Hasil gambar diam bisa diunduh di tab Actions > run terkait > Artifacts.
 name: Cek templat
@@ -44,6 +44,13 @@ jobs:
       - name: Skrip Python bisa dikompilasi
         run: python -m compileall -q "$SKILL/scripts"
 
+      - name: Skrip jeda VO (ukur dan sisip di titik hening, 2.4.0)
+        run: |
+          ffmpeg -loglevel error -f lavfi -t 2 -i "sine=f=300" -f lavfi -t 1 -i "anullsrc=r=44100:cl=mono" -f lavfi -t 2 -i "sine=f=300" -filter_complex "[0][1][2]concat=n=3:v=0:a=1" /tmp/uji.mp3
+          python "$SKILL/scripts/jeda_vo.py" ukur /tmp/uji.mp3
+          python "$SKILL/scripts/jeda_vo.py" sisip /tmp/uji.mp3 /tmp/uji_jeda.mp3 --di 2.5:1
+          if python "$SKILL/scripts/jeda_vo.py" sisip /tmp/uji.mp3 /tmp/gagal.mp3 --di 1.0:1; then echo "titik tidak hening harus ditolak"; exit 1; fi
+
       - name: Siapkan proyek uji dari templat
         run: |
           cp -r "$SKILL/templat" "$UJI"
@@ -54,6 +61,10 @@ jobs:
       - name: Typecheck templat
         working-directory: proyek-uji
         run: npm run typecheck
+
+      - name: Uji pilihan transisi (100 seed)
+        working-directory: proyek-uji
+        run: node scripts/uji-transisi.mjs
 
       - name: Typecheck dengan Gaya Dokumenter Gelap
         working-directory: proyek-uji
@@ -83,8 +94,21 @@ jobs:
           npx remotion browser ensure
           npx remotion still src/index.ts Main out/still.png --frame=60
 
+      - name: Contoh gaya DH Dunia Hidup (typecheck, pemeriksa, gambar diam saat zoom)
+        working-directory: proyek-uji
+        env:
+          REMOTION_TANPA_SELARAS: '1'
+        run: |
+          cp "../$SKILL/assets/gaya-dunia-hidup/ContohDunia.tsx" src/scenes/Scene1.tsx
+          cp "../$SKILL/assets/gaya-dunia-hidup/video-contoh.json" src/data/video.json
+          cp "../$SKILL"/assets/karakter/logo_indomaret_karakter.png "../$SKILL"/assets/karakter/pin_cinta_karakter.png public/
+          ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 16 -q:a 9 public/vo.mp3
+          npx tsc --noEmit
+          python "../$SKILL/scripts/cek_semua.py" .
+          npx remotion still src/index.ts Main out/still-dh.png --frame=250
+
       - uses: actions/upload-artifact@v4
         with:
           name: gambar-diam-templat
-          path: proyek-uji/out/still.png
+          path: proyek-uji/out/*.png
           retention-days: 7

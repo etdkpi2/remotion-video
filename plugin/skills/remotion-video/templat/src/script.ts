@@ -5,7 +5,8 @@ import raw from './data/video.json';
 // banjir = lingkaran warna aksen memenuhi layar, tirai = blok bertangga warna ink, lesat = geser cepat dengan kabur gerak,
 // cut = transisi dibuat sebagai animasi di dalam scene (zoom-through lewat Kamera tembus/datang, match cut, pan, dst)
 export type TransKind = 'fade' | 'push' | 'iris' | 'banjir' | 'tirai' | 'lesat' | 'cut';
-export type Cue = {scene: number; from: number; to: number; text: string};
+/** pembicara (2.5.0-rc.2): nama tokoh dari penanda [pria:Nama] di narasi.txt, atau 'narator'. Kosong = narator. */
+export type Cue = {scene: number; from: number; to: number; text: string; pembicara?: string};
 
 export type SceneData = {
   id: number;

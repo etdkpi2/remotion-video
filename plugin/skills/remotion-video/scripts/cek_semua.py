@@ -27,6 +27,11 @@ Menjalankan:
        tidak membuang public/sfx/*.wav
      - mode B (ada <Host>): public/host.mp4 ada, < 100 MB, durasinya sama dengan vo.mp3, tidak ada punch-in
        dengan `potong: true`, host tidak diberi filter gelap, dan video asli tidak ikut di public/
+     - (2.4.0) FPS_VIDEO = 30 (60 hanya bila pengguna meminta dan dicatat di RINGKASAN_GAYA.md)
+     - (2.4.0) pengaman logo: ENABLE_LOGO = false hanya boleh bila scene memakai <LogoPenutup> (logo di akhir)
+     - (2.4.0) gaya DH (<Dunia>): ada <LatarHidup> dengan `tenang` (latar mereda saat teks dibaca), `depan`
+       (lapisan depan paralaks), tiap <Area> berisi ruang sungguhan (<Ruangan> atau benda ruang buatan sendiri) dan
+       karakter (atau `tanpaKarakter="alasan"`), serta warna benang merah (C.benang) tidak dipakai untuk teks
 Kode keluar 1 bila ada temuan. Perbaiki semuanya, lalu jalankan lagi sampai bersih.
 """
 import json
@@ -115,8 +120,20 @@ def main():
     except OSError:
         tambah('flags.ts', 'tidak ada')
     logo = re.search(r"LOGO_FILE\s*=\s*'([^']+)'", flags)
-    if re.search(r'ENABLE_LOGO:\s*boolean\s*=\s*false', flags):
-        tambah('logo', 'ENABLE_LOGO false; logo wajib ada')
+    semua_scene = ''
+    if os.path.isdir(os.path.join(src, 'scenes')):
+        for nama in os.listdir(os.path.join(src, 'scenes')):
+            if nama.endswith('.tsx'):
+                semua_scene += open(os.path.join(src, 'scenes', nama), encoding='utf-8').read()
+    if re.search(r'ENABLE_LOGO:\s*boolean\s*=\s*false', flags) and not re.search(r'<LogoPenutup\b', semua_scene):
+        tambah('logo', 'ENABLE_LOGO false tanpa <LogoPenutup>; logo wajib ada (pojok kanan atas, atau di akhir lewat LogoPenutup bila pengguna meminta)')
+    fps = re.search(r'FPS_VIDEO\b[^=]*=\s*(\d+)', flags)
+    if fps and fps.group(1) != '30':
+        ringkas = ''
+        if os.path.exists(os.path.join(root, 'RINGKASAN_GAYA.md')):
+            ringkas = open(os.path.join(root, 'RINGKASAN_GAYA.md'), encoding='utf-8').read()
+        if not re.search(fps.group(1) + r'\s*fps', ringkas, re.I):
+            tambah('fps', f'FPS_VIDEO = {fps.group(1)}; standar 30. Pakai {fps.group(1)} hanya bila pengguna meminta, lalu catat "{fps.group(1)} fps" di RINGKASAN_GAYA.md')
     if logo and not os.path.exists(os.path.join(pub, logo.group(1))):
         tambah('logo', f'public/{logo.group(1)} tidak ada')
     if re.search(r'ENABLE_OUTRO:\s*boolean\s*=\s*true', flags) and not os.path.exists(os.path.join(pub, 'outro.mp4')):
@@ -182,6 +199,41 @@ def main():
         for m in re.finditer(r"""(?:file=|staticFile\()\s*["'`]([^"'`]+\.(?:png|jpe?g|webp|svg|mp3|wav|mp4))["'`]""", s, re.I):
             if not os.path.exists(os.path.join(pub, m.group(1))) and not os.path.exists(os.path.join(pub, 'gambar', m.group(1))):
                 tambah(nama, f'file {m.group(1)} tidak ada di public/ maupun public/gambar/')
+
+    # gaya DH Dunia Hidup (2.4.0): ruang sungguhan, karakter hadir, latar mereda, lapisan depan, satu warna benang merah
+    for nama in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not nama.endswith('.tsx'):
+            continue
+        s = open(os.path.join(folder, nama), encoding='utf-8').read()
+        if not re.search(r'<Dunia\b', s):
+            continue
+        lh = re.search(r'<LatarHidup\b(.*?)/>', s, re.S)
+        if not lh:
+            tambah(nama, 'gaya DH tanpa <LatarHidup>; latar tidak boleh polos')
+        elif re.search(r'tenang\s*=\s*\{\s*\[\s*\]\s*\}', lh.group(1)):
+            tambah(nama, 'Rentang tenang kosong. Cocokkan dengan waktu baca.')
+        elif 'tenang=' not in lh.group(1):
+            tambah(nama, 'LatarHidup tanpa `tenang`: latar harus mereda saat teks dibaca (rentang sejak teks lengkap sampai keluar)')
+        if not re.search(r'<Dunia\b[^>]*?\bdepan=', s, re.S) and not re.search(r'\bdepan=\{', s):
+            tambah(nama, 'Dunia tanpa `depan` (lapisan depan paralaks); tambahkan <LapisanDepan> di tepi layar')
+        dikenal_ruang = ('Teks', 'TeksGrafis', 'KotakSejajar', 'KarakterVektor', 'Karakter', 'Klip', 'TandaEmosi', 'Panah',
+                         'LayarNilai', 'Balon', 'BalonDialog', 'Area', 'Geser', 'Redup', 'JalurDunia', 'Fragment')
+        for m in re.finditer(r'<Area\b([^>]*)>', s):
+            akhir = s.find('</Area>', m.end())
+            isi = s[m.end():akhir if akhir > 0 else len(s)]
+            kv = dict(re.findall(r'(\w+)=\{(-?[\d.]+)\}', m.group(1)))
+            label = f'Area ({kv.get("x", "?")}, {kv.get("y", "?")})'
+            alasan = re.search(r"""tanpaKarakter\s*=\s*["']([^"']+)["']""", m.group(1))
+            aktif = not re.search(r'ENABLE_KARAKTER\s*(?::\s*boolean)?\s*=\s*false', flags)
+            if not (alasan and alasan.group(1).strip()) and (not aktif or not re.search(r'<(KarakterVektor|Karakter)\b', isi)):
+                tambah(nama, f'{label} tanpa karakter; karakter selalu hadir dan beraksi, atau beri tanpaKarakter="alasan"')
+            benda = [t for t in re.findall(r'<([A-Z]\w*)\b', isi) if t not in dikenal_ruang]
+            if not benda:
+                tambah(nama, f'{label} hanya berisi teks/karakter di atas latar warna; beri ruang sungguhan (<Ruangan> + benda kegiatan ruang)')
+        for m in re.finditer(r'<(Teks|TeksGrafis|KotakSejajar|LayarNilai)\b(.*?)/>', s, re.S):
+            if re.search(r'(warna|latar|warnaTeks)=\{C\.benang\}', m.group(2)):
+                nm = re.search(r'name="([^"]*)"', m.group(2))
+                tambah(nama, f'"{nm.group(1) if nm else m.group(1)}" memakai C.benang; warna benang merah hanya untuk objek yang diikuti, bukan teks')
 
     # mode B: video host
     pakai_host = False
@@ -268,6 +320,48 @@ def main():
             if os.path.exists(gi) and re.search(r'^\*\.wav\s*$', open(gi, encoding='utf-8').read(), re.M):
                 tambah('.gitignore', '`*.wav` membuat public/sfx/*.wav tidak ikut ter-push; ganti dengan `/*.wav`')
 
+    # 2.5.0-rc.2: siapa yang bersuara (SUARA_KARAKTER) dan akting karakter
+    tinjau = []
+    m_suara = re.search(r"SUARA_KARAKTER[^=]*=\s*'(\w+)'", flags)
+    mode_suara = m_suara.group(1) if m_suara else 'narator'
+    isi_scene_semua = ''
+    folder_sc = os.path.join(src, 'scenes')
+    for nm in sorted(os.listdir(folder_sc)) if os.path.isdir(folder_sc) else []:
+        if nm.endswith('.tsx'):
+            isi_scene_semua += open(os.path.join(folder_sc, nm), encoding='utf-8').read()
+    kv_semua = re.findall(r'<KarakterVektor\b(.*?)/>', isi_scene_semua, re.S)
+    nama_kv = lambda k: (re.search(r'name="([^"]*)"', k) or [None, 'KarakterVektor'])[1]
+    pembicara_kode = set(re.findall(r'pembicara="([^"]+)"', ' '.join(kv_semua)))
+    cues = video.get('cues', []) if video else []
+    pembicara_cue = {c.get('pembicara') for c in cues if c.get('pembicara') and c.get('pembicara') != 'narator'}
+    if mode_suara == 'narator':
+        for k in kv_semua:
+            if re.search(r'\b(bicara|pembicara)=', k):
+                tambah('suara', f"SUARA_KARAKTER 'narator': {nama_kv(k)} memakai bicara/pembicara; pada mode narator mulut karakter tetap diam (hapus, atau ganti mode bila pengguna memilih karakter berbicara)")
+    elif mode_suara in ('berbicara', 'campuran'):
+        if not pembicara_cue:
+            tambah('suara', f"SUARA_KARAKTER '{mode_suara}' tetapi tidak ada cue dengan pembicara di video.json; beri penanda [pria:Nama]/[wanita:Nama] di narasi.txt lalu jalankan buat_srt.py lagi")
+        for n in sorted(pembicara_cue - pembicara_kode):
+            tambah('suara', f'kalimat tokoh "{n}" ada di video.json tetapi tidak ada KarakterVektor pembicara="{n}"')
+        for n in sorted(pembicara_kode - pembicara_cue):
+            tambah('suara', f'KarakterVektor pembicara="{n}" tidak punya kalimat di video.json')
+        if mode_suara == 'berbicara':
+            tanpa = [c for c in cues if not c.get('pembicara')]
+            if tanpa:
+                tinjau.append(f"SUARA: {len(tanpa)} kalimat tanpa penanda pembicara pada mode 'berbicara' (mis. \"{tanpa[0].get('text', '')[:40]}\"); pastikan memang narator atau beri nama tokoh")
+        if mode_suara == 'campuran' and not any(c.get('pembicara') == 'narator' or not c.get('pembicara') for c in cues):
+            tinjau.append("SUARA: mode 'campuran' tetapi semua kalimat milik tokoh; mungkin yang dimaksud 'berbicara'")
+    else:
+        tambah('flags.ts', f"SUARA_KARAKTER '{mode_suara}' tidak dikenal (narator, berbicara, campuran)")
+    # Akting (P4): karakter yang tampil tanpa perubahan apa pun terasa seperti tempelan di samping teks
+    for k in kv_semua:
+        n_pose = len(re.findall(r"pose:\s*'", k))
+        n_eks = len(re.findall(r"ekspresi:\s*'", k))
+        if n_pose <= 1 and n_eks <= 1 and not re.search(r'\b(aksi|postur|tatap)=', k):
+            tinjau.append(f'AKTING: {nama_kv(k)} hanya punya satu pose dan satu ekspresi tanpa aksi/postur/tatap; pastikan ia bereaksi pada pemicu cerita (pemicu -> aksi -> akibat)')
+    if tinjau:
+        hasil['akting dan suara (2.5.0-rc.2)'] = '\n'.join(tinjau) + f'\n\n{len(tinjau)} MANUAL.'
+
     for s, out in hasil.items():
         print(f'== {s} ==\n{out}\n')
     print('== bahan dan kesalahan umum ==')
@@ -280,6 +374,9 @@ def main():
     if temuan:
         print(f'HASIL: {len(temuan)} temuan. Perbaiki semua lalu jalankan lagi.')
         sys.exit(1)
+    if any(re.search(r"\b[1-9]\d* MANUAL\b", v) for v in hasil.values()):
+        print("HASIL: PERLU TINJAUAN. Periksa semua MANUAL pada frame terkait sebelum menyerahkan hasil.")
+        return
     print('HASIL: bersih. Lanjut ke gambar diam 3-4 frame paling berisiko.')
 
 

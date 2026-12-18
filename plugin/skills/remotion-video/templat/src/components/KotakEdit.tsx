@@ -34,3 +34,8 @@ export const angka = (def: number | null, description: string, step = 1, min?: n
 export const tulisan = (def: string, description: string) => ({type: 'string', default: def, description}) as const;
 /** Bidang warna untuk skema Studio. */
 export const warnaBidang = (def: string, description: string) => ({type: 'color', default: def, description, keyframable: false}) as const;
+
+export const opsi = (def: string, description: string, values: string[]) => ({
+  type: 'enum', default: def, description, keyframable: false,
+  variants: Object.fromEntries(values.map(value => [value, {}])),
+} as const);
